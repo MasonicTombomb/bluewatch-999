@@ -1,0 +1,48 @@
+name: Other / question / discussion
+description: Anything that is not a bug report or a feature request — questions, data/realism feedback, commercial-licence enquiries, etc.
+title: "[Other]: "
+labels: ["question", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for anything that doesn't fit "Bug" or "Feature":
+        questions about how something works, feedback on realism or UK terminology,
+        content/data corrections, commercial licensing enquiries, or general discussion.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of issue is this?
+      options:
+        - Question / how do I…
+        - Realism / UK terminology feedback
+        - Content or data correction (vehicles, stations, call scripts, etc.)
+        - Documentation issue
+        - Commercial licence enquiry
+        - Security concern (please do not post exploit details publicly)
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Tell us what you need. Links, screenshots and references welcome.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Anything else that helps us understand.
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Checks
+      options:
+        - label: I have searched existing issues and this has not already been raised.
+          required: true

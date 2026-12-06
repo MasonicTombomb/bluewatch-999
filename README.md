@@ -81,4 +81,14 @@ Map data © OpenStreetMap contributors (ODbL). See [`NOTICE`](NOTICE).
 
 ## License
 
-MIT. See [`LICENSE`](LICENSE).
+Source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+
+You are welcome to read, run, modify and share this project for personal,
+educational, research and other non-commercial purposes. **Commercial use is
+not granted** by this license: the copyright holder reserves all rights to
+distribute paid versions of Bluewatch: 999 and to grant separate commercial
+licenses on negotiated terms.
+
+Copyright © 2026 Thomas Scott. All rights reserved.
+
+For commercial licensing enquiries, open an issue on this repository.

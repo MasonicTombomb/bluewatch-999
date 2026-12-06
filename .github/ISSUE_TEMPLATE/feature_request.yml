@@ -1,0 +1,69 @@
+name: Feature request
+description: Suggest a new feature, mechanic, or improvement.
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggestions are welcome — but please remember this is a single-maintainer
+        project with a defined roadmap. Features that fit the existing design
+        get looked at first.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What is the user-facing problem, friction, or gap you want solved?
+      placeholder: "Right now there is no way to…"
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the feature you would like to see. Mock-ups, sketches and example data are welcome.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches you thought about, and why you prefer the one above.
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      description: Which part of the game does this touch?
+      multiple: true
+      options:
+        - Dispatch / control room UI
+        - Map, routing, or GIS
+        - Incident / call generation
+        - Vehicles, stations, personnel
+        - Audio / voice / radio
+        - Modding / data files
+        - Performance
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Anything else — links, references to real-world procedures, screenshots, etc.
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Checks
+      options:
+        - label: I have searched existing issues and this feature has not already been requested.
+          required: true
+        - label: I have skimmed the development roadmap/plan and this is not already listed.
+          required: false

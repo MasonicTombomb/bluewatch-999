@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Commercial licensing enquiry
+    url: https://github.com/MasonicTombomb/bluewatch-999/issues/new?labels=commercial-licence&template=other.yml
+    about: Interested in a commercial licence for Bluewatch 999? Open an "Other" issue and we will be in touch.
+  - name: OpenStreetMap data questions
+    url: https://www.openstreetmap.org/copyright
+    about: Map data is © OpenStreetMap contributors (ODbL). Questions about the map data itself belong upstream.
