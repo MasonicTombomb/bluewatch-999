@@ -1,0 +1,76 @@
+call_id: amb_paediatric_fit
+title: Paediatric seizure — toddler
+service: ambulance
+difficulty: advanced
+tags: [paediatric, seizure, category_1]
+
+caller:
+  caller_type: parent
+  behaviour: panicked
+  answer_delay_multiplier: 1.5
+  info_error_rate: 0.15
+
+opening_line: >
+  My little boy's having a fit — he's three, he's shaking all over
+  and his lips look blue, please come quickly!
+
+summary: >
+  Paediatric seizure. Possible febrile convulsion or status.
+
+questions:
+  - question_id: duration
+    prompt: "How long has the fit been going on?"
+    answers:
+      - text: "About thirty seconds."
+        info: { duration_s: 30 }
+      - text: "Five minutes now, maybe more."
+        info: { duration_s: 300 }
+        priority_override: P1
+
+  - question_id: colour
+    prompt: "What colour are his lips and face?"
+    answers:
+      - text: "Really blue."
+        info: { colour: cyanosed }
+        priority_override: P1
+      - text: "Pink but sweaty."
+        info: { colour: flushed }
+
+  - question_id: temperature
+    prompt: "Is he hot — any recent temperature?"
+    answers:
+      - text: "Yes, he's been poorly with a cold, burning up."
+        info: { febrile: true }
+      - text: "No, he's been well."
+        info: { febrile: false }
+
+dispatch:
+  recommended_vehicle_categories: [double_crewed_ambulance, rapid_response_vehicle]
+  code: "AMB RED"
+  default_priority: P1
+
+progression:
+  - stage_id: initial
+    duration_seconds: 120
+  - stage_id: status_epilepticus
+    duration_seconds: 120
+    trigger: { duration_s: 300 }
+    effects:
+      note: "Prolonged seizure — status pathway, consider PR diazepam."
+  - stage_id: resolution
+    duration_seconds: 0
+
+dwell:
+  on_scene_s: 180
+  treating_s: 360
+  packaging_s: 180
+
+scenario:
+  address: "61 Tang Hall Lane"
+  patient:
+    name: "Lily Beaumont"
+    age: 4
+    sex: F
+    chief_complaint: "seizure, won't stop, high temperature"
+    conscious: false
+    breathing: true

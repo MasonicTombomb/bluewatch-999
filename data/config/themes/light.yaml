@@ -1,0 +1,45 @@
+# Light grid — daylight-office theme.
+
+theme_id: light
+display_name: "Light grid"
+description: >
+  Paper-white page, slate text, muted status accents. For
+  well-lit control rooms and outdoor use where reflected light
+  drowns the dark theme.
+kind: light
+
+font_family: "-apple-system, 'SF Pro Text', 'Segoe UI', sans-serif"
+monospace_family: "'SF Mono', 'Menlo', monospace"
+base_font_size_pt: 12
+
+surface:
+  base: "#f5f7fb"
+  panel: "#ffffff"
+  panel_alt: "#eef2f8"
+  border: "#cbd3dd"
+
+text:
+  primary: "#1a1f29"
+  muted: "#58616e"
+  subtle: "#8a94a3"
+
+accent: "#1769d8"
+
+status:
+  ok: "#1f8a3a"
+  warn: "#c67e05"
+  active: "#1769d8"
+  scene: "#b23434"
+  muted: "#8a94a3"
+
+priority:
+  p1: "#b23434"
+  p2: "#c67e05"
+  p3: "#977f00"
+  p4: "#3d5f8a"
+  p5: "#58616e"
+
+service:
+  police: "#1769d8"
+  fire_rescue: "#b23434"
+  ambulance: "#287a21"

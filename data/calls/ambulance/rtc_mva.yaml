@@ -1,0 +1,84 @@
+call_id: amb_rtc_mva
+title: RTC — motorcycle vs car on A1237
+service: ambulance
+difficulty: advanced
+tags: [rtc, trauma, motorcycle]
+
+caller:
+  caller_type: passer_by
+  behaviour: panicked
+  answer_delay_multiplier: 1.4
+  info_error_rate: 0.1
+  extra_lines:
+    - "There's blood everywhere, please hurry!"
+
+opening_line: >
+  There's been an accident on the outer ring road — a motorbike's
+  gone into the back of a car. The rider's on the tarmac, he's not
+  moving much.
+
+summary: >
+  High-speed RTC with a motorcyclist down. Possible major trauma.
+
+questions:
+  - question_id: consciousness
+    prompt: "Is the rider conscious?"
+    answers:
+      - text: "He's groaning but his eyes are closed."
+        info: { consciousness: reduced }
+        priority_override: P1
+      - text: "He's sitting up now and talking."
+        info: { consciousness: alert }
+
+  - question_id: entrapment
+    prompt: "Is anyone trapped in the car?"
+    answers:
+      - text: "Yes, the driver's legs are stuck under the wheel."
+        info: { entrapment: true }
+        priority_override: P1
+      - text: "No, the driver's out and walking around."
+        info: { entrapment: false }
+
+  - question_id: mechanism
+    prompt: "How fast do you think they were going?"
+    answers:
+      - text: "Must've been 60, maybe more — proper dual-carriageway speed."
+        info: { mechanism: high_speed }
+        priority_override: P1
+      - text: "Slow — looked like a parking knock."
+        info: { mechanism: low_speed }
+
+dispatch:
+  recommended_vehicle_categories: [double_crewed_ambulance, rapid_response_vehicle]
+  code: "AMB RED"
+  default_priority: P1
+
+progression:
+  - stage_id: initial
+    duration_seconds: 180
+  - stage_id: major_trauma
+    duration_seconds: 180
+    trigger: { mechanism: high_speed }
+    effects:
+      priority_override: P1
+      additional_resources: { rapid_response_vehicle: 1 }
+      note: "Mechanism consistent with major trauma — HEMS consideration."
+  - stage_id: resolution
+    duration_seconds: 0
+
+dwell:
+  on_scene_s: 180
+  treating_s: 420
+  packaging_s: 180
+
+script_id: ambulance_major_trauma
+
+scenario:
+  address: "A64 eastbound, half a mile past Askham Bar"
+  patient:
+    name: "unknown — motorcyclist"
+    age: 34
+    sex: M
+    chief_complaint: "RTC, motorcyclist thrown, leg injury, breathing fast"
+    conscious: true
+    breathing: true

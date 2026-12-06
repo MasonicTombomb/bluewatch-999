@@ -1,0 +1,29 @@
+service: fire_rescue
+profiles:
+  routine:
+    display_name: "Routine"
+    speed_multiplier: 1.00
+    junction_penalty_multiplier: 1.00
+    emergency_lights: false
+    siren: false
+
+  priority:
+    display_name: "Priority"
+    speed_multiplier: 1.10
+    junction_penalty_multiplier: 0.85
+    emergency_lights: true
+    siren: false
+
+  emergency:
+    display_name: "Emergency"
+    speed_multiplier: 1.25
+    junction_penalty_multiplier: 0.65
+    emergency_lights: true
+    siren: true
+
+  critical:
+    display_name: "Major Incident"
+    speed_multiplier: 1.35
+    junction_penalty_multiplier: 0.55
+    emergency_lights: true
+    siren: true

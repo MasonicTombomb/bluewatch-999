@@ -1,0 +1,29 @@
+# Upper Wharfedale Fell Rescue Association — gameplay MRT team
+# covering the Yorkshire Dales fells north-west of York. Not a
+# real-world dispatch record.
+
+team_id: MRT-UWF-01
+name: "Upper Wharfedale Fell Rescue Association"
+base_address: "Grassington, North Yorkshire BD23 5AT"
+base:
+  latitude: 54.07320
+  longitude: -2.00830
+callout_area_notes: >
+  Upper Wharfedale, Littondale and the fells above Kilnsey. Mutual
+  aid to Swaledale and Cave Rescue Organisation.
+assets:
+  - asset_id: MRT-UWF-LR-01
+    call_sign: "Wharfe 1"
+    kind: land_rover
+    crew_minimum: 3
+    terrain: [road, track, fell]
+  - asset_id: MRT-UWF-ST-01
+    call_sign: "Wharfe Stretcher"
+    kind: stretcher_party
+    crew_minimum: 6
+    terrain: [track, fell, moor, mountain]
+  - asset_id: MRT-UWF-DR-01
+    call_sign: "Wharfe Drone"
+    kind: sarloc_drone
+    crew_minimum: 1
+    terrain: [fell, mountain, moor, water]

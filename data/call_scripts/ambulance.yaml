@@ -1,0 +1,51 @@
+script_id: ambulance_standard_intake
+service: ambulance
+steps:
+  - step_id: service_needed
+    prompt: "Ambulance, fire or police?"
+    info_key: service_requested
+    resolver: service_name
+    reply_template: "{value}"
+  - step_id: address
+    prompt: "What's the exact address of the emergency?"
+    info_key: address
+    resolver: address
+    reply_template: "We're at {value}"
+  - step_id: phone_number
+    prompt: "What number are you calling from, in case we get cut off?"
+    info_key: caller_number
+    resolver: phone_number
+  - step_id: nature
+    prompt: "Tell me exactly what's happened."
+    info_key: nature_of_emergency
+    resolver: nature
+    reply_template: "{value}"
+  - step_id: patient_name
+    prompt: "What's the patient's name, if you know?"
+    info_key: patient_name
+    resolver: patient.name
+    reply_template: "Their name's {value}"
+    required: false
+  - step_id: patient_age
+    prompt: "How old are they, roughly?"
+    info_key: patient_age
+    resolver: patient.age
+    reply_template: "About {value}"
+  - step_id: patient_sex
+    prompt: "Male or female?"
+    info_key: patient_sex
+    resolver: patient.sex
+  - step_id: patient_conscious
+    prompt: "Are they conscious?"
+    info_key: patient_conscious
+    resolver: patient.conscious
+    reply_template: "{value}"
+  - step_id: patient_breathing
+    prompt: "Are they breathing normally?"
+    info_key: patient_breathing
+    resolver: patient.breathing
+    reply_template: "{value}"
+  - step_id: chief_complaint
+    prompt: "What's the main problem — pain, bleeding, anything else?"
+    info_key: chief_complaint
+    resolver: patient.chief_complaint

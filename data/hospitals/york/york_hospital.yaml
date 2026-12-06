@@ -1,0 +1,35 @@
+# York Hospital — Wigginton Road, York.
+# Teaching hospital trust: ED, HASU stroke unit, maternity, paeds ED.
+# Not a designated Major Trauma Centre.
+
+hospital_id: HOS-YRK-YORK
+name: "York Hospital"
+address: "Wigginton Rd, York YO31 8HE"
+location:
+  latitude: 53.96960
+  longitude: -1.08680
+catchment_notes: >
+  City of York and north Ryedale. Primary ED for the simulator's
+  home region. Trauma above the local threshold bypasses to Leeds
+  General Infirmary.
+facilities:
+  - facility_type: ed
+    display_name: "A&E (Emergency Department)"
+    capacity: 20
+    mean_turnaround_min: 25
+  - facility_type: hasu
+    display_name: "Stroke unit (HASU)"
+    capacity: 4
+    mean_turnaround_min: 45
+  - facility_type: maternity
+    display_name: "Maternity (labour ward)"
+    capacity: 8
+    mean_turnaround_min: 60
+  - facility_type: paeds_ed
+    display_name: "Paediatric ED"
+    capacity: 6
+    mean_turnaround_min: 30
+  - facility_type: itu
+    display_name: "ITU"
+    capacity: 4
+    mean_turnaround_min: 240

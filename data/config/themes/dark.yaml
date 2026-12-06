@@ -1,0 +1,45 @@
+# Dark grid — the default Bluewatch control-room theme.
+
+theme_id: dark
+display_name: "Dark grid"
+description: >
+  Near-black panels, restrained chrome. The default. Modelled on UK
+  CAD workstation aesthetics; bright colour is reserved for status
+  signalling.
+kind: dark
+
+font_family: "-apple-system, 'SF Pro Text', 'Segoe UI', sans-serif"
+monospace_family: "'SF Mono', 'Menlo', monospace"
+base_font_size_pt: 12
+
+surface:
+  base: "#0b0e13"
+  panel: "#141821"
+  panel_alt: "#1b212c"
+  border: "#242b36"
+
+text:
+  primary: "#d6e0ea"
+  muted: "#8a94a3"
+  subtle: "#5d6673"
+
+accent: "#3bb4ff"
+
+status:
+  ok: "#4caf50"
+  warn: "#f5a623"
+  active: "#3bb4ff"
+  scene: "#e65050"
+  muted: "#6d7584"
+
+priority:
+  p1: "#e65050"
+  p2: "#f5a623"
+  p3: "#e5c82c"
+  p4: "#6c88b4"
+  p5: "#5d6673"
+
+service:
+  police: "#2c6ef2"
+  fire_rescue: "#d9534f"
+  ambulance: "#4EA12F"

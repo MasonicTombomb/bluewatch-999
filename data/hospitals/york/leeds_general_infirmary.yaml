@@ -1,0 +1,38 @@
+# Leeds General Infirmary — the regional Major Trauma Centre and
+# primary PCI hospital for West Yorkshire. Trauma bypass destination
+# for York territory.
+
+hospital_id: HOS-LDS-LGI
+name: "Leeds General Infirmary"
+address: "Great George St, Leeds LS1 3EX"
+location:
+  latitude: 53.80170
+  longitude: -1.55100
+catchment_notes: >
+  Regional adult MTC + primary PCI centre + paediatric MTC. Direct
+  destination for major trauma and STEMI from York.
+facilities:
+  - facility_type: ed
+    display_name: "A&E"
+    capacity: 30
+    mean_turnaround_min: 30
+  - facility_type: mtc
+    display_name: "Trauma bay (MTC)"
+    capacity: 3
+    mean_turnaround_min: 60
+  - facility_type: pci
+    display_name: "Primary PCI / cath lab"
+    capacity: 2
+    mean_turnaround_min: 90
+  - facility_type: paeds_ed
+    display_name: "Children's ED (MTC)"
+    capacity: 10
+    mean_turnaround_min: 40
+  - facility_type: burns_unit
+    display_name: "Burns unit (regional)"
+    capacity: 3
+    mean_turnaround_min: 240
+  - facility_type: itu
+    display_name: "ITU"
+    capacity: 8
+    mean_turnaround_min: 360

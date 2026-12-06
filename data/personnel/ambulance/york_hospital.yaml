@@ -1,0 +1,11 @@
+# York Hospital standby-point roster.
+service: ambulance
+station_id: AMB-STN-YRK-HOS
+personnel:
+  - { person_id: AMB-HOS-PM-001, display_name: PM Okoli,    service: ambulance, rank: PM,  crew_role: paramedic, home_station: AMB-STN-YRK-HOS, qualifications: [paramedic, als] }
+  - { person_id: AMB-HOS-PM-002, display_name: PM Palmer,   service: ambulance, rank: PM,  crew_role: paramedic, home_station: AMB-STN-YRK-HOS, qualifications: [paramedic, als] }
+  - { person_id: AMB-HOS-PM-003, display_name: PM Quarshie, service: ambulance, rank: PM,  crew_role: paramedic, home_station: AMB-STN-YRK-HOS, qualifications: [paramedic, als, rrv] }
+  - { person_id: AMB-HOS-PM-004, display_name: PM Rayner,   service: ambulance, rank: PM,  crew_role: paramedic, home_station: AMB-STN-YRK-HOS, qualifications: [paramedic, als] }
+  - { person_id: AMB-HOS-ECSW-01, display_name: ECSW Shah,  service: ambulance, rank: ECSW, crew_role: ecsw, home_station: AMB-STN-YRK-HOS, qualifications: [ecsw] }
+  - { person_id: AMB-HOS-ECSW-02, display_name: ECSW Tyrer, service: ambulance, rank: ECSW, crew_role: ecsw, home_station: AMB-STN-YRK-HOS, qualifications: [ecsw] }
+  - { person_id: AMB-HOS-ECSW-03, display_name: ECSW Usher, service: ambulance, rank: ECSW, crew_role: ecsw, home_station: AMB-STN-YRK-HOS, qualifications: [ecsw] }

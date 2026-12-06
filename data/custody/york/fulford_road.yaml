@@ -1,0 +1,27 @@
+# Fulford Road custody — North Yorkshire Police's York custody
+# facility, co-located with the divisional HQ.
+
+facility_id: CUS-YRK-FUL
+name: "Fulford Rd Custody"
+address: "Fulford Rd, York YO10 4BY"
+location:
+  latitude: 53.94531
+  longitude: -1.07635
+suites:
+  - facility_type: custody_cell
+    display_name: "Custody cells"
+    capacity: 16
+    accepts_reasons: [custody_standard, custody_vulnerable, custody_juvenile]
+    accepts_juvenile: true
+  - facility_type: custody_charge
+    display_name: "Charge / booking suite"
+    capacity: 4
+    accepts_reasons: [custody_charge_direct, custody_standard]
+  - facility_type: mh_136
+    display_name: "Mental health s.136 suite"
+    capacity: 2
+    accepts_reasons: [custody_vulnerable]
+  - facility_type: forensic_bay
+    display_name: "Forensic examination bay"
+    capacity: 1
+    accepts_reasons: [custody_standard, custody_vulnerable]

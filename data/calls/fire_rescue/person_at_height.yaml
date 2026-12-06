@@ -1,0 +1,63 @@
+call_id: fire_person_at_height
+title: Person on roof — mental-health concern
+service: fire_rescue
+difficulty: advanced
+tags: [rescue_at_height, joint_response]
+
+caller:
+  caller_type: resident
+  behaviour: panicked
+
+opening_line: >
+  My neighbour's up on his roof again — he's sitting on the ridge
+  and he won't come down. His wife's on the phone to the police too.
+
+summary: >
+  Person at height, possible mental-health crisis. Joint
+  police/ambulance response.
+
+questions:
+  - question_id: height
+    prompt: "How many stories up — rough estimate?"
+    answers:
+      - text: "Two-storey terrace."
+        info: { height_m: 7 }
+      - text: "Three-storey Victorian."
+        info: { height_m: 10 }
+
+  - question_id: stability
+    prompt: "Is he moving about or sitting still?"
+    answers:
+      - text: "Shuffling along the ridge, unsteady."
+        info: { stability: unsteady }
+        priority_override: P1
+      - text: "Sitting still."
+        info: { stability: still }
+
+dispatch:
+  recommended_vehicle_categories: [aerial_appliance, heavy_fire_appliance, heavy_rescue]
+  code: "FIRE ORANGE"
+  default_priority: P2
+
+progression:
+  - stage_id: initial
+    duration_seconds: 240
+  - stage_id: aerial_deploy
+    duration_seconds: 300
+    trigger: { stability: unsteady }
+    effects:
+      additional_resources: { double_crewed_ambulance: 1, response_car: 1 }
+      note: "Aerial deploys — negotiator and medical on standby."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "15 Queen Victoria Street, terraced house"
+  fire:
+    structure_type: "dwelling — Victorian terrace, roof ridge"
+    persons_reporting: true
+    fire_visible: false
+    size: "none"
+  extras:
+    caller_safe: "yes, I'm two doors down"
+    person_description: "male neighbour, 40s, known mental health, won't come down"

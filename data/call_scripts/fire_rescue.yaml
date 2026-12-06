@@ -1,0 +1,36 @@
+script_id: fire_rescue_standard_intake
+service: fire_rescue
+steps:
+  - step_id: service_needed
+    prompt: "Fire, ambulance or police?"
+    info_key: service_requested
+    resolver: service_name
+  - step_id: address
+    prompt: "What's the address of the fire?"
+    info_key: address
+    resolver: address
+    reply_template: "{value}"
+  - step_id: nature
+    prompt: "What's on fire?"
+    info_key: nature_of_emergency
+    resolver: nature
+  - step_id: structure_type
+    prompt: "Is it a house, a business, a vehicle, or something else?"
+    info_key: structure_type
+    resolver: fire.structure_type
+  - step_id: persons_reporting
+    prompt: "Is anyone inside?"
+    info_key: persons_reporting
+    resolver: fire.persons_reporting
+  - step_id: fire_visible
+    prompt: "Can you see flames, or just smoke?"
+    info_key: fire_visible
+    resolver: fire.fire_visible
+  - step_id: fire_size
+    prompt: "How big is the fire?"
+    info_key: fire_size
+    resolver: fire.size
+  - step_id: caller_safe
+    prompt: "Are you in a safe place away from the smoke?"
+    info_key: caller_safe
+    resolver: caller_safe

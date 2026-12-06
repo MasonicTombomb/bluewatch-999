@@ -1,0 +1,73 @@
+call_id: pol_welfare_elderly
+title: Welfare check — elderly neighbour
+service: police
+difficulty: easy
+tags: [welfare, routine]
+
+caller:
+  caller_type: concerned_neighbour
+  behaviour: calm
+  answer_delay_multiplier: 1.0
+
+opening_line: >
+  Hi, I'm worried about my elderly neighbour. I haven't seen her for a
+  couple of days and she normally takes her bins out on a Tuesday.
+
+summary: >
+  A concerned neighbour requests a welfare check on a resident they
+  haven't seen for 48 hours.
+
+questions:
+  - question_id: contact_attempted
+    prompt: "Have you tried knocking or ringing her?"
+    answers:
+      - text: "Yes — no reply either time I tried."
+        info: { contact_attempted: true, contact_response: none }
+      - text: "No, I didn't want to intrude."
+        info: { contact_attempted: false }
+
+  - question_id: mobility
+    prompt: "Does she have any mobility or health issues you're aware of?"
+    answers:
+      - text: "Yes, she uses a walking frame and has heart problems."
+        info: { medical_vulnerability: true }
+        priority_override: P2
+      - text: "No, she's generally well."
+        info: { medical_vulnerability: false }
+
+  - question_id: keys
+    prompt: "Does anyone have a spare key to the property?"
+    answers:
+      - text: "I have a spare — I can meet officers at the address."
+        info: { spare_key_available: true }
+      - text: "No, nobody has one that I know of."
+        info: { spare_key_available: false }
+
+dispatch:
+  recommended_vehicle_categories: [response_car]
+  code: "POL YELLOW"
+  default_priority: P3
+
+progression:
+  - stage_id: initial
+    duration_seconds: 300
+  - stage_id: escalation
+    duration_seconds: 120
+    trigger: { medical_vulnerability: true }
+    effects:
+      priority_override: P2
+      additional_resources: { double_crewed_ambulance: 1 }
+      note: "Add ambulance — known medical vulnerability."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "33 Clarence Street"
+  suspect:
+    description: "no suspect — concern for occupant, Mrs Wilson, 88"
+    weapons: "none"
+    direction_of_travel: "not applicable"
+    number: null
+  extras:
+    caller_safe: "yes, I'm her neighbour"
+    victim_injured: "unknown — no answer at the door for two days"

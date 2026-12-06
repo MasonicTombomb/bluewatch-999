@@ -1,0 +1,82 @@
+# York incident-hotspot catalogue (Phase 18). Bluewatch gameplay only.
+#
+# Weighted locations the MissionGenerator samples. A hotspot with no
+# `service_affinity` matches every service.
+
+region: york
+hotspots:
+  - name: york_minster_area
+    latitude: 53.9622
+    longitude: -1.0808
+    weight: 3.0
+    tags: [city_centre, tourists]
+
+  - name: micklegate_night_life
+    latitude: 53.9586
+    longitude: -1.0876
+    weight: 3.5
+    service_affinity: [police, ambulance]
+    tags: [night_life, city_centre]
+
+  - name: railway_station
+    latitude: 53.9583
+    longitude: -1.0931
+    weight: 2.0
+    tags: [transport_hub, city_centre]
+
+  - name: fulford_road_arterial
+    latitude: 53.9463
+    longitude: -1.0725
+    weight: 2.5
+    tags: [arterial, rtc_hotspot]
+
+  - name: a1237_outer_ring_north
+    latitude: 54.0081
+    longitude: -1.0996
+    weight: 2.0
+    service_affinity: [police, ambulance, fire_rescue]
+    tags: [arterial, dual_carriageway, rtc_hotspot]
+
+  - name: a64_dualcarriageway_east
+    latitude: 53.9547
+    longitude: -1.0199
+    weight: 2.0
+    tags: [arterial, dual_carriageway, rtc_hotspot]
+
+  - name: acomb_residential
+    latitude: 53.9623
+    longitude: -1.1278
+    weight: 1.5
+    tags: [residential]
+
+  - name: clifton_residential
+    latitude: 53.9770
+    longitude: -1.0919
+    weight: 1.5
+    tags: [residential]
+
+  - name: tang_hall_estate
+    latitude: 53.9601
+    longitude: -1.0529
+    weight: 1.2
+    tags: [residential]
+
+  - name: fishergate_industrial
+    latitude: 53.9513
+    longitude: -1.0747
+    weight: 1.0
+    service_affinity: [fire_rescue, ambulance]
+    tags: [industrial]
+
+  - name: university_campus
+    latitude: 53.9460
+    longitude: -1.0530
+    weight: 1.3
+    tags: [campus]
+
+  - name: york_hospital_area
+    latitude: 53.9719
+    longitude: -1.0878
+    weight: 1.5
+    service_affinity: [ambulance, police]
+    tags: [hospital_catchment]

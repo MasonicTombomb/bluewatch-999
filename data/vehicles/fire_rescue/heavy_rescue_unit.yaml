@@ -1,0 +1,109 @@
+# Heavy Rescue Unit (HRU) / Rescue Tender.
+# The specialist cutting-and-stabilisation asset for complex RTCs, machinery
+# entanglement, and urban search & rescue. Represents a Scania P410 6x4 with
+# a Rosenbauer-style rescue body.
+
+vehicle_profile: fire_rescue_heavy_rescue_unit
+display_name: "Heavy Rescue Unit (Scania P410 6x4)"
+service: fire_rescue
+category: heavy_rescue
+role_tags: [complex_rescue, usar_support, machinery_entrapment, water_rescue_support]
+
+vehicle:
+  manufacturer: Scania
+  model: "P410 6x4 CB"
+  year_range: [2019, 2026]
+  bodywork: rescue_tender_body
+  drive: "6x4"
+
+performance:
+  maximum_speed_kmh: 100
+  cruise_speed_kmh: 85
+  acceleration_0_100_kmh_s: 28
+  acceleration_mps2: 0.99
+  braking_100_0_m: 70
+  deceleration_mps2: 5.51
+  turning_factor: 0.55
+
+dimensions:
+  length_m: 9.20
+  width_m: 2.55
+  height_m: 3.40
+  wheelbase_m: 4.900
+
+mass:
+  tonnes: 18.0
+  kerb_weight_kg: 16500
+  gross_vehicle_weight_kg: 22000
+
+fuel:
+  type: diesel
+  tank_capacity_l: 400
+  consumption_l_per_100km: 42
+  range_km: 950
+
+warning_equipment:
+  blue_lights: true
+  siren: true
+  rear_red_lights: true
+  stop_lights: true
+  leds_front: true
+  leds_side: true
+  leds_rear: true
+
+livery:
+  marked: true
+  battenberg: true
+  chequered: true
+  colour_primary: "#B82020"
+  colour_secondary: "#FFEB00"
+
+road_preferences:
+  avoid_weight_restricted_roads: true
+  avoid_height_restricted_roads: true
+  avoid_unpaved: false
+  minimum_lane_width_m: 3.2
+
+crew_requirements:
+  minimum: { firefighter: 4 }
+  preferred: { firefighter: 5, crew_manager: 1 }
+  qualifications_required: [technical_rescue_operator, appliance_driver]
+  qualifications_preferred: [usar_technician, line_rescue_technician]
+
+equipment:
+  - { item: holmatro_pentheon_cutter, quantity: 1 }
+  - { item: holmatro_pentheon_spreader, quantity: 1 }
+  - { item: holmatro_pentheon_ram, quantity: 2 }
+  - { item: battery_cutter_s_t_cu, quantity: 2 }
+  - { item: holmatro_pedal_cutter, quantity: 1 }
+  - { item: paratech_struts, quantity: 1 }
+  - { item: paratech_airshore, quantity: 1 }
+  - { item: pneumatic_lifting_bag_set, quantity: 1 }
+  - { item: chain_block_3t, quantity: 2 }
+  - { item: concrete_breaker_hilti, quantity: 2 }
+  - { item: rotary_saw_320mm, quantity: 2 }
+  - { item: generator_portable, quantity: 2 }
+  - { item: floodlight_telescopic, quantity: 4 }
+  - { item: thermal_imaging_camera, quantity: 2 }
+  - { item: four_gas_detector, quantity: 2 }
+  - { item: line_rescue_kit_rope, quantity: 1 }
+  - { item: breathing_apparatus_scott, quantity: 4 }
+  - { item: first_aid_responder_kit, quantity: 1 }
+
+capabilities:
+  - heavy_extrication
+  - structural_collapse_rescue
+  - trench_rescue
+  - confined_space_rescue
+  - machinery_entrapment
+  - large_vehicle_stabilisation
+  - usar_cat_b
+
+cost:
+  purchase_gbp: 420000
+  annual_running_gbp: 48000
+
+notes: >
+  Specialist asset. Does not routinely attend fires — mobilised to persons
+  trapped, structural collapse, or complex entrapment. Hydraulic kit is a
+  generation beyond the standard pump's rescue set.

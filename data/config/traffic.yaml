@@ -1,0 +1,33 @@
+# Bluewatch diurnal traffic profile (Phase 11, roadmap §14).
+#
+# Per-highway class speed multipliers across the day. The
+# TrafficService samples the current sim-hour and scales the
+# free-flow speed on every edge of that class via EdgeModifier.
+# Multipliers are a gameplay model — not a real traffic sim.
+
+# Hours 0..23 → speed multiplier for that hour.
+hours:
+  "0": { motorway: 1.00, trunk: 1.00, primary: 1.00, secondary: 1.00, tertiary: 1.00, residential: 1.00 }
+  "1": { motorway: 1.00, trunk: 1.00, primary: 1.00, secondary: 1.00, tertiary: 1.00, residential: 1.00 }
+  "2": { motorway: 1.00, trunk: 1.00, primary: 1.00, secondary: 1.00, tertiary: 1.00, residential: 1.00 }
+  "3": { motorway: 1.00, trunk: 1.00, primary: 1.00, secondary: 1.00, tertiary: 1.00, residential: 1.00 }
+  "4": { motorway: 1.00, trunk: 1.00, primary: 1.00, secondary: 1.00, tertiary: 1.00, residential: 1.00 }
+  "5": { motorway: 1.00, trunk: 1.00, primary: 1.00, secondary: 1.00, tertiary: 1.00, residential: 1.00 }
+  "6": { motorway: 0.90, trunk: 0.90, primary: 0.85, secondary: 0.90, tertiary: 0.95, residential: 1.00 }
+  "7": { motorway: 0.65, trunk: 0.60, primary: 0.55, secondary: 0.70, tertiary: 0.80, residential: 0.95 }
+  "8": { motorway: 0.45, trunk: 0.40, primary: 0.40, secondary: 0.55, tertiary: 0.70, residential: 0.90 }
+  "9": { motorway: 0.70, trunk: 0.70, primary: 0.70, secondary: 0.80, tertiary: 0.90, residential: 0.95 }
+  "10": { motorway: 0.85, trunk: 0.85, primary: 0.85, secondary: 0.90, tertiary: 0.95, residential: 1.00 }
+  "11": { motorway: 0.85, trunk: 0.85, primary: 0.85, secondary: 0.90, tertiary: 0.95, residential: 1.00 }
+  "12": { motorway: 0.80, trunk: 0.75, primary: 0.75, secondary: 0.85, tertiary: 0.90, residential: 0.95 }
+  "13": { motorway: 0.85, trunk: 0.85, primary: 0.80, secondary: 0.90, tertiary: 0.95, residential: 1.00 }
+  "14": { motorway: 0.85, trunk: 0.85, primary: 0.85, secondary: 0.90, tertiary: 0.95, residential: 1.00 }
+  "15": { motorway: 0.75, trunk: 0.70, primary: 0.70, secondary: 0.80, tertiary: 0.90, residential: 0.95 }
+  "16": { motorway: 0.55, trunk: 0.50, primary: 0.50, secondary: 0.65, tertiary: 0.80, residential: 0.95 }
+  "17": { motorway: 0.40, trunk: 0.40, primary: 0.40, secondary: 0.55, tertiary: 0.75, residential: 0.90 }
+  "18": { motorway: 0.60, trunk: 0.55, primary: 0.55, secondary: 0.70, tertiary: 0.85, residential: 0.95 }
+  "19": { motorway: 0.85, trunk: 0.85, primary: 0.80, secondary: 0.90, tertiary: 0.95, residential: 1.00 }
+  "20": { motorway: 0.95, trunk: 0.95, primary: 0.90, secondary: 0.95, tertiary: 1.00, residential: 1.00 }
+  "21": { motorway: 1.00, trunk: 1.00, primary: 1.00, secondary: 1.00, tertiary: 1.00, residential: 1.00 }
+  "22": { motorway: 1.00, trunk: 1.00, primary: 1.00, secondary: 1.00, tertiary: 1.00, residential: 1.00 }
+  "23": { motorway: 1.00, trunk: 1.00, primary: 1.00, secondary: 1.00, tertiary: 1.00, residential: 1.00 }

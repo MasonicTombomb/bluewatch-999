@@ -1,0 +1,100 @@
+# Incident Command Unit (ICU) / Operational Command Unit.
+# Mobile command room for large or protracted incidents — Level 2 and above.
+# Typically a MAN TGL 12.250 with a Carmichael or Wilkers body housing
+# briefing table, radio consoles, UHF/VHF, 4G/5G uplink and a projector bay.
+
+vehicle_profile: fire_rescue_incident_command_unit
+display_name: "Incident Command Unit (MAN TGL 12.250)"
+service: fire_rescue
+category: command_support
+role_tags: [command_support, protracted_incident, multi_agency_coordination]
+
+vehicle:
+  manufacturer: MAN
+  model: "TGL 12.250 BL"
+  year_range: [2018, 2026]
+  bodywork: command_box_body
+  drive: "4x2"
+
+performance:
+  maximum_speed_kmh: 100
+  cruise_speed_kmh: 90
+  acceleration_0_100_kmh_s: 30
+  acceleration_mps2: 0.93
+  braking_100_0_m: 60
+  deceleration_mps2: 6.43
+  turning_factor: 0.58
+
+dimensions:
+  length_m: 8.60
+  width_m: 2.50
+  height_m: 3.45
+  wheelbase_m: 4.500
+
+mass:
+  tonnes: 11.0
+  kerb_weight_kg: 10200
+  gross_vehicle_weight_kg: 12000
+
+fuel:
+  type: diesel
+  tank_capacity_l: 300
+  consumption_l_per_100km: 24
+  range_km: 1200
+
+warning_equipment:
+  blue_lights: true
+  siren: true
+  rear_red_lights: true
+  stop_lights: true
+  leds_front: true
+  leds_side: true
+  leds_rear: true
+
+livery:
+  marked: true
+  battenberg: true
+  colour_primary: "#B82020"
+  colour_secondary: "#FFEB00"
+
+road_preferences:
+  avoid_weight_restricted_roads: true
+  avoid_height_restricted_roads: true
+  avoid_unpaved: true
+  minimum_lane_width_m: 3.0
+
+crew_requirements:
+  minimum: { firefighter: 2, station_manager: 1 }
+  preferred: { firefighter: 3, station_manager: 1, control_officer: 1 }
+  qualifications_required: [appliance_driver, command_support_operator]
+  qualifications_preferred: [level_2_incident_commander]
+
+equipment:
+  - { item: command_briefing_table, quantity: 1 }
+  - { item: tactical_mapping_plotter, quantity: 1 }
+  - { item: tetra_airwave_console, quantity: 4 }
+  - { item: vhf_scanner, quantity: 2 }
+  - { item: 4g_5g_uplink, quantity: 1 }
+  - { item: satellite_phone, quantity: 2 }
+  - { item: whiteboard_dry_wipe, quantity: 2 }
+  - { item: projector_portable, quantity: 1 }
+  - { item: external_awning, quantity: 1 }
+  - { item: floodlight_telescopic, quantity: 4 }
+  - { item: generator_onboard, quantity: 1 }
+  - { item: welfare_canteen_pack, quantity: 1 }
+
+capabilities:
+  - command_support
+  - multi_agency_briefing
+  - casualty_bureau_liaison
+  - operational_sector_coordination
+  - welfare_hub
+
+cost:
+  purchase_gbp: 350000
+  annual_running_gbp: 28000
+
+notes: >
+  Mobilised on level 2+ incidents, major incidents, and pre-planned events.
+  External side extends and roof-mounted mast extends operational working
+  area; typical set-up time is 10 minutes once deployed and chocked.

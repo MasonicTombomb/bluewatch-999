@@ -1,0 +1,103 @@
+# Hazardous Area Response Team (HART) vehicle.
+# Specialist pre-hospital asset for CBRN, confined-space, working-at-height
+# and water/mud incidents. Each HART team runs a mix of 4x4s; this profile
+# models the current standard Mercedes-Benz Vito 119 CDI 4x4 in HART spec.
+
+vehicle_profile: ambulance_hart_vehicle
+display_name: "HART Response Vehicle (Mercedes Vito 119 4x4)"
+service: ambulance
+category: hart_vehicle
+role_tags: [hart_response, cbrn_entry, rescue_at_height, water_rescue_support, usar]
+
+vehicle:
+  manufacturer: Mercedes-Benz
+  model: "Vito 119 CDI 4x4 Tourer"
+  year_range: [2020, 2026]
+  bodywork: panel_van_conversion
+  drive: AWD
+
+performance:
+  maximum_speed_kmh: 180
+  cruise_speed_kmh: 130
+  acceleration_0_100_kmh_s: 10.9
+  acceleration_mps2: 2.55
+  braking_100_0_m: 42
+  deceleration_mps2: 9.19
+  turning_factor: 0.82
+
+dimensions:
+  length_m: 5.140
+  width_m: 1.928
+  height_m: 1.910
+  wheelbase_m: 3.200
+
+mass:
+  tonnes: 2.5
+  kerb_weight_kg: 2100
+  gross_vehicle_weight_kg: 3200
+
+fuel:
+  type: diesel
+  tank_capacity_l: 70
+  consumption_l_per_100km: 9.0
+  range_km: 780
+
+warning_equipment:
+  blue_lights: true
+  siren: true
+  rear_red_lights: true
+  stop_lights: true
+  leds_front: true
+  leds_side: true
+  leds_rear: true
+
+livery:
+  marked: true
+  battenberg: true
+  colour_primary: "#FFFFFF"
+  colour_secondary: "#C8102E"
+
+road_preferences:
+  avoid_weight_restricted_roads: false
+  avoid_height_restricted_roads: true
+  avoid_unpaved: false
+  minimum_lane_width_m: 2.6
+
+crew_requirements:
+  minimum: { hart_paramedic: 2 }
+  preferred: { hart_paramedic: 3 }
+  qualifications_required: [hart_qualified, blue_light_driver, paramedic_hcpc_registered]
+  qualifications_preferred: [hart_tactical_medic, specialist_paramedic]
+
+equipment:
+  - { item: hart_prps_suit, quantity: 4 }
+  - { item: breathing_apparatus_long_duration, quantity: 4 }
+  - { item: four_gas_detector, quantity: 2 }
+  - { item: hart_ballistic_vest, quantity: 4 }
+  - { item: hart_ballistic_helmet, quantity: 4 }
+  - { item: swah_suit_water, quantity: 4 }
+  - { item: rope_rescue_set, quantity: 1 }
+  - { item: stretcher_titan_rescue, quantity: 1 }
+  - { item: splint_set_rescue, quantity: 1 }
+  - { item: tactical_medic_bag, quantity: 2 }
+  - { item: defibrillator_12_lead, quantity: 1 }
+  - { item: oxygen_cylinder_d, quantity: 4 }
+  - { item: celox_tq, quantity: 6 }
+  - { item: mdt_tablet, quantity: 1 }
+
+capabilities:
+  - cbrn_warm_zone_care
+  - marauding_terrorist_attack_response_mtfa
+  - working_at_height_casualty
+  - swift_water_rescue_care
+  - confined_space_care
+  - usar_medical_support
+
+cost:
+  purchase_gbp: 115000
+  annual_running_gbp: 24000
+
+notes: >
+  Mobilised from a central regional HART base on a national framework.
+  Crews typically live and shift from the vehicle for the duration of a
+  major incident; stow is engineered for long-duration kit retrieval.

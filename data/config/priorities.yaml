@@ -1,0 +1,46 @@
+# Bluewatch priority bands (roadmap §5.1 / §7).
+#
+# Gameplay bands P1 (most urgent) through P5 (least). Each band maps to
+# a default response_level (ResponseLevel enum) and carries a
+# target_response_seconds the UI uses to colour overdue incidents.
+# Service codes under data/codes/*/*.yaml override these per code.
+#
+# Not statutory priorities. Bluewatch labels only.
+
+bands:
+  - priority: P1
+    display_name: "P1 — Life threatened / critical"
+    response_level: critical
+    target_response_seconds: 480
+    description: >
+      Immediate threat to life, property or public safety. Dispatch
+      recommends the nearest capable unit regardless of station home.
+
+  - priority: P2
+    display_name: "P2 — Emergency"
+    response_level: emergency
+    target_response_seconds: 900
+    description: >
+      Serious incident with ongoing risk. Blue-light response.
+
+  - priority: P3
+    display_name: "P3 — Priority"
+    response_level: priority
+    target_response_seconds: 1800
+    description: >
+      Significant incident, but no immediate threat to life.
+
+  - priority: P4
+    display_name: "P4 — Scheduled"
+    response_level: routine
+    target_response_seconds: 3600
+    description: >
+      Non-urgent attendance; dispatched when a suitable unit is free.
+
+  - priority: P5
+    display_name: "P5 — Resolution without attendance"
+    response_level: routine
+    target_response_seconds: 7200
+    description: >
+      Advice, referral or follow-up — attendance only if circumstances
+      change.

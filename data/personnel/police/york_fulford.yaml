@@ -1,0 +1,29 @@
+# Roster for the Fulford Rd divisional headquarters. Sized so each
+# housed vehicle class can be crewed to its minimum from on-duty staff.
+service: police
+station_id: POL-STN-YRK-FUL
+personnel:
+  # Response / traffic / motorbike officers
+  - { person_id: POL-FUL-P-001, display_name: PC Allerton,    service: police, rank: PC,  crew_role: officers, home_station: POL-STN-YRK-FUL }
+  - { person_id: POL-FUL-P-002, display_name: PC Bennett,     service: police, rank: PC,  crew_role: officers, home_station: POL-STN-YRK-FUL }
+  - { person_id: POL-FUL-P-003, display_name: PC Carter,      service: police, rank: PC,  crew_role: officers, home_station: POL-STN-YRK-FUL }
+  - { person_id: POL-FUL-P-004, display_name: PC Dunn,        service: police, rank: PC,  crew_role: officers, home_station: POL-STN-YRK-FUL }
+  - { person_id: POL-FUL-P-005, display_name: PC Edwards,     service: police, rank: PC,  crew_role: officers, home_station: POL-STN-YRK-FUL }
+  - { person_id: POL-FUL-P-006, display_name: PC Foulds,      service: police, rank: PC,  crew_role: officers, home_station: POL-STN-YRK-FUL }
+  - { person_id: POL-FUL-P-007, display_name: PC Gilchrist,   service: police, rank: PC,  crew_role: officers, home_station: POL-STN-YRK-FUL }
+  - { person_id: POL-FUL-P-008, display_name: PC Harding,     service: police, rank: PC,  crew_role: officers, home_station: POL-STN-YRK-FUL }
+  - { person_id: POL-FUL-P-009, display_name: PC Ingham,      service: police, rank: PC,  crew_role: officers, home_station: POL-STN-YRK-FUL }
+  - { person_id: POL-FUL-P-010, display_name: PC Jarvis,      service: police, rank: PC,  crew_role: officers, home_station: POL-STN-YRK-FUL }
+  - { person_id: POL-FUL-S-001, display_name: Sgt Kershaw,    service: police, rank: PS,  crew_role: sergeant, home_station: POL-STN-YRK-FUL }
+  - { person_id: POL-FUL-S-002, display_name: Sgt Lambert,    service: police, rank: PS,  crew_role: sergeant, home_station: POL-STN-YRK-FUL }
+  - { person_id: POL-FUL-I-001, display_name: Insp Marsden,   service: police, rank: PI,  crew_role: officers, home_station: POL-STN-YRK-FUL }
+  # Armed response
+  - { person_id: POL-FUL-AFO-01, display_name: PC Norris,     service: police, rank: PC,  crew_role: authorised_firearms_officer, home_station: POL-STN-YRK-FUL, qualifications: [afo, taser] }
+  - { person_id: POL-FUL-AFO-02, display_name: PC Oldroyd,    service: police, rank: PC,  crew_role: authorised_firearms_officer, home_station: POL-STN-YRK-FUL, qualifications: [afo, taser] }
+  - { person_id: POL-FUL-AFO-03, display_name: PC Priestley,  service: police, rank: PC,  crew_role: authorised_firearms_officer, home_station: POL-STN-YRK-FUL, qualifications: [afo, taser] }
+  # Dog handlers
+  - { person_id: POL-FUL-DH-01,  display_name: PC Quayle,     service: police, rank: PC,  crew_role: dog_handler, home_station: POL-STN-YRK-FUL, qualifications: [dog_handler] }
+  - { person_id: POL-FUL-DH-02,  display_name: PC Rutter,     service: police, rank: PC,  crew_role: dog_handler, home_station: POL-STN-YRK-FUL, qualifications: [dog_handler] }
+  # Motorcycle riders
+  - { person_id: POL-FUL-MC-01,  display_name: PC Sinclair,   service: police, rank: PC,  crew_role: motorcycle_rider, home_station: POL-STN-YRK-FUL, qualifications: [advanced_motorcycle] }
+  - { person_id: POL-FUL-MC-02,  display_name: PC Thornton,   service: police, rank: PC,  crew_role: motorcycle_rider, home_station: POL-STN-YRK-FUL, qualifications: [advanced_motorcycle] }

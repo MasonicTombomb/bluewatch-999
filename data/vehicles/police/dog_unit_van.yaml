@@ -1,0 +1,98 @@
+# Dog Section van — handler plus one or two dogs in a climate-controlled
+# rear pod. Typical UK fleet choice is the Peugeot Expert or VW Transporter
+# converted by specialists such as Lincs-based Horton Cases.
+
+vehicle_profile: police_dog_unit_van
+display_name: "Dog Section Van (Peugeot Expert Long)"
+service: police
+category: dog_unit
+role_tags: [k9_search, tracking, public_order_support, drugs_detection]
+
+vehicle:
+  manufacturer: Peugeot
+  model: "Expert Long 2.0 BlueHDi 180"
+  year_range: [2020, 2026]
+  bodywork: panel_van_conversion
+  drive: FWD
+
+performance:
+  maximum_speed_kmh: 170
+  cruise_speed_kmh: 130
+  acceleration_0_100_kmh_s: 9.9
+  acceleration_mps2: 2.81
+  braking_100_0_m: 41
+  deceleration_mps2: 9.42
+  turning_factor: 0.83
+
+dimensions:
+  length_m: 5.308
+  width_m: 1.920
+  height_m: 1.935
+  wheelbase_m: 3.275
+
+mass:
+  tonnes: 1.82
+  kerb_weight_kg: 1815
+  gross_vehicle_weight_kg: 3000
+
+fuel:
+  type: diesel
+  tank_capacity_l: 69
+  consumption_l_per_100km: 7.5
+  range_km: 920
+
+warning_equipment:
+  blue_lights: true
+  siren: true
+  rear_red_lights: true
+  stop_lights: true
+  leds_front: true
+  leds_side: true
+  leds_rear: true
+
+livery:
+  marked: true
+  battenberg: true
+  colour_primary: "#FFFFFF"
+  colour_secondary: "#002F7F"
+
+road_preferences:
+  avoid_weight_restricted_roads: false
+  avoid_height_restricted_roads: true
+  avoid_unpaved: false
+  minimum_lane_width_m: 2.5
+
+crew_requirements:
+  minimum: { dog_handler: 1 }
+  preferred: { dog_handler: 1 }
+  qualifications_required: [licensed_police_dog_handler, response_driver_standard]
+  qualifications_preferred: [initial_response_dog_instructor]
+
+equipment:
+  - { item: dog_pod_climate_controlled, quantity: 1 }
+  - { item: tracking_long_line_10m, quantity: 2 }
+  - { item: bite_sleeve, quantity: 1 }
+  - { item: muzzle_short, quantity: 2 }
+  - { item: handler_control_stick, quantity: 1 }
+  - { item: drugs_detection_training_aid, quantity: 1 }
+  - { item: body_worn_camera, quantity: 1 }
+  - { item: aed, quantity: 1 }
+  - { item: first_aid_kit, quantity: 1 }
+  - { item: veterinary_first_aid_kit, quantity: 1 }
+  - { item: mdt_tablet, quantity: 1 }
+
+capabilities:
+  - open_area_search
+  - tracking
+  - property_search
+  - public_order_support
+  - bite_work
+  - drugs_passive_detection
+
+cost:
+  purchase_gbp: 55000
+  annual_running_gbp: 16000
+
+notes: >
+  The dog pod carries its own cooling and fan system — critical for welfare
+  and for detaining the vehicle in hot weather without the handler present.

@@ -1,0 +1,35 @@
+# Bluewatch weather regimes (Phase 11, roadmap §14).
+#
+# Each regime bundles a global speed multiplier, a vehicle
+# deceleration multiplier (lower = longer stopping distance in rain
+# or snow), and a visibility rating used by future lighting effects.
+# Regime changes are driven by the scheduler or manual events.
+
+regimes:
+  clear:
+    display_name: "Clear"
+    speed_multiplier: 1.00
+    deceleration_multiplier: 1.00
+    visibility: 1.00
+  drizzle:
+    display_name: "Drizzle"
+    speed_multiplier: 0.95
+    deceleration_multiplier: 0.90
+    visibility: 0.85
+  heavy_rain:
+    display_name: "Heavy rain"
+    speed_multiplier: 0.85
+    deceleration_multiplier: 0.70
+    visibility: 0.60
+  fog:
+    display_name: "Fog"
+    speed_multiplier: 0.80
+    deceleration_multiplier: 0.85
+    visibility: 0.30
+  snow:
+    display_name: "Snow"
+    speed_multiplier: 0.60
+    deceleration_multiplier: 0.50
+    visibility: 0.55
+
+default_regime: clear

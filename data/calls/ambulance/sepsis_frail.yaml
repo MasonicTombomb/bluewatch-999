@@ -1,0 +1,75 @@
+call_id: amb_sepsis_frail
+title: Sepsis — frail elderly, care home
+service: ambulance
+difficulty: intermediate
+tags: [sepsis, elderly, care_home]
+
+caller:
+  caller_type: care_worker
+  behaviour: calm
+
+opening_line: >
+  One of our residents has gone downhill overnight — very hot,
+  shivering, confused. Her blood pressure's low.
+
+summary: >
+  Suspected sepsis in a frail elderly resident. News2 likely high.
+
+questions:
+  - question_id: temp
+    prompt: "What's her temperature?"
+    answers:
+      - text: "39.4."
+        info: { temp: high }
+        priority_override: P1
+      - text: "37.8."
+        info: { temp: mild }
+
+  - question_id: bp
+    prompt: "What's her blood pressure?"
+    answers:
+      - text: "88 over 50."
+        info: { bp: low }
+        priority_override: P1
+      - text: "118 over 70."
+        info: { bp: normal }
+
+  - question_id: mental
+    prompt: "Is she her normal self mentally?"
+    answers:
+      - text: "No, she doesn't know where she is."
+        info: { mental: delirious }
+      - text: "Yes, oriented."
+        info: { mental: oriented }
+
+dispatch:
+  recommended_vehicle_categories: [double_crewed_ambulance]
+  code: "AMB ORANGE"
+  default_priority: P2
+
+progression:
+  - stage_id: initial
+    duration_seconds: 240
+  - stage_id: red_flag
+    duration_seconds: 120
+    trigger: { bp: low }
+    effects:
+      priority_override: P1
+      note: "Red-flag sepsis criteria — IV fluids pathway."
+  - stage_id: resolution
+    duration_seconds: 0
+
+dwell:
+  on_scene_s: 240
+  treating_s: 360
+  packaging_s: 180
+
+scenario:
+  address: "The Rowans care home, Acomb, room 14"
+  patient:
+    name: "Frank Oldfield"
+    age: 82
+    sex: M
+    chief_complaint: "fever, shivering, low urine output, very weak"
+    conscious: true
+    breathing: true

@@ -1,0 +1,29 @@
+service: ambulance
+profiles:
+  routine:
+    display_name: "Category 5 — Routine"
+    speed_multiplier: 1.00
+    junction_penalty_multiplier: 1.00
+    emergency_lights: false
+    siren: false
+
+  priority:
+    display_name: "Category 3/4 — Urgent"
+    speed_multiplier: 1.15
+    junction_penalty_multiplier: 0.80
+    emergency_lights: true
+    siren: false
+
+  emergency:
+    display_name: "Category 2 — Emergency"
+    speed_multiplier: 1.30
+    junction_penalty_multiplier: 0.60
+    emergency_lights: true
+    siren: true
+
+  critical:
+    display_name: "Category 1 — Life-threatening"
+    speed_multiplier: 1.45
+    junction_penalty_multiplier: 0.45
+    emergency_lights: true
+    siren: true

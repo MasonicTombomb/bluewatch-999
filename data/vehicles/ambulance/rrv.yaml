@@ -1,0 +1,102 @@
+# Rapid Response Vehicle (RRV) / Fast Response Unit (FRU).
+# Solo-paramedic car for fast first-on-scene arrival. Carries most of the
+# DCA's clinical kit but no stretcher — conveying to hospital requires a
+# follow-up DCA. Represents a Škoda Kodiaq 2.0 TDI 4x4 — a common UK NHS
+# trust choice.
+
+vehicle_profile: ambulance_rrv
+display_name: "Rapid Response Vehicle (Škoda Kodiaq)"
+service: ambulance
+category: rapid_response_vehicle
+role_tags: [fast_response, solo_paramedic, first_on_scene, conveyance_none]
+
+vehicle:
+  manufacturer: Skoda
+  model: "Kodiaq 2.0 TDI 190 4x4"
+  year_range: [2021, 2026]
+  bodywork: suv
+  drive: AWD
+
+performance:
+  maximum_speed_kmh: 215
+  cruise_speed_kmh: 160
+  acceleration_0_100_kmh_s: 7.6
+  acceleration_mps2: 3.66
+  braking_100_0_m: 36
+  deceleration_mps2: 10.72
+  turning_factor: 0.88
+
+dimensions:
+  length_m: 4.697
+  width_m: 1.882
+  height_m: 1.676
+  wheelbase_m: 2.791
+
+mass:
+  tonnes: 1.84
+  kerb_weight_kg: 1835
+  gross_vehicle_weight_kg: 2510
+
+fuel:
+  type: diesel
+  tank_capacity_l: 58
+  consumption_l_per_100km: 7.0
+  range_km: 820
+
+warning_equipment:
+  blue_lights: true
+  siren: true
+  rear_red_lights: true
+  stop_lights: true
+  leds_front: true
+  leds_side: true
+  leds_rear: true
+
+livery:
+  marked: true
+  battenberg: true
+  colour_primary: "#FFFFFF"
+  colour_secondary: "#4EA12F"
+
+road_preferences:
+  avoid_weight_restricted_roads: false
+  avoid_height_restricted_roads: false
+  avoid_unpaved: false
+  minimum_lane_width_m: 2.4
+
+crew_requirements:
+  minimum: { paramedic: 1 }
+  preferred: { paramedic: 1 }
+  qualifications_required: [blue_light_driver, paramedic_hcpc_registered]
+  qualifications_preferred: [specialist_paramedic_urgent_care, enhanced_care_paramedic]
+
+equipment:
+  - { item: defibrillator_12_lead, quantity: 1 }
+  - { item: paramedic_response_bag, quantity: 1 }
+  - { item: paediatric_response_bag, quantity: 1 }
+  - { item: oxygen_cylinder_d, quantity: 2 }
+  - { item: entonox, quantity: 1 }
+  - { item: iv_kit, quantity: 1 }
+  - { item: splinting_kit, quantity: 1 }
+  - { item: obstetric_pack, quantity: 1 }
+  - { item: suction_portable, quantity: 1 }
+  - { item: ventilator_portable, quantity: 1 }
+  - { item: ultrasound_handheld, quantity: 1 }
+  - { item: body_worn_camera, quantity: 1 }
+  - { item: hi_vis_jacket, quantity: 1 }
+
+capabilities:
+  - fast_response
+  - als_delivery
+  - cardiac_arrest_management
+  - trauma_first_response
+  - no_conveyance
+
+cost:
+  purchase_gbp: 58000
+  annual_running_gbp: 17000
+
+notes: >
+  Target response times for Category 1 incidents depend on fast first-asset
+  arrival; the RRV's job is to stop the clock on that ARP metric and start
+  clinical care before the DCA arrives.

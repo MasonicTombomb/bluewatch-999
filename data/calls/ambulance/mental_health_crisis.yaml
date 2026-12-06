@@ -1,0 +1,77 @@
+call_id: amb_mental_health_crisis
+title: Mental health crisis — person on bridge
+service: ambulance
+difficulty: intermediate
+tags: [mental_health, section_136, joint_response]
+
+caller:
+  caller_type: passer_by
+  behaviour: panicked
+  answer_delay_multiplier: 1.3
+
+opening_line: >
+  There's a young woman on the Ouse Bridge, she's climbed over the
+  railings and she's crying. I'm keeping my distance, she's seen me.
+
+summary: >
+  Person in mental-health crisis on a river bridge. Joint police
+  response needed.
+
+questions:
+  - question_id: position
+    prompt: "Is she still on the far side of the railing?"
+    answers:
+      - text: "Yes, hands on the railing, looking down."
+        info: { position: over_railing }
+        priority_override: P1
+      - text: "She's climbed back and is sitting on the pavement."
+        info: { position: safe_side }
+
+  - question_id: medical
+    prompt: "Can you see any injuries or medication near her?"
+    answers:
+      - text: "She's bleeding from her wrist."
+        info: { injury: self_harm }
+      - text: "Nothing visible."
+        info: { injury: none }
+
+  - question_id: interaction
+    prompt: "Has she said anything you can hear?"
+    answers:
+      - text: "She keeps saying she can't take it any more."
+        info: { ideation: active }
+      - text: "Nothing — just crying."
+        info: { ideation: unclear }
+
+dispatch:
+  recommended_vehicle_categories: [double_crewed_ambulance, response_car]
+  code: "AMB ORANGE"
+  default_priority: P2
+
+progression:
+  - stage_id: initial
+    duration_seconds: 300
+  - stage_id: imminent_risk
+    duration_seconds: 120
+    trigger: { position: over_railing }
+    effects:
+      priority_override: P1
+      additional_resources: { response_car: 1 }
+      note: "Imminent self-harm risk — police negotiator requested."
+  - stage_id: resolution
+    duration_seconds: 0
+
+dwell:
+  on_scene_s: 600
+  treating_s: 300
+  packaging_s: 120
+
+scenario:
+  address: "Ouse Bridge, city centre side"
+  patient:
+    name: "unknown — young woman"
+    age: 22
+    sex: F
+    chief_complaint: "mental health crisis, climbed over bridge railings"
+    conscious: true
+    breathing: true

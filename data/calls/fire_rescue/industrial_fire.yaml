@@ -1,0 +1,64 @@
+call_id: fire_industrial_fire
+title: Industrial fire — factory unit
+service: fire_rescue
+difficulty: advanced
+tags: [structural_fire, industrial, make_pumps_6]
+
+caller:
+  caller_type: night_watchman
+  behaviour: calm
+
+opening_line: >
+  Fire in the paint-store at unit 14, Clifton industrial estate.
+  Alarm's going, everyone's accounted for — but the storage tank's
+  about ten metres away.
+
+summary: >
+  Industrial fire with hazardous-material exposure. Potential BLEVE.
+
+questions:
+  - question_id: materials
+    prompt: "What's stored on site?"
+    answers:
+      - text: "Paint, solvents, some aerosols."
+        info: { stored: flammable_liquids }
+        priority_override: P1
+      - text: "Mostly cardboard."
+        info: { stored: cardboard }
+
+  - question_id: tank
+    prompt: "What's in the storage tank?"
+    answers:
+      - text: "LPG — two tonnes."
+        info: { tank: lpg }
+        priority_override: P1
+      - text: "Diesel, below ground."
+        info: { tank: diesel }
+
+dispatch:
+  recommended_vehicle_categories: [heavy_fire_appliance, aerial_appliance, hazmat_unit, command_support]
+  code: "FIRE RED"
+  default_priority: P1
+
+progression:
+  - stage_id: initial
+    duration_seconds: 300
+  - stage_id: bleve_risk
+    duration_seconds: 300
+    trigger: { tank: lpg }
+    effects:
+      additional_resources: { heavy_fire_appliance: 3, water_carrier: 2 }
+      note: "LPG exposure — 200m cordon, cooling streams, BLEVE risk."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "Clifton Moor Gate, warehouse 9"
+  fire:
+    structure_type: "industrial — distribution warehouse"
+    persons_reporting: false
+    fire_visible: true
+    size: "major"
+  extras:
+    caller_safe: "yes, staff muster point out front"
+    exposures: "two 2-tonne LPG cylinders outside the loading bay"

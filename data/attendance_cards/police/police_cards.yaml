@@ -1,0 +1,45 @@
+# Police attendance cards (Phase 17). Bluewatch gameplay only.
+
+service: police
+cards:
+  - card_id: pol_purple_p1_firearms
+    service: police
+    code: "POL PURPLE"
+    priority: P1
+    display_name: "POL PURPLE P1 — Firearms incident"
+    officer_required: true
+    slots:
+      - category: armed_response
+        count: 2
+        required_equipment: [ballistic_shield]
+      - category: traffic_car
+        count: 1
+        substitutions: [response_car]
+        required_equipment: [stinger_tyre_deflation]
+        mandatory: false
+      - category: dog_unit
+        count: 1
+        mandatory: false
+
+  - card_id: pol_red_p1_assault
+    service: police
+    code: "POL RED"
+    priority: P1
+    display_name: "POL RED P1 — Serious assault / violence in progress"
+    slots:
+      - category: response_car
+        count: 2
+        required_equipment: [taser_x2, body_worn_video]
+      - category: dog_unit
+        count: 1
+        mandatory: false
+
+  - card_id: pol_orange_p2_burglary
+    service: police
+    code: "POL ORANGE"
+    priority: P2
+    display_name: "POL ORANGE P2 — Burglary / crime in progress"
+    slots:
+      - category: response_car
+        count: 1
+        required_equipment: [body_worn_video]

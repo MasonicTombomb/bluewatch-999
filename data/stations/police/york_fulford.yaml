@@ -1,0 +1,58 @@
+# York Police Station — the North Yorkshire Police divisional headquarters
+# for the city of York. Based on Fulford Road, south of the city centre.
+
+station_id: POL-STN-YRK-FUL
+name: "York Police Station (Fulford Rd)"
+service: police
+address: "Fulford Rd, York YO10 4BY"
+
+location:
+  latitude: 53.94531
+  longitude: -1.07635
+
+facilities:
+  vehicle_bays: 12
+  crew_rooms: true
+  cells: true
+  workshop: true
+  fuel_point: true
+  washdown_bay: true
+
+units:
+  - unit_id: POL-YRK-01
+    vehicle_profile: police_response_car
+    call_sign: "Yankee 1"
+    crew: { officers: 2 }
+  - unit_id: POL-YRK-02
+    vehicle_profile: police_response_car
+    call_sign: "Yankee 2"
+    crew: { officers: 2 }
+  - unit_id: POL-YRK-03
+    vehicle_profile: police_response_car
+    call_sign: "Yankee 3"
+    crew: { officers: 1 }
+  - unit_id: POL-YRK-TR-01
+    vehicle_profile: police_traffic_car
+    call_sign: "Yankee Tango 1"
+    crew: { officers: 2 }
+  - unit_id: POL-YRK-AR-01
+    vehicle_profile: police_armed_response
+    call_sign: "Yankee Alpha 1"
+    crew: { authorised_firearms_officer: 3 }
+  - unit_id: POL-YRK-DG-01
+    vehicle_profile: police_dog_unit_van
+    call_sign: "Yankee Delta 1"
+    crew: { dog_handler: 1 }
+  - unit_id: POL-YRK-PO-01
+    vehicle_profile: police_public_order_van
+    call_sign: "Yankee Papa 1"
+    crew: { officers: 6, sergeant: 1 }
+  - unit_id: POL-YRK-MB-01
+    vehicle_profile: police_motorbike
+    call_sign: "Yankee Mike 1"
+    crew: { motorcycle_rider: 1 }
+
+notes: >
+  Divisional HQ for York. Covers central York, the inner wards, the ring
+  road and most of the city's arterial roads; mutual aid available with
+  Harrogate, Scarborough and Northallerton divisions.

@@ -1,0 +1,76 @@
+call_id: amb_anaphylaxis
+title: Anaphylaxis — severe allergic reaction
+service: ambulance
+difficulty: advanced
+tags: [anaphylaxis, allergy, category_1]
+
+caller:
+  caller_type: friend
+  behaviour: panicked
+  answer_delay_multiplier: 1.4
+
+opening_line: >
+  She's eaten something with peanuts — her face is swelling up and
+  she can't breathe properly. Please, she's going blue around the
+  mouth.
+
+summary: >
+  Suspected anaphylaxis with airway involvement.
+
+questions:
+  - question_id: pen
+    prompt: "Does she carry an EpiPen — has she used it?"
+    answers:
+      - text: "Yes, just used it a minute ago."
+        info: { epipen_used: true }
+      - text: "She has one but it's at home."
+        info: { epipen_used: false }
+        priority_override: P1
+
+  - question_id: airway
+    prompt: "Can she still speak in sentences?"
+    answers:
+      - text: "Just one word at a time."
+        info: { airway: critical }
+        priority_override: P1
+      - text: "Yes, but wheezy."
+        info: { airway: compromised }
+
+  - question_id: history
+    prompt: "Has she had a reaction this bad before?"
+    answers:
+      - text: "Yes — she's been admitted to ITU once."
+        info: { history: severe }
+      - text: "Mild rashes before, nothing like this."
+        info: { history: mild }
+
+dispatch:
+  recommended_vehicle_categories: [double_crewed_ambulance, rapid_response_vehicle]
+  code: "AMB RED"
+  default_priority: P1
+
+progression:
+  - stage_id: initial
+    duration_seconds: 90
+  - stage_id: airway_compromise
+    duration_seconds: 120
+    trigger: { airway: critical }
+    effects:
+      note: "Critical airway — prepare for emergency intubation."
+  - stage_id: resolution
+    duration_seconds: 0
+
+dwell:
+  on_scene_s: 120
+  treating_s: 360
+  packaging_s: 120
+
+scenario:
+  address: "42 Clifton Dale"
+  patient:
+    name: "Emily Carr"
+    age: 12
+    sex: F
+    chief_complaint: "allergic reaction, face swelling, wheezing"
+    conscious: true
+    breathing: true

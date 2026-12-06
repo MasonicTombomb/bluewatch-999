@@ -1,0 +1,72 @@
+call_id: pol_firearms_sighting
+title: Firearms — man with pistol in public
+service: police
+difficulty: advanced
+tags: [firearms, immediate, major_incident]
+
+caller:
+  caller_type: passer_by
+  behaviour: panicked
+
+opening_line: >
+  A man outside the Minster just pulled a handgun out of his jacket.
+  He's walking down Petergate with it held down by his side. Please,
+  there are tourists everywhere.
+
+summary: >
+  Firearms sighting in a crowded city-centre area. Armed response
+  required.
+
+questions:
+  - question_id: fired
+    prompt: "Has the weapon been discharged?"
+    answers:
+      - text: "No, he's just holding it."
+        info: { fired: false }
+      - text: "Yes — he fired once at a shop window."
+        info: { fired: true }
+        priority_override: P1
+
+  - question_id: description
+    prompt: "Can you describe him and what he's wearing?"
+    answers:
+      - text: "White, 30s, black bomber jacket, red cap."
+        info: { description: available }
+      - text: "Too far to see clearly."
+        info: { description: partial }
+
+  - question_id: direction
+    prompt: "Which way is he heading?"
+    answers:
+      - text: "Towards Stonegate."
+        info: { direction: stonegate }
+      - text: "Standing still now."
+        info: { direction: static }
+
+dispatch:
+  recommended_vehicle_categories: [armed_response, response_car]
+  code: "POL PURPLE"
+  default_priority: P1
+
+progression:
+  - stage_id: initial
+    duration_seconds: 180
+  - stage_id: shots_fired
+    duration_seconds: 120
+    trigger: { fired: true }
+    effects:
+      additional_resources: { armed_response: 2, public_order_carrier: 1 }
+      note: "Shots fired — armed cordon, NPAS tasked."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "Outside the Phoenix Inn, George Street"
+  suspect:
+    description: "male, black jacket, handgun in waistband"
+    weapons: "handgun, possibly pistol"
+    direction_of_travel: "walking south toward Walmgate"
+    number: 1
+  extras:
+    caller_safe: "yes, I'm inside a shop across the road"
+    victim_injured: "not that I can see"

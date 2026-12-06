@@ -1,0 +1,107 @@
+# Front-line Double Crewed Ambulance (DCA) — the NHS workhorse.
+# Based on a Mercedes-Benz Sprinter 519 CDI L3H2 panel van converted by a UK
+# specialist (WAS, O&H, Macneillie etc.). All performance figures are for the
+# loaded conversion, not the stock van — kerb weight after fit-out and road
+# speed limits relevant to M1-class ambulances are used.
+
+vehicle_profile: ambulance_dca
+display_name: "Double Crewed Ambulance (Sprinter 519)"
+service: ambulance
+category: double_crewed_ambulance
+role_tags: [emergency_response, patient_transport, resuscitation]
+
+vehicle:
+  manufacturer: Mercedes-Benz
+  model: "Sprinter 519 CDI L3H2 Ambulance"
+  year_range: [2019, 2026]
+  bodywork: box_conversion
+  drive: RWD
+
+performance:
+  maximum_speed_kmh: 155
+  cruise_speed_kmh: 115
+  acceleration_0_100_kmh_s: 13.5
+  acceleration_mps2: 2.06
+  braking_100_0_m: 48
+  deceleration_mps2: 8.04
+  turning_factor: 0.82
+
+dimensions:
+  length_m: 6.95
+  width_m: 2.02
+  height_m: 2.74
+  wheelbase_m: 4.325
+
+mass:
+  tonnes: 4.1
+  kerb_weight_kg: 3250
+  gross_vehicle_weight_kg: 5000
+
+fuel:
+  type: diesel
+  tank_capacity_l: 75
+  consumption_l_per_100km: 11.5
+  range_km: 650
+
+warning_equipment:
+  blue_lights: true
+  siren: true
+  rear_red_lights: true
+  stop_lights: true
+  leds_front: true
+  leds_side: true
+  leds_rear: true
+
+livery:
+  marked: true
+  battenberg: true
+  colour_primary: "#FFFFFF"
+  colour_secondary: "#4EA12F"
+
+road_preferences:
+  avoid_weight_restricted_roads: false
+  avoid_height_restricted_roads: true
+  avoid_unpaved: true
+  minimum_lane_width_m: 2.6
+
+crew_requirements:
+  minimum: { paramedic: 1, ecsw: 1 }
+  preferred: { paramedic: 1, ambulance_technician: 1 }
+  qualifications_required: [c1_licence, blue_light_driver]
+  qualifications_preferred: [enhanced_care_paramedic]
+
+equipment:
+  - { item: stretcher_hydraulic, quantity: 1 }
+  - { item: scoop_stretcher, quantity: 1 }
+  - { item: carry_chair, quantity: 1 }
+  - { item: defibrillator_12_lead, quantity: 1 }
+  - { item: oxygen_cylinder_d, quantity: 4 }
+  - { item: oxygen_cylinder_cd, quantity: 1 }
+  - { item: entonox, quantity: 1 }
+  - { item: paramedic_response_bag, quantity: 1 }
+  - { item: obstetric_pack, quantity: 1 }
+  - { item: paediatric_response_bag, quantity: 1 }
+  - { item: ventilator, quantity: 1 }
+  - { item: suction_unit, quantity: 1 }
+  - { item: iv_kit, quantity: 2 }
+  - { item: splinting_kit, quantity: 1 }
+  - { item: spinal_board, quantity: 1 }
+  - { item: kendrick_extrication_device, quantity: 1 }
+
+capabilities:
+  - emergency_response
+  - als_delivery
+  - patient_transport
+  - trauma_care
+  - cardiac_arrest_management
+  - paediatric_emergency
+  - obstetric_emergency
+
+cost:
+  purchase_gbp: 155000
+  annual_running_gbp: 35000
+
+notes: >
+  Primary response and conveying resource. H2 roof clears most mini-roundabouts
+  and arches but height-restricted alleys must be avoided — see the routing
+  profile.

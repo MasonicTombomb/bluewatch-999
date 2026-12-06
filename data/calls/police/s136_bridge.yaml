@@ -1,0 +1,64 @@
+call_id: pol_s136_bridge
+title: Section 136 — person at risk on footbridge
+service: police
+difficulty: advanced
+tags: [mental_health, section_136, joint_response]
+
+caller:
+  caller_type: dog_walker
+  behaviour: panicked
+
+opening_line: >
+  There's a man on the Scarborough Bridge — he's climbed over the
+  railing and he's shouting he doesn't want help. He's really close
+  to the edge.
+
+summary: >
+  Section-136 / crisis call with imminent risk. Joint police +
+  ambulance response.
+
+questions:
+  - question_id: barrier
+    prompt: "Is he still over the railing?"
+    answers:
+      - text: "Yes."
+        info: { position: over_railing }
+        priority_override: P1
+      - text: "He's climbed back."
+        info: { position: safe_side }
+
+  - question_id: negotiator
+    prompt: "Is he talking to anyone?"
+    answers:
+      - text: "Just shouting at me to go away."
+        info: { engagement: hostile }
+      - text: "He's calm, talking to another passer-by."
+        info: { engagement: engaged }
+
+dispatch:
+  recommended_vehicle_categories: [response_car, double_crewed_ambulance]
+  code: "POL PURPLE"
+  default_priority: P1
+
+progression:
+  - stage_id: initial
+    duration_seconds: 240
+  - stage_id: imminent
+    duration_seconds: 240
+    trigger: { position: over_railing }
+    effects:
+      additional_resources: { response_car: 1 }
+      note: "Imminent risk — negotiator tasked, 136 pathway."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "Scarborough rail bridge, river-side footpath"
+  suspect:
+    description: "male, 30s, climbed over the railing"
+    weapons: "none"
+    direction_of_travel: "stationary on the ledge"
+    number: 1
+  extras:
+    caller_safe: "yes, I'm keeping my distance"
+    victim_injured: "no, not yet"

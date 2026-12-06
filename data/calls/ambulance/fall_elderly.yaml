@@ -1,0 +1,86 @@
+call_id: amb_fall_elderly
+title: Fall — elderly female on floor
+service: ambulance
+difficulty: easy
+tags: [fall, long_lie]
+
+caller:
+  caller_type: care_worker
+  behaviour: calm
+
+opening_line: >
+  Hi, I'm a carer. I've arrived at my client's flat and she's on the
+  floor in the bathroom. She's conscious but can't get up.
+
+summary: >
+  Fall with a conscious patient who may need lifting assistance and
+  medical assessment. Triage depends on injury and duration on floor.
+
+questions:
+  - question_id: duration
+    prompt: "Does she know how long she's been down?"
+    answers:
+      - text: "She thinks since this morning — maybe six hours."
+        info: { duration_on_floor_h: 6 }
+        priority_override: P2
+      - text: "About half an hour, since the last carer left."
+        info: { duration_on_floor_h: 0.5 }
+
+  - question_id: injury
+    prompt: "Can she move her legs? Any obvious injuries?"
+    answers:
+      - text: "She says her hip is agony — she can't lift her leg."
+        info: { suspected_fracture: hip }
+        priority_override: P2
+      - text: "She's bruised but she can move everything."
+        info: { suspected_fracture: none }
+
+  - question_id: head
+    prompt: "Did she hit her head? Any blood?"
+    answers:
+      - text: "She can't remember hitting it, but there's a graze."
+        info: { head_injury: minor }
+      - text: "Yes — there's a cut on her forehead and some blood."
+        info: { head_injury: significant }
+        priority_override: P2
+
+  - question_id: on_anticoagulants
+    prompt: "Does she take blood-thinners — warfarin or similar?"
+    answers:
+      - text: "Yes, she's on apixaban."
+        info: { anticoagulated: true }
+        priority_override: P2
+      - text: "No, I don't think so."
+        info: { anticoagulated: false }
+
+dispatch:
+  recommended_vehicle_categories: [double_crewed_ambulance]
+  code: "AMB YELLOW"
+  default_priority: P3
+
+progression:
+  - stage_id: initial
+    duration_seconds: 300
+  - stage_id: suspected_hip
+    duration_seconds: 120
+    trigger: { suspected_fracture: hip }
+    effects:
+      priority_override: P2
+      note: "Suspected #NOF — careful handling, pain relief."
+  - stage_id: resolution
+    duration_seconds: 0
+
+dwell:
+  on_scene_s: 180      # scene assessment, obs, history
+  treating_s: 600      # analgesia, splinting, moving carefully
+  packaging_s: 180     # vac mattress, careful loading
+
+scenario:
+  address: "Rose Court sheltered housing, Haxby Road, flat 12"
+  patient:
+    name: "Edna Pickering"
+    age: 86
+    sex: F
+    chief_complaint: "fallen in the bathroom, hip pain, can't get up"
+    conscious: true
+    breathing: true

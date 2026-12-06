@@ -1,0 +1,11 @@
+# Acomb Police Office roster. Response-car + dog unit cover.
+service: police
+station_id: POL-STN-YRK-ACM
+personnel:
+  - { person_id: POL-ACM-P-001, display_name: PC Ackroyd,    service: police, rank: PC, crew_role: officers, home_station: POL-STN-YRK-ACM }
+  - { person_id: POL-ACM-P-002, display_name: PC Barlow,     service: police, rank: PC, crew_role: officers, home_station: POL-STN-YRK-ACM }
+  - { person_id: POL-ACM-P-003, display_name: PC Clegg,      service: police, rank: PC, crew_role: officers, home_station: POL-STN-YRK-ACM }
+  - { person_id: POL-ACM-P-004, display_name: PC Doughty,    service: police, rank: PC, crew_role: officers, home_station: POL-STN-YRK-ACM }
+  - { person_id: POL-ACM-P-005, display_name: PC Elwick,     service: police, rank: PC, crew_role: officers, home_station: POL-STN-YRK-ACM }
+  - { person_id: POL-ACM-S-001, display_name: Sgt Firbank,   service: police, rank: PS, crew_role: sergeant, home_station: POL-STN-YRK-ACM }
+  - { person_id: POL-ACM-DH-01, display_name: PC Gill,       service: police, rank: PC, crew_role: dog_handler, home_station: POL-STN-YRK-ACM, qualifications: [dog_handler] }

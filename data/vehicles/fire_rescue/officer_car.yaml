@@ -1,0 +1,97 @@
+# Fire Officer / Group Manager car.
+# Non-firefighting response asset — used by a Flexi-Duty Officer to attend
+# incidents in command/support role. Typical UK pattern is a Skoda Octavia
+# Scout, Ford Kuga or VW Tiguan.
+
+vehicle_profile: fire_rescue_officer_car
+display_name: "Fire Officer Car (Skoda Octavia Scout)"
+service: fire_rescue
+category: officer_car
+role_tags: [command_response, investigation, officer_in_charge]
+
+vehicle:
+  manufacturer: Skoda
+  model: "Octavia Scout 2.0 TDI 4x4"
+  year_range: [2021, 2026]
+  bodywork: estate
+  drive: AWD
+
+performance:
+  maximum_speed_kmh: 210
+  cruise_speed_kmh: 160
+  acceleration_0_100_kmh_s: 8.3
+  acceleration_mps2: 3.35
+  braking_100_0_m: 37
+  deceleration_mps2: 10.42
+  turning_factor: 0.90
+
+dimensions:
+  length_m: 4.698
+  width_m: 1.829
+  height_m: 1.513
+  wheelbase_m: 2.686
+
+mass:
+  tonnes: 1.63
+  kerb_weight_kg: 1625
+  gross_vehicle_weight_kg: 2170
+
+fuel:
+  type: diesel
+  tank_capacity_l: 50
+  consumption_l_per_100km: 5.9
+  range_km: 840
+
+warning_equipment:
+  blue_lights: true
+  siren: true
+  rear_red_lights: false
+  stop_lights: false
+  leds_front: true
+  leds_side: true
+  leds_rear: true
+
+livery:
+  marked: true
+  battenberg: true
+  colour_primary: "#FFFFFF"
+  colour_secondary: "#B82020"
+
+road_preferences:
+  avoid_weight_restricted_roads: false
+  avoid_height_restricted_roads: false
+  avoid_unpaved: false
+  minimum_lane_width_m: 2.4
+
+crew_requirements:
+  minimum: { officer: 1 }
+  preferred: { officer: 1 }
+  qualifications_required: [response_driver_standard, incident_command_level_1]
+  qualifications_preferred: [incident_command_level_2, fire_investigation]
+
+equipment:
+  - { item: command_support_bag, quantity: 1 }
+  - { item: tetra_airwave_radio, quantity: 1 }
+  - { item: fire_investigation_kit, quantity: 1 }
+  - { item: sample_jars_labels, quantity: 20 }
+  - { item: breathing_apparatus_set, quantity: 1 }
+  - { item: pbi_fire_kit_structural, quantity: 1 }
+  - { item: thermal_imaging_camera, quantity: 1 }
+  - { item: first_aid_responder_kit, quantity: 1 }
+  - { item: hi_vis_jacket, quantity: 2 }
+  - { item: mdt_tablet, quantity: 1 }
+
+capabilities:
+  - incident_command
+  - fire_investigation
+  - initial_scene_assessment
+  - tactical_adviser_to_oic
+
+cost:
+  purchase_gbp: 42000
+  annual_running_gbp: 11000
+
+notes: >
+  Flexi-Duty / Group Manager asset. Fast transit to larger jobs, carrying a
+  full set of fire kit so the officer can integrate into an attack team if
+  required, though primary role is command.

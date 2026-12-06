@@ -1,0 +1,72 @@
+call_id: fire_commercial_fire
+title: Commercial fire — retail unit, high street
+service: fire_rescue
+difficulty: advanced
+tags: [structural_fire, commercial, make_pumps_4]
+
+caller:
+  caller_type: shop_manager
+  behaviour: panicked
+  answer_delay_multiplier: 1.2
+
+opening_line: >
+  There's smoke coming from the back of my shop — I've got everyone
+  out but there's flames in the stock room now. It's spreading fast.
+
+summary: >
+  Developed commercial fire in a terraced retail unit. Risk of spread
+  to neighbouring premises.
+
+questions:
+  - question_id: occupants
+    prompt: "Is everyone out of the building?"
+    answers:
+      - text: "All my staff, yes. Not sure about the flat above."
+        info: { persons_above: unknown }
+        priority_override: P1
+      - text: "Yes, all accounted for."
+        info: { persons_above: clear }
+
+  - question_id: spread
+    prompt: "How far has the fire spread?"
+    answers:
+      - text: "The whole back room's gone — flames out the windows."
+        info: { spread: developed }
+      - text: "Just one corner, loads of smoke."
+        info: { spread: contained }
+
+  - question_id: access
+    prompt: "What's the rear access like — alleyway, yard?"
+    answers:
+      - text: "Narrow alley, bins everywhere."
+        info: { access: restricted }
+      - text: "Open yard, we can get a truck in."
+        info: { access: clear }
+
+dispatch:
+  recommended_vehicle_categories: [heavy_fire_appliance, aerial_appliance, command_support]
+  code: "FIRE RED"
+  default_priority: P1
+
+progression:
+  - stage_id: initial
+    duration_seconds: 240
+  - stage_id: make_pumps_4
+    duration_seconds: 300
+    trigger: { spread: developed }
+    effects:
+      additional_resources: { heavy_fire_appliance: 2, water_carrier: 1 }
+      note: "Make pumps 4 — flashover risk, exposure protection."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "18 Coney Street, electrical shop"
+  fire:
+    structure_type: "commercial — retail unit, terraced"
+    persons_reporting: false
+    fire_visible: true
+    size: "developed"
+  extras:
+    caller_safe: "yes, everyone is out on the pavement"
+    exposures: "two shops either side, flats above"

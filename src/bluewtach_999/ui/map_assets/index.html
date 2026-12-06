@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Bluewatch map</title>
+    <link rel="stylesheet" href="leaflet.css" />
+    <style>
+      html, body { margin: 0; padding: 0; height: 100%; width: 100%; }
+      #map { height: 100%; width: 100%; background: #e8ecef; }
+      #diag {
+        position: absolute; top: 8px; left: 8px; z-index: 1000;
+        font: 11px/1.3 -apple-system, system-ui, sans-serif;
+        background: rgba(255,255,255,0.92); padding: 6px 8px; border-radius: 4px;
+        max-width: 60%; max-height: 40%; overflow: auto;
+        border: 1px solid rgba(0,0,0,0.15);
+        display: none;
+      }
+      #diag.err { background: rgba(255, 220, 220, 0.95); }
+
+      .hospital-icon { background: transparent; border: none; }
+      .hospital-badge {
+        width: 22px; height: 22px;
+        background: #ffffff; color: #c8102e;
+        border: 2px solid #c8102e;
+        border-radius: 4px;
+        display: flex; align-items: center; justify-content: center;
+        font: bold 13px/1 -apple-system, system-ui, sans-serif;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      }
+      .hospital-tooltip { font-size: 11px; }
+    </style>
+  </head>
+  <body>
+    <div id="map"></div>
+    <div id="diag"></div>
+
+    <script>
+      // Catch any uncaught error early so we can see it on-page even if the
+      // JS pipeline below never gets to run.
+      (function () {
+        const diag = document.getElementById("diag");
+        function show(msg, isErr) {
+          if (!diag) return;
+          const line = document.createElement("div");
+          line.textContent = msg;
+          diag.appendChild(line);
+          diag.style.display = "block";
+          if (isErr) diag.classList.add("err");
+        }
+        window.__bluewatchDiag = show;
+        window.onerror = (m, s, l) => show(`ERR: ${m} @ ${s}:${l}`, true);
+      })();
+    </script>
+    <script src="leaflet.js"></script>
+    <script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+    <script src="bridge.js"></script>
+  </body>
+</html>

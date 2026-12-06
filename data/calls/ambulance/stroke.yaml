@@ -1,0 +1,89 @@
+call_id: amb_stroke
+title: Stroke — FAST symptoms
+service: ambulance
+difficulty: intermediate
+tags: [stroke, category_2, fast]
+
+caller:
+  caller_type: family_member
+  behaviour: confused
+  answer_delay_multiplier: 1.3
+  info_error_rate: 0.15
+
+opening_line: >
+  Something's wrong with my mum. Her face looks funny and she's talking
+  all slurred. I think she's had a stroke.
+
+summary: >
+  Suspected stroke — triage with FAST assessment and determine time of
+  onset for thrombolysis window.
+
+questions:
+  - question_id: facial
+    prompt: "If she smiles, is her face uneven?"
+    answers:
+      - text: "Yes — the right side of her mouth is drooping."
+        info: { face_asymmetry: right }
+        priority_override: P1
+      - text: "No, it looks the same both sides."
+        info: { face_asymmetry: none }
+
+  - question_id: arms
+    prompt: "Can she lift both arms and keep them up?"
+    answers:
+      - text: "Her right arm drops back down straight away."
+        info: { arm_weakness: right }
+        priority_override: P1
+      - text: "Yes, she can hold both up."
+        info: { arm_weakness: none }
+
+  - question_id: speech
+    prompt: "Is her speech slurred or can she repeat a sentence?"
+    answers:
+      - text: "Very slurred — like she's drunk but she hasn't been drinking."
+        info: { speech: slurred }
+        priority_override: P1
+      - text: "Her words are confused but not slurred."
+        info: { speech: aphasic }
+        priority_override: P1
+
+  - question_id: time_onset
+    prompt: "When did you first notice the symptoms?"
+    answers:
+      - text: "About twenty minutes ago."
+        info: { onset_minutes: 20 }
+      - text: "She was fine before bed — so at least eight hours ago."
+        info: { onset_minutes: 480, wake_up_stroke: true }
+
+dispatch:
+  recommended_vehicle_categories: [double_crewed_ambulance, rapid_response_vehicle]
+  code: "AMB ORANGE"
+  default_priority: P2
+
+progression:
+  - stage_id: initial
+    duration_seconds: 180
+  - stage_id: confirmed_fast
+    duration_seconds: 120
+    trigger: { face_asymmetry: right }
+    effects:
+      priority_override: P1
+      additional_resources: { rapid_response_vehicle: 1 }
+      note: "FAST-positive — pre-alert stroke unit."
+  - stage_id: resolution
+    duration_seconds: 0
+
+dwell:
+  on_scene_s: 120      # FAST + brief history
+  treating_s: 180      # minimise scene time — thrombolysis window
+  packaging_s: 90
+
+scenario:
+  address: "7 Heslington Road"
+  patient:
+    name: "Margaret Shaw"
+    age: 74
+    sex: F
+    chief_complaint: "face drooping, slurred speech, right arm weak"
+    conscious: true
+    breathing: true

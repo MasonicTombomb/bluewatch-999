@@ -1,0 +1,25 @@
+# Scarborough District Hospital — coastal ED. Smaller
+# district general; provides ED + stroke cover but no MTC or PCI.
+
+hospital_id: HOS-SCA-SDH
+name: "Scarborough District Hospital"
+address: "Woodlands Dr, Scarborough YO12 6QL"
+location:
+  latitude: 54.26420
+  longitude: -0.42470
+catchment_notes: >
+  Coastal district general — ED + stroke only. Falls out of most
+  specialist pathways and shouldn't be the pick for trauma or PCI.
+facilities:
+  - facility_type: ed
+    display_name: "A&E"
+    capacity: 12
+    mean_turnaround_min: 30
+  - facility_type: hasu
+    display_name: "Stroke unit"
+    capacity: 2
+    mean_turnaround_min: 60
+  - facility_type: maternity
+    display_name: "Maternity"
+    capacity: 4
+    mean_turnaround_min: 60

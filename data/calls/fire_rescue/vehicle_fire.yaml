@@ -1,0 +1,71 @@
+call_id: fire_vehicle_fire
+title: Vehicle fire — car park
+service: fire_rescue
+difficulty: easy
+tags: [vehicle_fire]
+
+caller:
+  caller_type: passer_by
+  behaviour: calm
+
+opening_line: >
+  There's a car on fire in the Tesco car park off Clifton Moor. Big
+  flames coming from under the bonnet.
+
+summary: >
+  Vehicle fire developing in a public car park. No persons reporting.
+
+questions:
+  - question_id: occupants
+    prompt: "Is there anyone in or near the vehicle?"
+    answers:
+      - text: "No, everyone's keeping back."
+        info: { persons_at_risk: none }
+      - text: "A man is trying to open the boot — I think his dog is inside."
+        info: { persons_at_risk: dog, person_approaching: true }
+        priority_override: P1
+
+  - question_id: spread_risk
+    prompt: "Are there other vehicles close by?"
+    answers:
+      - text: "Yes, there's a car parked right next to it."
+        info: { spread_risk: adjacent_vehicle }
+      - text: "No, it's at the edge of the car park."
+        info: { spread_risk: low }
+
+  - question_id: fuel_type
+    prompt: "Do you know what fuel the car runs on?"
+    answers:
+      - text: "No idea."
+        info: { fuel_type: unknown }
+      - text: "I can see an EV charger cable — it's electric."
+        info: { fuel_type: ev }
+        priority_override: P1
+
+dispatch:
+  recommended_vehicle_categories: [heavy_fire_appliance]
+  code: "FIRE ORANGE"
+  default_priority: P2
+
+progression:
+  - stage_id: initial
+    duration_seconds: 180
+  - stage_id: ev_response
+    duration_seconds: 240
+    trigger: { fuel_type: ev }
+    effects:
+      additional_resources: { heavy_fire_appliance: 1, hazmat_unit: 1 }
+      note: "EV battery fire — additional pump + hazmat cover."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "Fulford Road, outside the Tesco Express"
+  fire:
+    structure_type: "vehicle — electric hatchback"
+    persons_reporting: false
+    fire_visible: true
+    size: "developed"
+  extras:
+    caller_safe: "yes, I've pulled further up the road"
+    occupants_out: "yes, driver stood on the pavement"

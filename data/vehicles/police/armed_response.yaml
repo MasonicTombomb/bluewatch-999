@@ -1,0 +1,105 @@
+# Armed Response Vehicle (ARV).
+# UK firearms officers typically operate in mid/full-size 4x4s for the load
+# capacity of weapons, ballistic equipment and crew. This profile tracks a
+# BMW X5 xDrive30d (G05) in firearms command conversion — the most common
+# replacement for the earlier X5 F15 fleet.
+
+vehicle_profile: police_armed_response
+display_name: "Armed Response Vehicle (BMW X5 xDrive30d)"
+service: police
+category: armed_response
+role_tags: [firearms_response, pre_planned_firearms_operation, vip_protection]
+
+vehicle:
+  manufacturer: BMW
+  model: "X5 xDrive30d (G05)"
+  year_range: [2019, 2026]
+  bodywork: suv
+  drive: AWD
+
+performance:
+  maximum_speed_kmh: 230
+  cruise_speed_kmh: 170
+  acceleration_0_100_kmh_s: 6.5
+  acceleration_mps2: 4.27
+  braking_100_0_m: 37
+  deceleration_mps2: 10.42
+  turning_factor: 0.87
+
+dimensions:
+  length_m: 4.922
+  width_m: 2.004
+  height_m: 1.745
+  wheelbase_m: 2.975
+
+mass:
+  tonnes: 2.18
+  kerb_weight_kg: 2175
+  gross_vehicle_weight_kg: 2910
+
+fuel:
+  type: diesel
+  tank_capacity_l: 83
+  consumption_l_per_100km: 7.4
+  range_km: 1120
+
+warning_equipment:
+  blue_lights: true
+  siren: true
+  rear_red_lights: true
+  stop_lights: true
+  leds_front: true
+  leds_side: true
+  leds_rear: true
+
+livery:
+  marked: true
+  battenberg: true
+  colour_primary: "#FFFFFF"
+  colour_secondary: "#002F7F"
+
+road_preferences:
+  avoid_weight_restricted_roads: false
+  avoid_height_restricted_roads: false
+  avoid_unpaved: false
+  minimum_lane_width_m: 2.6
+
+crew_requirements:
+  minimum: { authorised_firearms_officer: 2 }
+  preferred: { authorised_firearms_officer: 3 }
+  qualifications_required: [afo_qualification, response_driver_advanced]
+  qualifications_preferred: [tactical_firearms_commander]
+
+equipment:
+  - { item: glock_17_personal_issue, quantity: 3 }
+  - { item: carbine_g36c_or_mcx, quantity: 2 }
+  - { item: taser_x2, quantity: 3 }
+  - { item: ballistic_vest_ha2, quantity: 3 }
+  - { item: ballistic_helmet, quantity: 3 }
+  - { item: ballistic_shield, quantity: 1 }
+  - { item: breaching_ram, quantity: 1 }
+  - { item: breaching_pole, quantity: 1 }
+  - { item: medical_resp_kit, quantity: 1 }
+  - { item: celox_tq, quantity: 3 }
+  - { item: aed, quantity: 1 }
+  - { item: stinger, quantity: 1 }
+  - { item: body_worn_camera, quantity: 3 }
+  - { item: mdt_tablet, quantity: 1 }
+  - { item: handcuffs, quantity: 6 }
+
+capabilities:
+  - firearms_response
+  - active_shooter_intervention
+  - high_risk_warrant_execution
+  - pursuit_capable
+  - advanced_first_aid
+
+cost:
+  purchase_gbp: 85000
+  annual_running_gbp: 24000
+
+notes: >
+  Primary mission is responding to spontaneous firearms incidents. AWD and
+  high ground clearance let the crew close into off-road holding areas; the
+  cabin is unmodified — ballistic uparmour is avoided so acceleration and
+  handling stay good.

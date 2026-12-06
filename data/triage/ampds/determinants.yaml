@@ -1,0 +1,96 @@
+# Bluewatch triage determinants (Phase 12, roadmap §15).
+#
+# Shape-of-MPDS/AMPDS gameplay codes. Not real UK dispatch codes.
+# Every determinant: keywords → response category + provisional
+# condition/pathway + recommended vehicles.
+
+determinants:
+  - code: "10-D-1"
+    display_name: "Chest pain — cardiac arrest"
+    keywords: [cardiac arrest, no pulse, cpr in progress, not breathing]
+    response_category: C1
+    provisional_condition: "Cardiac arrest"
+    provisional_pathway: none
+    acuity: 1
+    recommended_vehicles: [double_crewed_ambulance, rapid_response_vehicle]
+
+  - code: "10-C-1"
+    display_name: "Chest pain — suspected STEMI"
+    keywords: [chest pain, heart attack, crushing pain]
+    response_category: C2
+    provisional_condition: "Chest pain, possible cardiac"
+    provisional_pathway: stemi
+    acuity: 2
+    recommended_vehicles: [double_crewed_ambulance, rapid_response_vehicle]
+
+  - code: "28-C-1"
+    display_name: "Stroke — FAST-positive"
+    keywords: [stroke, facial droop, slurred speech, one-sided weakness]
+    response_category: C2
+    provisional_condition: "Suspected stroke"
+    provisional_pathway: stroke
+    acuity: 2
+    recommended_vehicles: [double_crewed_ambulance, rapid_response_vehicle]
+
+  - code: "29-D-1"
+    display_name: "RTC with entrapment — major trauma"
+    keywords: [rtc, road traffic collision, entrapped, trapped, high speed]
+    response_category: C1
+    provisional_condition: "Major trauma, suspected"
+    provisional_pathway: major_trauma
+    acuity: 1
+    recommended_vehicles: [double_crewed_ambulance, hart_vehicle]
+
+  - code: "17-B-3"
+    display_name: "Fall — elderly, suspected #NOF"
+    keywords: [fall, elderly fall, fallen, hip]
+    response_category: C3
+    provisional_condition: "Fall, query hip"
+    provisional_pathway: falls_frail
+    acuity: 3
+    recommended_vehicles: [double_crewed_ambulance]
+
+  - code: "24-B-2"
+    display_name: "Maternity — labour imminent"
+    keywords: [labour, contractions, waters broken, baby coming]
+    response_category: C2
+    provisional_condition: "Imminent delivery"
+    provisional_pathway: obstetric
+    acuity: 2
+    recommended_vehicles: [double_crewed_ambulance]
+
+  - code: "25-C-1"
+    display_name: "Mental health — section 136"
+    keywords: [mental health, section 136, suicidal, self harm]
+    response_category: C3
+    provisional_condition: "Mental health crisis"
+    provisional_pathway: mental_health
+    acuity: 3
+    recommended_vehicles: [double_crewed_ambulance]
+
+  - code: "07-C-1"
+    display_name: "Burns — major"
+    keywords: [burn, fire, scalded, burned]
+    response_category: C2
+    provisional_condition: "Major burn"
+    provisional_pathway: burns
+    acuity: 2
+    recommended_vehicles: [double_crewed_ambulance]
+
+  - code: "31-C-1"
+    display_name: "Paediatric acute — short of breath"
+    keywords: [paediatric, child, baby, infant, short of breath]
+    response_category: C2
+    provisional_condition: "Paediatric respiratory distress"
+    provisional_pathway: paediatric_major
+    acuity: 2
+    recommended_vehicles: [double_crewed_ambulance]
+
+  - code: "06-B-1"
+    display_name: "Breathing problems — adult"
+    keywords: [breathing, asthma, short of breath, breathless]
+    response_category: C2
+    provisional_condition: "Respiratory distress"
+    provisional_pathway: none
+    acuity: 2
+    recommended_vehicles: [double_crewed_ambulance]

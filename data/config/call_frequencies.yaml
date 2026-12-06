@@ -1,0 +1,32 @@
+# Diurnal call-frequency profile (Phase 18).
+#
+# Mean calls per hour per service. Numbers are small on purpose —
+# they're per Bluewatch "York control" and are sampled by the
+# MissionGenerator with Poisson jitter driven by the SimulationRng.
+# Bluewatch gameplay only.
+
+services:
+  - service: police
+    # Night-life rises Fri/Sat; approximated as gentle evening peak.
+    # Hours 0..23 (local).
+    rate_by_hour:
+      [4.0, 3.0, 2.5, 2.0, 1.5, 1.5, 1.8, 2.5,
+       3.5, 4.0, 4.5, 5.0, 5.5, 5.5, 5.5, 5.5,
+       6.0, 6.5, 7.0, 7.5, 7.0, 6.0, 5.5, 5.0]
+    mean_calls_per_day: 108
+
+  - service: fire_rescue
+    # Roughly flat with a mid-afternoon + dinner-prep bump.
+    rate_by_hour:
+      [0.6, 0.5, 0.4, 0.4, 0.4, 0.4, 0.5, 0.6,
+       0.8, 1.0, 1.1, 1.2, 1.2, 1.3, 1.4, 1.5,
+       1.6, 1.7, 1.8, 1.6, 1.4, 1.2, 1.0, 0.8]
+    mean_calls_per_day: 24
+
+  - service: ambulance
+    # Highest workload. Early-morning falls + rush-hour trauma.
+    rate_by_hour:
+      [3.5, 3.0, 2.5, 2.0, 2.0, 2.2, 3.0, 4.0,
+       5.0, 5.5, 6.0, 6.2, 6.5, 6.5, 6.5, 6.5,
+       7.0, 7.5, 7.5, 7.0, 6.5, 6.0, 5.0, 4.5]
+    mean_calls_per_day: 122

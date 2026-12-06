@@ -1,0 +1,23 @@
+# HM Coastguard — Whitby station.
+# Bluewatch classification — not a real HM Coastguard dispatch
+# record.
+
+station_id: CG-WHT-01
+name: "Whitby Coastguard Rescue Team"
+address: "Whitby Harbour, Whitby YO22 4DD"
+location:
+  latitude: 54.48860
+  longitude: -0.61400
+assets:
+  - asset_id: CG-WHT-LR-01
+    call_sign: "Whitby 1"
+    asset_type: land_rover
+    crew_minimum: 2
+  - asset_id: CG-WHT-CR-01
+    call_sign: "Whitby Cliff 1"
+    asset_type: cliff_rescue_unit
+    crew_minimum: 4
+notes: >
+  Coastal station covering Whitby harbour, the cliffs and the
+  approach from Robin Hood's Bay. Shared boat tasking with
+  Scarborough RNLI.

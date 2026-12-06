@@ -1,0 +1,71 @@
+call_id: fire_moorland_fire
+title: Moorland fire — North York Moors edge
+service: fire_rescue
+difficulty: advanced
+tags: [wildfire, moorland, make_pumps_6]
+
+caller:
+  caller_type: rambler
+  behaviour: calm
+
+opening_line: >
+  Big fire on the moor above Hutton-le-Hole — must be two hundred
+  metres across already. Wind's picking up and it's heading for the
+  farmhouse down the valley.
+
+summary: >
+  Wildfire on open moorland with structure exposure risk.
+
+questions:
+  - question_id: size
+    prompt: "How large would you say the fire front is?"
+    answers:
+      - text: "Two hundred metres and growing."
+        info: { size_m: 200 }
+        priority_override: P1
+      - text: "Maybe ten, fifteen metres."
+        info: { size_m: 15 }
+
+  - question_id: exposure
+    prompt: "Any buildings or livestock in its path?"
+    answers:
+      - text: "Farm about three hundred metres downwind."
+        info: { exposure: structure }
+      - text: "Nothing, just heather."
+        info: { exposure: none }
+
+  - question_id: wind
+    prompt: "What's the wind like?"
+    answers:
+      - text: "Strong, gusting."
+        info: { wind: strong }
+      - text: "Light breeze."
+        info: { wind: light }
+
+dispatch:
+  recommended_vehicle_categories: [heavy_fire_appliance, water_carrier, command_support]
+  code: "FIRE ORANGE"
+  default_priority: P1
+
+progression:
+  - stage_id: initial
+    duration_seconds: 300
+  - stage_id: make_pumps_6
+    duration_seconds: 300
+    trigger: { size_m: 200 }
+    effects:
+      additional_resources: { heavy_fire_appliance: 4, water_carrier: 2 }
+      note: "Large wildfire — make pumps 6 plus water carriers."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "North York Moors, above Rosedale Chimney Bank"
+  fire:
+    structure_type: "open — heather moorland"
+    persons_reporting: false
+    fire_visible: true
+    size: "major"
+  extras:
+    caller_safe: "yes, I'm back at the car park"
+    front_length: "about 500 metres of active fire front"

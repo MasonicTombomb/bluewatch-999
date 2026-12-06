@@ -1,0 +1,48 @@
+# Incident chain rules (Phase 18). Bluewatch gameplay only.
+
+rules:
+  # Dwelling fire with persons reporting spawns an ambulance call at a
+  # short offset from the fire — the casualty picked up from the scene.
+  - rule_id: structural_fire_persons_reporting_spawns_amb
+    trigger:
+      on_stage_id: initial
+      require_source_tags: [structural_fire, persons_reporting]
+    target_call_id: amb_chest_pain
+    offset:
+      delay_s: 180
+      offset_m: 50
+      offset_bearing_deg: 30.0
+    probability: 1.0
+    note: >
+      Smoke inhalation / minor trauma casualty on scene of a dwelling
+      fire. Ambulance co-responded via the chain so the fire PDA doesn't
+      have to pre-empt it.
+
+  # Water-rescue persons-reporting -> ambulance for the rescued casualty.
+  - rule_id: water_rescue_persons_reporting_spawns_amb
+    trigger:
+      on_stage_id: initial
+      require_source_tags: [water_rescue, persons_reporting]
+    target_call_id: amb_chest_pain
+    offset:
+      delay_s: 240
+      offset_m: 80
+      offset_bearing_deg: 180.0
+    probability: 1.0
+
+  # Dual-carriageway RTC spawns a police attendance for road closure once
+  # the fire crew arrive on scene.
+  - rule_id: rtc_spawns_police_on_fire_on_scene
+    trigger:
+      on_unit_status: on_scene
+      require_source_tags: [rtc, dual_carriageway]
+    target_call_id: pol_suspicious_vehicle
+    offset:
+      delay_s: 30
+      offset_m: 40
+      offset_bearing_deg: 90.0
+    probability: 1.0
+    note: >
+      Road-closure / scene management. We reuse an existing low-key police
+      call as the spawned incident payload; a bespoke closure call lands
+      with Phase 21.

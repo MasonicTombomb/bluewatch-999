@@ -1,0 +1,63 @@
+call_id: pol_pub_fight
+title: Pub fight — glassing reported
+service: police
+difficulty: intermediate
+tags: [public_order, assault, night_time_economy]
+
+caller:
+  caller_type: door_supervisor
+  behaviour: calm
+
+opening_line: >
+  Mass brawl spilling out of The Golden Fleece — maybe fifteen
+  people involved. One's been glassed, blood on his face. We've got
+  the aggressor pinned against the wall.
+
+summary: >
+  Large-scale public-order with casualty. Multi-unit response.
+
+questions:
+  - question_id: casualty
+    prompt: "How bad is the glassing victim?"
+    answers:
+      - text: "Deep cut, lots of blood from the neck."
+        info: { casualty: serious }
+        priority_override: P1
+      - text: "Cut cheek, nothing dramatic."
+        info: { casualty: minor }
+
+  - question_id: size
+    prompt: "Still fifteen involved or is it calming down?"
+    answers:
+      - text: "Bigger — crowd's gathering."
+        info: { crowd: growing }
+      - text: "Dispersing now."
+        info: { crowd: dispersing }
+
+dispatch:
+  recommended_vehicle_categories: [response_car, public_order_carrier]
+  code: "POL RED"
+  default_priority: P1
+
+progression:
+  - stage_id: initial
+    duration_seconds: 120
+  - stage_id: casualty_pathway
+    duration_seconds: 180
+    trigger: { casualty: serious }
+    effects:
+      additional_resources: { double_crewed_ambulance: 1 }
+      note: "Serious wound — ambulance co-responding."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "The Three Legged Mare, High Petergate"
+  suspect:
+    description: "two groups fighting, around six males involved"
+    weapons: "broken bottles, one glass used on a face"
+    direction_of_travel: "still in the beer garden"
+    number: 6
+  extras:
+    caller_safe: "yes, I'm the manager, we've locked the inside door"
+    victim_injured: "yes, one lad bleeding badly from the face"

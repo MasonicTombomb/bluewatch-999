@@ -1,0 +1,83 @@
+# Bluewatch fire & rescue colour codes (roadmap §8).
+#
+# FIRE RED    — persons reporting / major structural / major RTC with
+#               entrapment. Multi-pump + rescue/aerial resources.
+# FIRE ORANGE — developed fire, no persons reporting, or hazmat
+#               incident needing specialist asset.
+# FIRE YELLOW — small fire, false alarm good intent, assist other.
+# FIRE GREEN  — routine inspection, co-responding, non-urgent.
+#
+# Not real UK incident codes. Bluewatch gameplay only.
+
+service: fire_rescue
+codes:
+  - code: "FIRE RED"
+    colour: red
+    display_name: "FIRE RED — Persons reporting / major incident"
+    service: fire_rescue
+    description: >
+      Persons trapped, major structural fire, major RTC with
+      entrapment. Make pumps 3+, rescue and aerial resources.
+    capabilities_required:
+      - structural_firefighting
+    capabilities_preferred:
+      - rescue_at_height
+      - heavy_extrication
+      - road_traffic_collision_extrication
+    resources_by_priority:
+      P1:
+        required: { heavy_fire_appliance: 2 }
+        preferred:
+          heavy_fire_appliance: 1
+          aerial_appliance: 1
+          heavy_rescue: 1
+          command_support: 1
+      P2:
+        required: { heavy_fire_appliance: 2 }
+        preferred: { aerial_appliance: 1 }
+
+  - code: "FIRE ORANGE"
+    colour: orange
+    display_name: "FIRE ORANGE — Developed fire / hazmat"
+    service: fire_rescue
+    description: >
+      Developed fire without persons reporting, or hazmat incident
+      requiring specialist asset.
+    capabilities_required:
+      - structural_firefighting
+    capabilities_preferred:
+      - initial_hazmat_isolation
+      - containment_and_bunding
+    resources_by_priority:
+      P2:
+        required: { heavy_fire_appliance: 2 }
+        preferred: { hazmat_unit: 1 }
+      P3:
+        required: { heavy_fire_appliance: 1 }
+        preferred: { heavy_fire_appliance: 1 }
+
+  - code: "FIRE YELLOW"
+    colour: yellow
+    display_name: "FIRE YELLOW — Small fire / assist"
+    service: fire_rescue
+    description: >
+      Small fire, false alarm good intent, assist other service,
+      small animal rescue.
+    resources_by_priority:
+      P3:
+        required: { heavy_fire_appliance: 1 }
+      P4:
+        required: { heavy_fire_appliance: 1 }
+
+  - code: "FIRE GREEN"
+    colour: green
+    display_name: "FIRE GREEN — Routine"
+    service: fire_rescue
+    description: >
+      Routine inspection, co-responding to minor medical, non-urgent
+      attendance.
+    resources_by_priority:
+      P4:
+        required: { heavy_fire_appliance: 1 }
+      P5:
+        preferred: { heavy_fire_appliance: 1 }

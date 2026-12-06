@@ -1,0 +1,9 @@
+# Optional-module flags (Phase 13).
+#
+# The base York build is self-contained. Flip these to True to load
+# the coastguard or mountain-rescue datasets alongside the main
+# emergency services. Each module ships its own data under
+# data/coastguard/** or data/mountain_rescue/**.
+
+coastguard: false
+mountain_rescue: false

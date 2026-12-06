@@ -1,0 +1,63 @@
+call_id: pol_pursuit_vehicle
+title: Failing to stop — vehicle in pursuit
+service: police
+difficulty: advanced
+tags: [pursuit, roads_policing, immediate]
+
+caller:
+  caller_type: patrol_unit
+  behaviour: calm
+
+opening_line: >
+  Delta 1 to control — we've got a vehicle failing to stop, index
+  LN18 WXR, grey Audi, making off westbound Boroughbridge Road, we
+  are in pursuit.
+
+summary: >
+  Active pursuit, TPAC-eligible. Need stingers + NPAS tasking.
+
+questions:
+  - question_id: speed
+    prompt: "What's the pursuit speed?"
+    answers:
+      - text: "Seventy in a thirty, driving dangerously."
+        info: { speed: dangerous }
+        priority_override: P1
+      - text: "Normal speed, suspect compliant now."
+        info: { speed: safe }
+
+  - question_id: tpac
+    prompt: "Is the vehicle TPAC eligible?"
+    answers:
+      - text: "Yes, trained crew, Audi is manageable."
+        info: { tpac: eligible }
+      - text: "No, call it off."
+        info: { tpac: ineligible }
+
+dispatch:
+  recommended_vehicle_categories: [traffic_car, response_car]
+  code: "POL RED"
+  default_priority: P1
+
+progression:
+  - stage_id: initial
+    duration_seconds: 120
+  - stage_id: npas
+    duration_seconds: 240
+    trigger: { speed: dangerous }
+    effects:
+      additional_resources: { traffic_car: 2 }
+      note: "NPAS tasked, stinger deployment considered."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "Boroughbridge Road westbound, approaching Rufforth"
+  suspect:
+    description: "grey Audi S3, two males inside, index LN18 WXR"
+    weapons: "unknown"
+    direction_of_travel: "westbound, fleeing at speed"
+    number: 2
+  extras:
+    caller_safe: "yes, we're in the traffic car behind"
+    victim_injured: "no"

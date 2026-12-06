@@ -1,0 +1,62 @@
+call_id: fire_barn_fire
+title: Barn fire — rural, livestock inside
+service: fire_rescue
+difficulty: intermediate
+tags: [structural_fire, rural, livestock]
+
+caller:
+  caller_type: farmer
+  behaviour: panicked
+
+opening_line: >
+  My hay barn's gone up — thirty metres by twenty. There are cattle
+  in the next-door shed and the fire's spreading. We're ten miles
+  from the nearest hydrant.
+
+summary: >
+  Rural barn fire with livestock exposure, limited water supply.
+
+questions:
+  - question_id: water
+    prompt: "Is there a pond or trough we can draft from?"
+    answers:
+      - text: "Yes, a slurry pit twenty metres away."
+        info: { water_source: slurry }
+      - text: "Nothing nearby."
+        info: { water_source: none }
+
+  - question_id: livestock
+    prompt: "Are the cattle able to be released?"
+    answers:
+      - text: "I've opened the gates, they're running."
+        info: { livestock: freed }
+      - text: "They're trapped — shed door jammed."
+        info: { livestock: trapped }
+
+dispatch:
+  recommended_vehicle_categories: [heavy_fire_appliance, water_carrier]
+  code: "FIRE ORANGE"
+  default_priority: P2
+
+progression:
+  - stage_id: initial
+    duration_seconds: 360
+  - stage_id: water_relay
+    duration_seconds: 300
+    trigger: { water_source: none }
+    effects:
+      additional_resources: { water_carrier: 1 }
+      note: "No open water — set up extended water relay."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "Westfield Farm, off the B1222 near Bilbrough"
+  fire:
+    structure_type: "agricultural — hay barn"
+    persons_reporting: false
+    fire_visible: true
+    size: "developed"
+  extras:
+    caller_safe: "yes, I'm back at the farmhouse"
+    livestock: "30 head of cattle in the adjacent shed"

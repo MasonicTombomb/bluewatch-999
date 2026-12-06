@@ -1,0 +1,64 @@
+call_id: fire_fuel_spill_rtc
+title: RTC — diesel spill across carriageway
+service: fire_rescue
+difficulty: easy
+tags: [rtc, spill]
+
+caller:
+  caller_type: police_control
+  behaviour: calm
+
+opening_line: >
+  North Yorkshire control passing — RTC on the A19 Shipton
+  roundabout, HGV versus van, fuel's across the carriageway and
+  it's running towards the verge.
+
+summary: >
+  Diesel spill after RTC, no casualties reported but road blocked.
+
+questions:
+  - question_id: casualties
+    prompt: "Any casualties confirmed?"
+    answers:
+      - text: "None — both drivers walking around."
+        info: { casualties: none }
+      - text: "HGV driver complaining of chest pain."
+        info: { casualties: medical }
+        priority_override: P1
+
+  - question_id: spread
+    prompt: "How much fuel is down?"
+    answers:
+      - text: "Maybe 80 litres — big patch."
+        info: { spread: large }
+      - text: "Small leak, under 10 litres."
+        info: { spread: small }
+
+dispatch:
+  recommended_vehicle_categories: [heavy_fire_appliance]
+  code: "FIRE YELLOW"
+  default_priority: P3
+
+progression:
+  - stage_id: initial
+    duration_seconds: 240
+  - stage_id: casualty_pathway
+    duration_seconds: 180
+    trigger: { casualties: medical }
+    effects:
+      additional_resources: { double_crewed_ambulance: 1 }
+      priority_override: P2
+      note: "Ambulance co-responding for driver."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "Hull Road roundabout, A1079 junction"
+  fire:
+    structure_type: "vehicle — HGV side impact"
+    persons_reporting: false
+    fire_visible: false
+    size: "small"
+  extras:
+    caller_safe: "yes, I'm clear of the lanes"
+    fuel_type: "diesel, 200+ litres running toward the drain"

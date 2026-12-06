@@ -1,0 +1,47 @@
+script_id: police_standard_intake
+service: police
+steps:
+  - step_id: service_needed
+    prompt: "Police, fire or ambulance?"
+    info_key: service_requested
+    resolver: service_name
+  - step_id: address
+    prompt: "Where exactly is this happening?"
+    info_key: address
+    resolver: address
+    reply_template: "At {value}"
+  - step_id: nature
+    prompt: "Can you tell me what's going on?"
+    info_key: nature_of_emergency
+    resolver: nature
+  - step_id: caller_safe
+    prompt: "Are you in a safe place to talk?"
+    info_key: caller_safe
+    resolver: caller_safe
+  - step_id: suspect_present
+    prompt: "Are the people involved still there?"
+    info_key: suspect_present
+    resolver: suspect.present
+  - step_id: suspect_description
+    prompt: "Can you describe them?"
+    info_key: suspect_description
+    resolver: suspect.description
+    reply_template: "{value}"
+  - step_id: suspect_weapons
+    prompt: "Any weapons seen?"
+    info_key: suspect_weapons
+    resolver: suspect.weapons
+  - step_id: suspect_direction
+    prompt: "Which direction did they go?"
+    info_key: direction_of_travel
+    resolver: suspect.direction_of_travel
+    required: false
+  - step_id: suspect_number
+    prompt: "How many of them?"
+    info_key: suspect_number
+    resolver: suspect.number
+    required: false
+  - step_id: victim_injured
+    prompt: "Is anyone injured?"
+    info_key: victim_injured
+    resolver: victim_injured

@@ -1,0 +1,61 @@
+call_id: pol_rtc_serious
+title: Serious RTC — fatal suspected
+service: police
+difficulty: advanced
+tags: [rtc, fatality, roads_policing]
+
+caller:
+  caller_type: hgv_driver
+  behaviour: calm
+
+opening_line: >
+  Nasty crash on the A64 — car's gone under the back of my trailer.
+  I don't think the driver's alive. I've put cones out.
+
+summary: >
+  Suspected fatal RTC. Roads policing + scene preservation needed.
+
+questions:
+  - question_id: fatality
+    prompt: "Is there any sign of life from the car?"
+    answers:
+      - text: "No movement at all, I don't want to look again."
+        info: { fatality: suspected }
+      - text: "He's groaning, trapped but alive."
+        info: { fatality: no }
+
+  - question_id: closure
+    prompt: "Is the road passable past the scene?"
+    answers:
+      - text: "Blocked both ways."
+        info: { closure: full }
+      - text: "One lane still open."
+        info: { closure: partial }
+
+dispatch:
+  recommended_vehicle_categories: [traffic_car, response_car]
+  code: "POL RED"
+  default_priority: P1
+
+progression:
+  - stage_id: initial
+    duration_seconds: 180
+  - stage_id: fatal_scene
+    duration_seconds: 300
+    trigger: { fatality: suspected }
+    effects:
+      additional_resources: { traffic_car: 1, command_support: 1 }
+      note: "Fatal suspected — SIO on scene, scene preservation."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "A64 eastbound, 1 mile past the Designer Outlet"
+  suspect:
+    description: "two vehicles involved, lorry vs small hatchback"
+    weapons: "none"
+    direction_of_travel: "not applicable — collision scene"
+    number: null
+  extras:
+    caller_safe: "yes, I've pulled over on the hard shoulder"
+    victim_injured: "yes — the car driver isn't moving"

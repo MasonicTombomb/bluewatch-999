@@ -1,0 +1,73 @@
+call_id: pol_burglary_in_progress
+title: Burglary in progress — intruder downstairs
+service: police
+difficulty: intermediate
+tags: [burglary, in_progress, immediate]
+
+caller:
+  caller_type: resident
+  behaviour: panicked
+  answer_delay_multiplier: 1.3
+  info_error_rate: 0.1
+
+opening_line: >
+  There's someone in my house — I can hear them downstairs, I'm
+  upstairs in the bathroom with my daughter. Please come, they
+  broke the back door.
+
+summary: >
+  Live burglary with householder present. Immediate response.
+
+questions:
+  - question_id: location
+    prompt: "Where exactly in the house are you?"
+    answers:
+      - text: "Bathroom, upstairs, door locked."
+        info: { location: upstairs_safe }
+      - text: "Kitchen — he hasn't seen me yet."
+        info: { location: same_floor }
+        priority_override: P1
+
+  - question_id: weapons
+    prompt: "Can you see or hear if they have a weapon?"
+    answers:
+      - text: "I heard a bang — maybe a bar or something."
+        info: { weapon: possible }
+      - text: "No idea."
+        info: { weapon: unknown }
+
+  - question_id: number
+    prompt: "Can you tell how many there are?"
+    answers:
+      - text: "At least two voices."
+        info: { suspects: 2 }
+      - text: "Just one pair of footsteps."
+        info: { suspects: 1 }
+
+dispatch:
+  recommended_vehicle_categories: [response_car, dog_unit]
+  code: "POL RED"
+  default_priority: P1
+
+progression:
+  - stage_id: initial
+    duration_seconds: 180
+  - stage_id: imminent
+    duration_seconds: 180
+    trigger: { location: same_floor }
+    effects:
+      additional_resources: { armed_response: 1 }
+      note: "Confrontation imminent — armed response rolling."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "27 Burton Stone Lane"
+  suspect:
+    description: "two males, hoodies, one carrying a crowbar"
+    weapons: "crowbar"
+    direction_of_travel: "still inside"
+    number: 2
+  extras:
+    caller_safe: "I'm hiding in the upstairs wardrobe"
+    victim_injured: "no"

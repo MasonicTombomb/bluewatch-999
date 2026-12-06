@@ -1,0 +1,91 @@
+call_id: fire_rtc_dual_carriageway
+title: Road traffic collision — A1079 dual carriageway
+service: fire_rescue
+difficulty: intermediate
+tags: [rtc, dual_carriageway]
+
+caller:
+  caller_type: passing_motorist
+  behaviour: calm
+  answer_delay_multiplier: 1.1
+
+opening_line: >
+  There's been a crash on the A1079 southbound, about a mile north of
+  the Grimston Bar. Two cars, one's upside down.
+
+summary: >
+  Member of the public reports a two-vehicle RTC on a dual carriageway
+  with one vehicle overturned.
+
+questions:
+  - question_id: vehicle_count
+    prompt: "How many vehicles are involved?"
+    answers:
+      - text: "Two cars."
+        info: { vehicles_involved: 2 }
+      - text: "Three vehicles — a lorry hit the back of them too."
+        info: { vehicles_involved: 3, lorry_involved: true }
+        priority_override: P1
+
+  - question_id: casualties
+    prompt: "Can you see anyone who looks injured or trapped?"
+    answers:
+      - text: "One person's out and walking. The upturned car has someone still inside."
+        info: { persons_trapped: 1, walking_wounded: 1 }
+        priority_override: P1
+      - text: "A couple of people on the verge — look shaken but okay."
+        info: { persons_trapped: 0, walking_wounded: 2 }
+
+  - question_id: fire_risk
+    prompt: "Can you see any smoke, leaking fluids or fire?"
+    answers:
+      - text: "I can see smoke from one of the engines."
+        info: { fire_risk: possible, smoke: engine }
+      - text: "There's fuel leaking on the road."
+        info: { fuel_leak: true }
+        priority_override: P1
+      - text: "Nothing like that — just damage."
+        info: { fire_risk: none }
+
+  - question_id: lanes_blocked
+    prompt: "Which lanes are blocked?"
+    answers:
+      - text: "Both southbound lanes are blocked."
+        info: { lanes_blocked: both }
+      - text: "Just the overtaking lane."
+        info: { lanes_blocked: lane_2 }
+
+dispatch:
+  recommended_vehicle_categories: [heavy_fire_appliance, double_crewed_ambulance, response_car]
+  code: "FIRE RED"
+  default_priority: P2
+
+progression:
+  - stage_id: initial
+    duration_seconds: 180
+  - stage_id: extrication
+    duration_seconds: 300
+    trigger: { persons_trapped: 1 }
+    effects:
+      priority_override: P1
+      additional_resources: { heavy_rescue: 1 }
+      note: "Extrication team required."
+  - stage_id: fire_suppression
+    duration_seconds: 120
+    trigger: { fuel_leak: true }
+    effects:
+      additional_resources: { heavy_fire_appliance: 1 }
+      note: "Fuel leak — second pump for cover."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "A1237 outer ring road, north of Monks Cross"
+  fire:
+    structure_type: "vehicle — two-car collision"
+    persons_reporting: true
+    fire_visible: false
+    size: "none"
+  extras:
+    caller_safe: "yes, I'm on the grass verge"
+    persons_trapped: "one — driver pinned in the Ford"

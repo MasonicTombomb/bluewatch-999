@@ -1,0 +1,105 @@
+call_id: pol_domestic_weapons
+title: Domestic incident — weapons reported
+service: police
+difficulty: advanced
+tags: [domestic, weapons, immediate]
+
+caller:
+  caller_type: resident_at_scene
+  behaviour: panicked
+  answer_delay_multiplier: 1.8
+  info_error_rate: 0.1
+  extra_lines:
+    - "Please hurry! I think he's still here!"
+    - "I can hear him in the kitchen!"
+
+opening_line: >
+  Please, you need to send someone — my ex is at my address and he's
+  threatening me. I think he's got a knife!
+
+summary: >
+  Caller reports a domestic incident at their home. Suspect alleged to
+  be armed with a knife and still on-scene.
+
+questions:
+  - question_id: suspect_location
+    prompt: "Where in the property is he right now?"
+    answers:
+      - text: "He's in the kitchen, I'm hiding in the bedroom."
+        info: { suspect_location: inside, caller_location: separated }
+      - text: "He's gone out of the front door — I can see him in the garden."
+        info: { suspect_location: outside }
+
+  - question_id: weapon
+    prompt: "Have you actually seen the knife?"
+    answers:
+      - text: "Yes, I saw him grab it from the drawer."
+        info: { weapon_confirmed: true, weapon_type: knife }
+        priority_override: P1
+      - text: "No — he just said he'd use one."
+        info: { weapon_confirmed: unknown }
+
+  - question_id: injuries
+    prompt: "Has anyone been hurt?"
+    answers:
+      - text: "He grabbed my arm but I don't think it's bleeding."
+        info: { injuries: minor }
+      - text: "No, no one's hurt — yet."
+        info: { injuries: none }
+      - text: "I'm bleeding — he hit me with something."
+        info: { injuries: moderate }
+        priority_override: P1
+
+  - question_id: others
+    prompt: "Is anyone else in the property?"
+    answers:
+      - text: "My daughter — she's six, upstairs with me."
+        info: { children_present: true }
+        priority_override: P1
+      - text: "No, just me."
+        info: { children_present: false }
+
+  - question_id: history
+    prompt: "Is there a history of violence or a court order?"
+    answers:
+      - text: "He has a non-molestation order against him."
+        info: { court_order: non_molestation }
+      - text: "No formal history — but he's threatened me before."
+        info: { court_order: none, prior_threats: true }
+
+dispatch:
+  recommended_vehicle_categories: [response_car, response_car, armed_response]
+  code: "POL RED"
+  default_priority: P1
+
+progression:
+  - stage_id: initial
+    duration_seconds: 180
+  - stage_id: escalate_armed
+    duration_seconds: 120
+    trigger: { weapon_confirmed: true }
+    effects:
+      priority_override: P1
+      response_level_override: critical
+      additional_resources: { armed_response: 1 }
+      note: "Confirmed edged weapon on-scene — ARV requested."
+  - stage_id: escalate_injury
+    duration_seconds: 120
+    trigger: { injuries: moderate }
+    effects:
+      priority_override: P1
+      additional_resources: { double_crewed_ambulance: 1 }
+      note: "Injury confirmed — ambulance assigned."
+  - stage_id: on_scene_control
+    duration_seconds: 0
+
+scenario:
+  address: "41 Lowther Street, flat 3B"
+  suspect:
+    description: "male, 40s, drunk, holding a kitchen knife"
+    weapons: "kitchen knife"
+    direction_of_travel: "still in the flat"
+    number: 1
+  extras:
+    caller_safe: "no, he's in the next room"
+    victim_injured: "yes, she's got a cut on her arm"

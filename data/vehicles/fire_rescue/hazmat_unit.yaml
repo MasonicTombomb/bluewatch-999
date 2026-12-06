@@ -1,0 +1,104 @@
+# HazMat / Mass Decontamination Unit (MDU).
+# Specialist CBRN and chemical-incident response. Represents a MAN TGM 18.290
+# with a UK national resilience (Scientific Advice) rear body.
+
+vehicle_profile: fire_rescue_hazmat_unit
+display_name: "HazMat / Decontamination Unit (MAN TGM 18.290)"
+service: fire_rescue
+category: hazmat_unit
+role_tags: [cbrn_response, chemical_spill, mass_decontamination, scientific_advisor_support]
+
+vehicle:
+  manufacturer: MAN
+  model: "TGM 18.290 BL"
+  year_range: [2018, 2026]
+  bodywork: hazmat_box_body
+  drive: "4x2"
+
+performance:
+  maximum_speed_kmh: 100
+  cruise_speed_kmh: 80
+  acceleration_0_100_kmh_s: 32
+  acceleration_mps2: 0.87
+  braking_100_0_m: 72
+  deceleration_mps2: 5.36
+  turning_factor: 0.55
+
+dimensions:
+  length_m: 9.40
+  width_m: 2.55
+  height_m: 3.55
+  wheelbase_m: 5.000
+
+mass:
+  tonnes: 17.5
+  kerb_weight_kg: 16200
+  gross_vehicle_weight_kg: 18000
+
+fuel:
+  type: diesel
+  tank_capacity_l: 300
+  consumption_l_per_100km: 40
+  range_km: 750
+
+warning_equipment:
+  blue_lights: true
+  siren: true
+  rear_red_lights: true
+  stop_lights: true
+  leds_front: true
+  leds_side: true
+  leds_rear: true
+
+livery:
+  marked: true
+  battenberg: true
+  colour_primary: "#B82020"
+  colour_secondary: "#FFEB00"
+
+road_preferences:
+  avoid_weight_restricted_roads: true
+  avoid_height_restricted_roads: true
+  avoid_unpaved: true
+  minimum_lane_width_m: 3.2
+
+crew_requirements:
+  minimum: { hazmat_technician: 2, firefighter: 2 }
+  preferred: { hazmat_technician: 3, firefighter: 3 }
+  qualifications_required: [hazmat_level_2, appliance_driver, bacic_firefighter]
+  qualifications_preferred: [scientific_advisor_qualification]
+
+equipment:
+  - { item: gas_tight_suit_level_a, quantity: 6 }
+  - { item: splash_suit_level_b, quantity: 8 }
+  - { item: breathing_apparatus_long_duration, quantity: 6 }
+  - { item: four_gas_detector, quantity: 4 }
+  - { item: pid_photoionisation_detector, quantity: 2 }
+  - { item: ftir_identifier, quantity: 1 }
+  - { item: radiation_monitor_mini_instruments, quantity: 2 }
+  - { item: ph_test_strips, quantity: 100 }
+  - { item: hazmat_reference_library, quantity: 1 }
+  - { item: decontamination_shower_tent, quantity: 1 }
+  - { item: decontamination_pool_portable, quantity: 2 }
+  - { item: overpack_drum_240l, quantity: 6 }
+  - { item: plug_and_patch_kit, quantity: 1 }
+  - { item: absorbent_boom_sock, quantity: 20 }
+  - { item: chemical_resistant_pump, quantity: 1 }
+  - { item: thermal_imaging_camera, quantity: 1 }
+
+capabilities:
+  - cbrn_response
+  - chemical_identification
+  - containment_and_bunding
+  - mass_decontamination
+  - scientific_advisor_support
+  - radiological_monitoring
+
+cost:
+  purchase_gbp: 580000
+  annual_running_gbp: 42000
+
+notes: >
+  Primary CBRN(e) asset. Carries enough Level A suits for a long-duration
+  entry rotation and the decon infrastructure to handle 30+ persons in 15
+  minute cycles.

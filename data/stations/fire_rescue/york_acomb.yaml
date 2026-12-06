@@ -1,0 +1,35 @@
+# York — Acomb Fire Station. North Yorkshire Fire & Rescue Service
+# day-crewed station on Acomb Road serving west York. One pump plus
+# a water carrier that mobilises to larger jobs across the division.
+
+station_id: FIRE-STN-YRK-ACM
+name: "York Fire Station (Acomb)"
+service: fire_rescue
+address: "Acomb Rd, Acomb, York YO24 4HD"
+
+location:
+  latitude: 53.95242
+  longitude: -1.11500
+
+facilities:
+  vehicle_bays: 3
+  crew_rooms: true
+  workshop: false
+  washdown_bay: true
+  training_tower: false
+
+units:
+  - unit_id: FIRE-YRK-ACM-P-01
+    vehicle_profile: fire_rescue_pump
+    call_sign: "Acomb 1"
+    crew: { firefighter: 4, crew_manager: 1 }
+  - unit_id: FIRE-YRK-ACM-WC-01
+    vehicle_profile: fire_rescue_water_carrier
+    call_sign: "Acomb Water"
+    crew: { firefighter: 2 }
+
+notes: >
+  Day-crewed station covering the west side of York. Primary pump runs
+  alongside the Clifford St appliances on structural fires; the water
+  carrier mobilises on make-pumps-3+ or any job needing extended water
+  supply. On-call support from Tadcaster when the day crew stand down.

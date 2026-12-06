@@ -1,0 +1,18 @@
+# Hazel Court YAS roster.
+service: ambulance
+station_id: AMB-STN-YRK-HAZ
+personnel:
+  - { person_id: AMB-HAZ-PM-001, display_name: PM Adams,     service: ambulance, rank: PM,  crew_role: paramedic, home_station: AMB-STN-YRK-HAZ, qualifications: [paramedic, als] }
+  - { person_id: AMB-HAZ-PM-002, display_name: PM Baines,    service: ambulance, rank: PM,  crew_role: paramedic, home_station: AMB-STN-YRK-HAZ, qualifications: [paramedic, als] }
+  - { person_id: AMB-HAZ-PM-003, display_name: PM Caine,     service: ambulance, rank: PM,  crew_role: paramedic, home_station: AMB-STN-YRK-HAZ, qualifications: [paramedic, als] }
+  - { person_id: AMB-HAZ-PM-004, display_name: PM Dyson,     service: ambulance, rank: PM,  crew_role: paramedic, home_station: AMB-STN-YRK-HAZ, qualifications: [paramedic, als, motorcycle_response] }
+  - { person_id: AMB-HAZ-PM-005, display_name: PM Ellingham, service: ambulance, rank: PM,  crew_role: paramedic, home_station: AMB-STN-YRK-HAZ, qualifications: [paramedic, als, rrv] }
+  - { person_id: AMB-HAZ-PM-006, display_name: PM Firth,     service: ambulance, rank: PM,  crew_role: paramedic, home_station: AMB-STN-YRK-HAZ, qualifications: [paramedic, als, rrv] }
+  - { person_id: AMB-HAZ-PM-007, display_name: SP Gale,      service: ambulance, rank: SPM, crew_role: paramedic, home_station: AMB-STN-YRK-HAZ, qualifications: [paramedic, als, specialist_paramedic] }
+  - { person_id: AMB-HAZ-ECSW-01, display_name: ECSW Hobson, service: ambulance, rank: ECSW, crew_role: ecsw, home_station: AMB-STN-YRK-HAZ, qualifications: [ecsw] }
+  - { person_id: AMB-HAZ-ECSW-02, display_name: ECSW Illman, service: ambulance, rank: ECSW, crew_role: ecsw, home_station: AMB-STN-YRK-HAZ, qualifications: [ecsw] }
+  - { person_id: AMB-HAZ-ECSW-03, display_name: ECSW Jarvis, service: ambulance, rank: ECSW, crew_role: ecsw, home_station: AMB-STN-YRK-HAZ, qualifications: [ecsw] }
+  - { person_id: AMB-HAZ-ECSW-04, display_name: ECSW Keenan, service: ambulance, rank: ECSW, crew_role: ecsw, home_station: AMB-STN-YRK-HAZ, qualifications: [ecsw] }
+  - { person_id: AMB-HAZ-ECSW-05, display_name: ECSW Longden, service: ambulance, rank: ECSW, crew_role: ecsw, home_station: AMB-STN-YRK-HAZ, qualifications: [ecsw] }
+  - { person_id: AMB-HAZ-TEC-01,  display_name: Tech Masters, service: ambulance, rank: TECH, crew_role: ecsw, home_station: AMB-STN-YRK-HAZ, qualifications: [technician] }
+  - { person_id: AMB-HAZ-TEC-02,  display_name: Tech Naylor, service: ambulance, rank: TECH, crew_role: ecsw, home_station: AMB-STN-YRK-HAZ, qualifications: [technician] }

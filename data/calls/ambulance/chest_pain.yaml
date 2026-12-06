@@ -1,0 +1,89 @@
+call_id: amb_chest_pain
+title: Chest pain — elderly male
+service: ambulance
+difficulty: intermediate
+tags: [chest_pain, category_2]
+
+caller:
+  caller_type: patient
+  behaviour: calm
+  answer_delay_multiplier: 1.2
+
+opening_line: >
+  Hello. I've been having pains in my chest for about half an hour now
+  and it's not going away. I thought I'd call before it got worse.
+
+summary: >
+  Elderly patient self-reports chest pain. Needs triage to determine
+  response category.
+
+questions:
+  - question_id: character
+    prompt: "Can you describe the pain — crushing, sharp, dull?"
+    answers:
+      - text: "It feels like a heavy weight on my chest."
+        info: { character: crushing }
+        priority_override: P2
+      - text: "Sharp — worse when I breathe in."
+        info: { character: pleuritic }
+      - text: "A dull ache, comes and goes."
+        info: { character: intermittent }
+
+  - question_id: radiation
+    prompt: "Does it spread anywhere — arm, jaw, back?"
+    answers:
+      - text: "Down my left arm and into my jaw."
+        info: { radiation: classic_cardiac }
+        priority_override: P1
+      - text: "No, just the chest."
+        info: { radiation: none }
+
+  - question_id: associated
+    prompt: "Any shortness of breath, sweating or nausea?"
+    answers:
+      - text: "Yes — I'm sweating and feel sick."
+        info: { diaphoresis: true, nausea: true }
+        priority_override: P1
+      - text: "A bit short of breath, that's all."
+        info: { sob: mild }
+
+  - question_id: history
+    prompt: "Any history of heart problems or do you take heart medication?"
+    answers:
+      - text: "I take GTN spray and aspirin — I've had an MI before."
+        info: { cardiac_history: true, medications: [gtn, aspirin] }
+      - text: "No, I'm generally well."
+        info: { cardiac_history: false }
+
+dispatch:
+  recommended_vehicle_categories: [double_crewed_ambulance]
+  code: "AMB ORANGE"
+  default_priority: P2
+
+progression:
+  - stage_id: initial
+    duration_seconds: 180
+  - stage_id: suspected_mi
+    duration_seconds: 120
+    trigger: { radiation: classic_cardiac }
+    effects:
+      priority_override: P1
+      additional_resources: { rapid_response_vehicle: 1 }
+      note: "Classic ACS symptoms — pre-alert cath lab."
+  - stage_id: resolution
+    duration_seconds: 0
+
+dwell:
+  on_scene_s: 120      # 12-lead + assessment
+  treating_s: 300      # analgesia + anti-platelet
+  packaging_s: 120
+
+scenario:
+  address: "14 Bootham Terrace, flat 2"
+  patient:
+    name: "Derek Hallam"
+    age: 68
+    sex: M
+    chief_complaint: "central crushing chest pain"
+    conscious: true
+    breathing: true

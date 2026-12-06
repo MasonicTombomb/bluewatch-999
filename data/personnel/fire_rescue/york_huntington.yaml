@@ -1,0 +1,14 @@
+# Huntington retained (on-call) roster. Pump + hazmat.
+service: fire_rescue
+station_id: FIRE-STN-YRK-HUN
+personnel:
+  - { person_id: FIRE-HUN-FF-001, display_name: FF Ingleby,    service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-HUN, qualifications: [bA, cfbt, retained] }
+  - { person_id: FIRE-HUN-FF-002, display_name: FF Johnson,    service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-HUN, qualifications: [bA, cfbt, retained] }
+  - { person_id: FIRE-HUN-FF-003, display_name: FF Kirby,      service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-HUN, qualifications: [bA, cfbt, retained] }
+  - { person_id: FIRE-HUN-FF-004, display_name: FF Longstaff,  service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-HUN, qualifications: [bA, cfbt, retained] }
+  - { person_id: FIRE-HUN-FF-005, display_name: FF Monkhouse,  service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-HUN, qualifications: [bA, cfbt, retained] }
+  - { person_id: FIRE-HUN-FF-006, display_name: FF Nutter,     service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-HUN, qualifications: [bA, cfbt, retained] }
+  - { person_id: FIRE-HUN-CM-01,  display_name: CM Oldham,     service: fire_rescue, rank: CM, crew_role: crew_manager, home_station: FIRE-STN-YRK-HUN, qualifications: [bA, incident_command_1, retained] }
+  - { person_id: FIRE-HUN-HM-01,  display_name: FF Parker,     service: fire_rescue, rank: FF, crew_role: hazmat_technician, home_station: FIRE-STN-YRK-HUN, qualifications: [bA, hazmat_tech_1, retained] }
+  - { person_id: FIRE-HUN-HM-02,  display_name: FF Quincy,     service: fire_rescue, rank: FF, crew_role: hazmat_technician, home_station: FIRE-STN-YRK-HUN, qualifications: [bA, hazmat_tech_1, retained] }
+  - { person_id: FIRE-HUN-HM-03,  display_name: FF Roscoe,     service: fire_rescue, rank: FF, crew_role: hazmat_technician, home_station: FIRE-STN-YRK-HUN, qualifications: [bA, hazmat_tech_2, retained] }

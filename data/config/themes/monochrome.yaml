@@ -1,0 +1,45 @@
+# Monochrome — print-friendly greyscale.
+
+theme_id: monochrome
+display_name: "Monochrome"
+description: >
+  Pure grey ramp, no colour. Useful for screenshots, printed
+  briefings, and demonstrating that no information in the UI relies
+  on colour alone.
+kind: monochrome
+
+font_family: "-apple-system, 'SF Pro Text', 'Segoe UI', sans-serif"
+monospace_family: "'SF Mono', 'Menlo', monospace"
+base_font_size_pt: 12
+
+surface:
+  base: "#111111"
+  panel: "#1c1c1c"
+  panel_alt: "#262626"
+  border: "#3d3d3d"
+
+text:
+  primary: "#eaeaea"
+  muted: "#a0a0a0"
+  subtle: "#6a6a6a"
+
+accent: "#cfcfcf"
+
+status:
+  ok: "#dcdcdc"
+  warn: "#b3b3b3"
+  active: "#f0f0f0"
+  scene: "#ffffff"
+  muted: "#8a8a8a"
+
+priority:
+  p1: "#ffffff"
+  p2: "#dcdcdc"
+  p3: "#b8b8b8"
+  p4: "#8a8a8a"
+  p5: "#6a6a6a"
+
+service:
+  police: "#d2d2d2"
+  fire_rescue: "#b7b7b7"
+  ambulance: "#9c9c9c"

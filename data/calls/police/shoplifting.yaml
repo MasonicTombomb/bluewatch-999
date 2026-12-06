@@ -1,0 +1,56 @@
+call_id: pol_shoplifting
+title: Shoplifting — detained by security
+service: police
+difficulty: easy
+tags: [theft, retail]
+
+caller:
+  caller_type: shop_security
+  behaviour: calm
+
+opening_line: >
+  We've detained a man in our store office, he walked out with three
+  bottles of whisky in his bag. He's not kicking off but he won't
+  give his name.
+
+summary: >
+  Low-threat retail theft, suspect detained peacefully.
+
+questions:
+  - question_id: value
+    prompt: "What value of goods are we talking about?"
+    answers:
+      - text: "About £180."
+        info: { value_gbp: 180 }
+      - text: "Under £20."
+        info: { value_gbp: 15 }
+
+  - question_id: previous
+    prompt: "Has this suspect been in before?"
+    answers:
+      - text: "Yes, three times this month."
+        info: { repeat: true }
+      - text: "First time."
+        info: { repeat: false }
+
+dispatch:
+  recommended_vehicle_categories: [response_car]
+  code: "POL YELLOW"
+  default_priority: P3
+
+progression:
+  - stage_id: initial
+    duration_seconds: 300
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "Tesco Extra, Clifton Moor"
+  suspect:
+    description: "male, late twenties, grey tracksuit, baseball cap"
+    weapons: "none"
+    direction_of_travel: "detained by security in the office"
+    number: 1
+  extras:
+    caller_safe: "yes, we have him in the back office"
+    victim_injured: "no"

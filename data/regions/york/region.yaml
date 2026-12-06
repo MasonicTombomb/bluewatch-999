@@ -1,0 +1,34 @@
+# Bluewatch MVP region: City of York, England.
+#
+# The region loader (modules/gis/region_loader.py) uses `place_name` to fetch
+# the drivable road network via OSMnx on first launch. `bbox` acts as a
+# fallback and bounds the downloaded area if the place lookup over-expands.
+
+region_id: york
+display_name: City of York
+country: GB
+
+place_name: "City of York, England, United Kingdom"
+
+bbox:
+  north: 54.030
+  south: 53.920
+  east: -1.000
+  west: -1.170
+
+default_view:
+  latitude: 53.959
+  longitude: -1.0873
+  zoom: 12
+
+# Marks every edge falling inside the built-up area as "urban" so the
+# road-profile urban multiplier applies. Omit to rely on OSM tags alone.
+urban_boundary:
+  north: 53.985
+  south: 53.935
+  east: -1.040
+  west: -1.135
+
+# Optional per-region overrides for the baseline road profile (data/config/road_profiles.yaml).
+# Use sparingly; prefer fixing the global profile unless a region genuinely differs.
+road_profile_overrides: {}

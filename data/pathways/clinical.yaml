@@ -1,0 +1,58 @@
+# Bluewatch specialist pathways (Phase 12).
+# Not real clinical pathways — gameplay destinations keyed on
+# pathway flag.
+
+pathways:
+  - pathway_id: major_trauma
+    display_name: "Major trauma → MTC"
+    required_facility: mtc
+    golden_window_min: 60
+    fallback_facility: ed
+    description: >
+      Suspected major trauma (ISS > 15 territory): GCS ≤ 8, flail
+      chest, open fractures, penetrating trauma, high-velocity RTC.
+      Bypass local ED, direct to the nearest Major Trauma Centre.
+
+  - pathway_id: stemi
+    display_name: "STEMI → primary PCI"
+    required_facility: pci
+    golden_window_min: 120
+    fallback_facility: ed
+    description: >
+      ST-elevation myocardial infarction confirmed on 12-lead ECG.
+      Direct to nearest PCI (cath lab) hospital, bypassing local ED.
+
+  - pathway_id: stroke
+    display_name: "Stroke → HASU"
+    required_facility: hasu
+    golden_window_min: 240
+    fallback_facility: ed
+    description: >
+      FAST-positive or similar on-scene assessment. Direct to a
+      Hyper-Acute Stroke Unit for thrombolysis window.
+
+  - pathway_id: obstetric
+    display_name: "Imminent delivery → maternity"
+    required_facility: maternity
+    golden_window_min: null
+    fallback_facility: ed
+
+  - pathway_id: paediatric_major
+    display_name: "Paediatric acute → paediatric ED"
+    required_facility: paeds_ed
+    fallback_facility: ed
+
+  - pathway_id: burns
+    display_name: "Major burn → burns unit"
+    required_facility: burns_unit
+    fallback_facility: ed
+
+  - pathway_id: mental_health
+    display_name: "Mental health → 136 suite"
+    required_facility: mh_136
+    fallback_facility: ed
+
+  - pathway_id: falls_frail
+    display_name: "Frail fall → nearest ED"
+    required_facility: ed
+    fallback_facility: ed

@@ -1,0 +1,70 @@
+call_id: pol_theft_motor_vehicle
+title: Theft of motor vehicle — in progress
+service: police
+difficulty: intermediate
+tags: [theft, in_progress, pursuit_potential]
+
+caller:
+  caller_type: owner
+  behaviour: panicked
+
+opening_line: >
+  Someone's trying to steal my car — I can see them from my window.
+  They've got the door open and the alarm's going.
+
+summary: >
+  Vehicle theft in progress; potential pursuit.
+
+questions:
+  - question_id: progress
+    prompt: "Are they still there?"
+    answers:
+      - text: "Just driven off — grey hatchback, down the street."
+        info: { status: fled }
+      - text: "Yes, still at my car."
+        info: { status: on_scene }
+        priority_override: P1
+
+  - question_id: direction
+    prompt: "Which direction did they go?"
+    answers:
+      - text: "Towards the A1237."
+        info: { direction: a1237 }
+      - text: "Didn't see."
+        info: { direction: unknown }
+
+  - question_id: plate
+    prompt: "Did you catch the plate or your own car's details?"
+    answers:
+      - text: "Mine's a blue Golf, YJ68 KPT."
+        info: { plate: known }
+      - text: "No idea of the thief's plate."
+        info: { plate: unknown }
+
+dispatch:
+  recommended_vehicle_categories: [response_car, traffic_car]
+  code: "POL ORANGE"
+  default_priority: P2
+
+progression:
+  - stage_id: initial
+    duration_seconds: 240
+  - stage_id: pursuit
+    duration_seconds: 240
+    trigger: { status: fled }
+    effects:
+      additional_resources: { traffic_car: 1 }
+      note: "RPU tasked to intercept."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "9 Stirling Road driveway, Acomb"
+  suspect:
+    description: "two males in dark clothing, one with a torch"
+    weapons: "none seen"
+    direction_of_travel: "driving away in the stolen car, toward Poppleton Road"
+    number: 2
+  extras:
+    caller_safe: "yes, I'm inside the house"
+    victim_injured: "no"

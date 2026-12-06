@@ -1,0 +1,78 @@
+call_id: amb_assault_injury
+title: Assault — head injury outside club
+service: ambulance
+difficulty: intermediate
+tags: [assault, head_injury, joint_response]
+
+caller:
+  caller_type: friend
+  behaviour: panicked
+
+opening_line: >
+  My mate's been punched outside the club — he's on the floor,
+  there's blood coming out of his ear.
+
+summary: >
+  Head injury post-assault. Possible base-of-skull fracture signs.
+
+questions:
+  - question_id: consciousness
+    prompt: "Is he responding when you talk to him?"
+    answers:
+      - text: "He's out cold."
+        info: { consciousness: unresponsive }
+        priority_override: P1
+      - text: "He's confused but talking."
+        info: { consciousness: confused }
+
+  - question_id: bleeding_ear
+    prompt: "Is the blood definitely from his ear?"
+    answers:
+      - text: "Yes, pouring out."
+        info: { ear_bleed: true }
+        priority_override: P1
+      - text: "No, it's from a cut above his eye."
+        info: { ear_bleed: false }
+
+  - question_id: safety
+    prompt: "Are the people who did this still around?"
+    answers:
+      - text: "Yes, they're still shouting."
+        info: { safety: unsafe }
+      - text: "They've gone."
+        info: { safety: safe }
+
+dispatch:
+  recommended_vehicle_categories: [double_crewed_ambulance, response_car]
+  code: "AMB ORANGE"
+  default_priority: P2
+
+progression:
+  - stage_id: initial
+    duration_seconds: 180
+  - stage_id: head_injury_critical
+    duration_seconds: 120
+    trigger: { consciousness: unresponsive }
+    effects:
+      priority_override: P1
+      additional_resources: { rapid_response_vehicle: 1 }
+      note: "Reduced GCS — major-trauma pathway."
+  - stage_id: resolution
+    duration_seconds: 0
+
+dwell:
+  on_scene_s: 180
+  treating_s: 360
+  packaging_s: 180
+
+script_id: ambulance_major_trauma
+
+scenario:
+  address: "Outside Kuda nightclub, Clifford Street"
+  patient:
+    name: "unknown — male in his twenties"
+    age: 24
+    sex: M
+    chief_complaint: "punched, head injury, blood from ear"
+    conscious: true
+    breathing: true

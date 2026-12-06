@@ -1,0 +1,56 @@
+call_id: pol_hate_crime
+title: Hate crime — racial abuse and criminal damage
+service: police
+difficulty: intermediate
+tags: [hate_crime, damage]
+
+caller:
+  caller_type: victim
+  behaviour: panicked
+
+opening_line: >
+  Someone's smashed my shop window and painted something racist on
+  the shutter overnight. They've gone but I wanted to report it.
+
+summary: >
+  Criminal damage with hate-crime element; scene secure.
+
+questions:
+  - question_id: offenders
+    prompt: "Did you see who did it?"
+    answers:
+      - text: "No, happened overnight."
+        info: { identification: none }
+      - text: "Yes, they were here five minutes ago."
+        info: { identification: witness }
+        priority_override: P2
+
+  - question_id: injury
+    prompt: "Anyone hurt?"
+    answers:
+      - text: "No, nobody."
+        info: { injury: none }
+      - text: "My son's cut his foot on glass."
+        info: { injury: minor }
+
+dispatch:
+  recommended_vehicle_categories: [response_car]
+  code: "POL ORANGE"
+  default_priority: P3
+
+progression:
+  - stage_id: initial
+    duration_seconds: 360
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "Best Grocer, Lawrence Street"
+  suspect:
+    description: "unseen — offenders gone overnight"
+    weapons: "none seen"
+    direction_of_travel: "unknown"
+    number: null
+  extras:
+    caller_safe: "yes, we're inside"
+    victim_injured: "my son has a small glass cut on his foot"

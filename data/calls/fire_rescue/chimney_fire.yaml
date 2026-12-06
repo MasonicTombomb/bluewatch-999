@@ -1,0 +1,63 @@
+call_id: fire_chimney_fire
+title: Chimney fire — terraced cottage
+service: fire_rescue
+difficulty: easy
+tags: [chimney_fire]
+
+caller:
+  caller_type: resident
+  behaviour: panicked
+
+opening_line: >
+  My chimney's roaring and there's flames coming out the top — it
+  sounds like a jet engine. I've got the log burner shut down.
+
+summary: >
+  Chimney fire in a stone-built terrace. Risk of thatch neighbours.
+
+questions:
+  - question_id: spread
+    prompt: "Any smoke inside the house or on the ceiling?"
+    answers:
+      - text: "Yes, smoke in the bedroom."
+        info: { spread: internal }
+        priority_override: P1
+      - text: "No, just outside."
+        info: { spread: external }
+
+  - question_id: neighbours
+    prompt: "Are any neighbouring roofs thatched?"
+    answers:
+      - text: "Yes, the house two doors down."
+        info: { thatch_risk: true }
+      - text: "No, all slate."
+        info: { thatch_risk: false }
+
+dispatch:
+  recommended_vehicle_categories: [heavy_fire_appliance]
+  code: "FIRE YELLOW"
+  default_priority: P3
+
+progression:
+  - stage_id: initial
+    duration_seconds: 300
+  - stage_id: breach
+    duration_seconds: 240
+    trigger: { spread: internal }
+    effects:
+      additional_resources: { heavy_fire_appliance: 1 }
+      priority_override: P2
+      note: "Chimney breach into bedroom — second pump + TIC."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "4 The Green cottage, Haxby"
+  fire:
+    structure_type: "dwelling — stone-built terrace"
+    persons_reporting: false
+    fire_visible: true
+    size: "small"
+  extras:
+    caller_safe: "yes, we're outside"
+    occupants_out: "yes, two adults, one cat still inside"

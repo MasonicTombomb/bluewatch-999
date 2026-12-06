@@ -1,0 +1,81 @@
+call_id: pol_missing_person
+title: Missing person — vulnerable adult
+service: police
+difficulty: intermediate
+tags: [missing, vulnerable]
+
+caller:
+  caller_type: family_member
+  behaviour: panicked
+  answer_delay_multiplier: 1.3
+
+opening_line: >
+  My dad's gone missing. He has dementia and he's been gone over two
+  hours now. He doesn't normally go anywhere on his own.
+
+summary: >
+  Report of missing vulnerable adult with dementia, overdue from home.
+
+questions:
+  - question_id: last_seen
+    prompt: "When and where did you last see him?"
+    answers:
+      - text: "About two hours ago at home — I was in the garden."
+        info: { last_seen_hours: 2, last_seen_location: home }
+      - text: "This morning when I left for work — about six hours now."
+        info: { last_seen_hours: 6, last_seen_location: home }
+        priority_override: P1
+
+  - question_id: medical
+    prompt: "Does he take any medication he'd need regularly?"
+    answers:
+      - text: "Yes, he needs insulin — he's diabetic."
+        info: { medication_critical: true }
+        priority_override: P1
+      - text: "Only blood pressure tablets, nothing urgent today."
+        info: { medication_critical: false }
+
+  - question_id: description
+    prompt: "What was he wearing and what does he look like?"
+    answers:
+      - text: "Grey jumper, dark trousers. 5'8\", white hair, uses a walking stick."
+        info: { description_available: true }
+      - text: "I'm not sure — he dresses himself."
+        info: { description_available: partial }
+
+  - question_id: likely_location
+    prompt: "Is there anywhere he's known to go?"
+    answers:
+      - text: "Sometimes the park at the end of our road."
+        info: { likely_location: local_park }
+      - text: "He talks about his old house in Clifton a lot."
+        info: { likely_location: former_address }
+
+dispatch:
+  recommended_vehicle_categories: [response_car, dog_unit]
+  code: "POL ORANGE"
+  default_priority: P2
+
+progression:
+  - stage_id: initial
+    duration_seconds: 300
+  - stage_id: escalation
+    duration_seconds: 240
+    trigger: { medication_critical: true }
+    effects:
+      priority_override: P1
+      additional_resources: { response_car: 1, double_crewed_ambulance: 1 }
+      note: "Critical medication — escalate to high-risk missing."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "Fairfield Manor care home, Shipton Road"
+  suspect:
+    description: "resident, Mr Harold Wren, 79, dementia"
+    weapons: "none"
+    direction_of_travel: "last seen heading toward Clifton Green"
+    number: 1
+  extras:
+    caller_safe: "yes, I'm staff on duty"
+    victim_injured: "no, but he has diabetes and no insulin on him"

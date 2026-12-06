@@ -1,0 +1,51 @@
+# Baseline simulation speeds for OSM road classifications (roadmap §3.5).
+#
+# These are simulation defaults, not statutory limits. When an edge has a
+# verifiable maxspeed tag, that takes precedence over the baseline. Urban vs.
+# rural distinction is applied via a regional override at load time.
+#
+# Keys match the OSM "highway" tag value.
+
+profiles:
+  motorway:
+    baseline_speed_kmh: 100
+    urban_speed_kmh: 100
+  trunk:
+    baseline_speed_kmh: 80
+    urban_speed_kmh: 60
+  primary:
+    baseline_speed_kmh: 55
+    urban_speed_kmh: 45
+  secondary:
+    baseline_speed_kmh: 50
+    urban_speed_kmh: 40
+  tertiary:
+    baseline_speed_kmh: 45
+    urban_speed_kmh: 35
+  unclassified:
+    baseline_speed_kmh: 40
+    urban_speed_kmh: 30
+  residential:
+    baseline_speed_kmh: 32
+    urban_speed_kmh: 25
+  living_street:
+    baseline_speed_kmh: 15
+    urban_speed_kmh: 15
+  service:
+    baseline_speed_kmh: 15
+    urban_speed_kmh: 15
+  pedestrian:
+    baseline_speed_kmh: 10
+    urban_speed_kmh: 10
+  track:
+    baseline_speed_kmh: 15
+    urban_speed_kmh: 15
+
+# Multiplier applied to all speeds when the edge is marked as inside an urban
+# area (either via a region's built-up polygon or by matching a 20/30 mph
+# tagged zone).
+urban_default_multiplier: 0.9
+
+# Junction penalty (seconds added at each node on a route) for routine driving.
+# Response levels can reduce this via their own penalty_multiplier.
+default_junction_penalty_s: 3.0

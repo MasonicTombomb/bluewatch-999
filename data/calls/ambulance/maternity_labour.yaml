@@ -1,0 +1,81 @@
+call_id: amb_maternity_labour
+title: Maternity — contractions, baby coming
+service: ambulance
+difficulty: intermediate
+tags: [maternity, labour, category_2]
+
+caller:
+  caller_type: partner
+  behaviour: panicked
+  answer_delay_multiplier: 1.2
+  extra_lines:
+    - "She says the baby's coming now!"
+
+opening_line: >
+  My wife's gone into labour — her waters broke an hour ago and the
+  contractions are really close together now. We weren't going to make
+  it to hospital by car.
+
+summary: >
+  Imminent delivery at home. Needs midwifery-capable crew.
+
+questions:
+  - question_id: contractions
+    prompt: "How often are the contractions coming?"
+    answers:
+      - text: "Every two minutes, lasting about a minute."
+        info: { contractions_min: 2 }
+        priority_override: P1
+      - text: "Every five minutes or so."
+        info: { contractions_min: 5 }
+
+  - question_id: history
+    prompt: "Is this her first baby?"
+    answers:
+      - text: "Third — the last two were quick."
+        info: { parity: multip }
+        priority_override: P1
+      - text: "Yes, first."
+        info: { parity: primip }
+
+  - question_id: bleeding
+    prompt: "Any heavy bleeding?"
+    answers:
+      - text: "A bit of blood when the waters went."
+        info: { bleeding: minor }
+      - text: "Loads of blood on the towel."
+        info: { bleeding: heavy }
+        priority_override: P1
+
+dispatch:
+  recommended_vehicle_categories: [double_crewed_ambulance]
+  code: "AMB ORANGE"
+  default_priority: P2
+
+progression:
+  - stage_id: initial
+    duration_seconds: 180
+  - stage_id: imminent_delivery
+    duration_seconds: 120
+    trigger: { contractions_min: 2 }
+    effects:
+      priority_override: P1
+      additional_resources: { rapid_response_vehicle: 1 }
+      note: "Imminent delivery — assist on scene."
+  - stage_id: resolution
+    duration_seconds: 0
+
+dwell:
+  on_scene_s: 240
+  treating_s: 420
+  packaging_s: 180
+
+scenario:
+  address: "18 Burnholme Drive"
+  patient:
+    name: "Hannah Riley"
+    age: 29
+    sex: F
+    chief_complaint: "in labour, contractions 2 minutes apart, baby coming"
+    conscious: true
+    breathing: true

@@ -1,0 +1,119 @@
+# Shared equipment catalogue (Phase 17).
+#
+# Ids referenced by vehicle `equipment` lists and attendance-card
+# `required_equipment` lists. Bluewatch gameplay only.
+
+items:
+  # Fire & rescue
+  - item: hydraulic_rescue_tool_combi
+    display_name: "Hydraulic rescue tool (combi)"
+    category: rescue
+    services: [fire_rescue]
+  - item: hydraulic_cutter
+    display_name: "Hydraulic cutter"
+    category: rescue
+    services: [fire_rescue]
+  - item: hydraulic_spreader
+    display_name: "Hydraulic spreader"
+    category: rescue
+    services: [fire_rescue]
+  - item: hydraulic_ram
+    display_name: "Hydraulic ram"
+    category: rescue
+    services: [fire_rescue]
+  - item: airbags_lifting
+    display_name: "Lifting airbags set"
+    category: rescue
+    services: [fire_rescue]
+  - item: chainsaw
+    display_name: "Petrol chainsaw"
+    category: cutting
+    services: [fire_rescue]
+  - item: cutting_disc_saw
+    display_name: "Cutting disc saw"
+    category: cutting
+    services: [fire_rescue]
+  - item: breathing_apparatus_scott
+    display_name: "SCBA (Scott)"
+    category: bapr
+    services: [fire_rescue]
+  - item: thermal_imaging_camera
+    display_name: "Thermal imaging camera"
+    category: sensor
+    services: [fire_rescue, police]
+  - item: positive_pressure_fan
+    display_name: "Positive-pressure ventilation fan"
+    category: ventilation
+    services: [fire_rescue]
+  - item: foam_branch
+    display_name: "Foam branch"
+    category: extinguishing
+    services: [fire_rescue]
+  - item: dry_powder_extinguisher
+    display_name: "Dry powder extinguisher"
+    category: extinguishing
+    services: [fire_rescue]
+  - item: gas_tight_suit_level_a
+    display_name: "Gas-tight suit (Level A)"
+    category: ppe
+    services: [fire_rescue]
+  - item: water_rescue_sled
+    display_name: "Water rescue sled"
+    category: water
+    services: [fire_rescue]
+  - item: mountain_rope_kit
+    display_name: "Mountain rope kit"
+    category: rope
+    services: [fire_rescue]
+
+  # Ambulance
+  - item: aed
+    display_name: "AED"
+    category: cardiac
+    services: [ambulance, fire_rescue, police]
+  - item: defib_monitor_12_lead
+    display_name: "12-lead defib monitor"
+    category: cardiac
+    services: [ambulance]
+  - item: suction_unit
+    display_name: "Portable suction unit"
+    category: airway
+    services: [ambulance]
+  - item: i_gel_airway
+    display_name: "i-gel supraglottic airway"
+    category: airway
+    services: [ambulance]
+  - item: oxygen_cylinder_d
+    display_name: "Oxygen cylinder (D)"
+    category: respiratory
+    services: [ambulance, fire_rescue]
+  - item: first_aid_responder_kit
+    display_name: "First-aid responder kit"
+    category: medical
+    services: [ambulance, fire_rescue, police]
+
+  # Police
+  - item: taser_x2
+    display_name: "Taser X2"
+    category: less_lethal
+    services: [police]
+  - item: stinger_tyre_deflation
+    display_name: "Stinger tyre-deflation device"
+    category: pursuit
+    services: [police]
+  - item: battering_ram
+    display_name: "Battering ram"
+    category: entry
+    services: [police]
+  - item: pava_spray
+    display_name: "PAVA spray"
+    category: less_lethal
+    services: [police]
+  - item: body_worn_video
+    display_name: "Body-worn video"
+    category: evidence
+    services: [police]
+  - item: ballistic_shield
+    display_name: "Ballistic shield"
+    category: ppe
+    services: [police]

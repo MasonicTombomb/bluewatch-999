@@ -1,0 +1,25 @@
+# Clifford Street (central York) wholetime roster. Two pumps, ALP,
+# rescue tender and officer car crewed.
+service: fire_rescue
+station_id: FIRE-STN-YRK-CLI
+personnel:
+  # Firefighters (core riding strength)
+  - { person_id: FIRE-CLI-FF-001, display_name: FF Abbott,    service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-CLI, qualifications: [bA, cfbt] }
+  - { person_id: FIRE-CLI-FF-002, display_name: FF Birtwhistle, service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-CLI, qualifications: [bA, cfbt] }
+  - { person_id: FIRE-CLI-FF-003, display_name: FF Catterick, service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-CLI, qualifications: [bA, cfbt] }
+  - { person_id: FIRE-CLI-FF-004, display_name: FF Darley,    service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-CLI, qualifications: [bA, cfbt] }
+  - { person_id: FIRE-CLI-FF-005, display_name: FF Elston,    service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-CLI, qualifications: [bA, cfbt, extrication] }
+  - { person_id: FIRE-CLI-FF-006, display_name: FF Fawcett,   service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-CLI, qualifications: [bA, cfbt, extrication] }
+  - { person_id: FIRE-CLI-FF-007, display_name: FF Greenwood, service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-CLI, qualifications: [bA, cfbt] }
+  - { person_id: FIRE-CLI-FF-008, display_name: FF Hainsworth, service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-CLI, qualifications: [bA, cfbt] }
+  - { person_id: FIRE-CLI-FF-009, display_name: FF Illingworth, service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-CLI, qualifications: [bA, cfbt] }
+  - { person_id: FIRE-CLI-FF-010, display_name: FF Jarman,    service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-CLI, qualifications: [bA, cfbt, alp_operator] }
+  - { person_id: FIRE-CLI-FF-011, display_name: FF Kettlewell, service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-CLI, qualifications: [bA, cfbt, alp_operator] }
+  - { person_id: FIRE-CLI-FF-012, display_name: FF Lawson,    service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-CLI, qualifications: [bA, cfbt, heavy_rescue] }
+  - { person_id: FIRE-CLI-FF-013, display_name: FF Metcalfe,  service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-CLI, qualifications: [bA, cfbt, heavy_rescue] }
+  - { person_id: FIRE-CLI-FF-014, display_name: FF Nightingale, service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-CLI, qualifications: [bA, cfbt] }
+  - { person_id: FIRE-CLI-FF-015, display_name: FF Ogden,     service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-CLI, qualifications: [bA, cfbt] }
+  - { person_id: FIRE-CLI-CM-01,  display_name: CM Pickering, service: fire_rescue, rank: CM, crew_role: crew_manager, home_station: FIRE-STN-YRK-CLI, qualifications: [bA, incident_command_1] }
+  - { person_id: FIRE-CLI-CM-02,  display_name: CM Quigley,   service: fire_rescue, rank: CM, crew_role: crew_manager, home_station: FIRE-STN-YRK-CLI, qualifications: [bA, incident_command_1] }
+  - { person_id: FIRE-CLI-WM-01,  display_name: WM Rishworth, service: fire_rescue, rank: WM, crew_role: officer, home_station: FIRE-STN-YRK-CLI, qualifications: [incident_command_2] }
+  - { person_id: FIRE-CLI-SM-01,  display_name: SM Sowerby,   service: fire_rescue, rank: SM, crew_role: officer, home_station: FIRE-STN-YRK-CLI, qualifications: [incident_command_2, incident_command_3] }

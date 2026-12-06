@@ -1,0 +1,76 @@
+call_id: amb_overdose
+title: Overdose — unresponsive young adult
+service: ambulance
+difficulty: advanced
+tags: [overdose, poisoning, category_1]
+
+caller:
+  caller_type: friend
+  behaviour: panicked
+  answer_delay_multiplier: 1.3
+
+opening_line: >
+  My flatmate's taken something — I don't know what. She's on the
+  bathroom floor and I can't wake her up.
+
+summary: >
+  Suspected overdose in a young adult. Possibly polydrug.
+
+questions:
+  - question_id: breathing
+    prompt: "Is she breathing? Watch the chest."
+    answers:
+      - text: "Really slow — maybe once every ten seconds."
+        info: { breathing: agonal }
+        priority_override: P1
+      - text: "Yes, snoring but regular."
+        info: { breathing: snoring }
+
+  - question_id: substance
+    prompt: "Is there anything near her — packets, bottles, syringes?"
+    answers:
+      - text: "A blister pack — paracetamol, mostly empty."
+        info: { substance: paracetamol }
+      - text: "A small bag of pills and a needle."
+        info: { substance: opioid }
+        priority_override: P1
+
+  - question_id: history
+    prompt: "Does she use drugs regularly or have mental-health history?"
+    answers:
+      - text: "She's been low and talking about not coping."
+        info: { intent: self_harm }
+      - text: "Not that I know of."
+        info: { intent: unknown }
+
+dispatch:
+  recommended_vehicle_categories: [double_crewed_ambulance, rapid_response_vehicle]
+  code: "AMB RED"
+  default_priority: P1
+
+progression:
+  - stage_id: initial
+    duration_seconds: 120
+  - stage_id: opioid_pathway
+    duration_seconds: 180
+    trigger: { substance: opioid }
+    effects:
+      additional_resources: { rapid_response_vehicle: 1 }
+      note: "Likely opioid toxicity — naloxone pathway."
+  - stage_id: resolution
+    duration_seconds: 0
+
+dwell:
+  on_scene_s: 180
+  treating_s: 480
+  packaging_s: 120
+
+scenario:
+  address: "Flat 4, Park Street"
+  patient:
+    name: "Daniel Marsh"
+    age: 32
+    sex: M
+    chief_complaint: "suspected opioid overdose, barely breathing"
+    conscious: false
+    breathing: true

@@ -1,0 +1,12 @@
+# Acomb day-crewed roster. Pump + water carrier.
+service: fire_rescue
+station_id: FIRE-STN-YRK-ACM
+personnel:
+  - { person_id: FIRE-ACM-FF-001, display_name: FF Ainsley,  service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-ACM, qualifications: [bA, cfbt] }
+  - { person_id: FIRE-ACM-FF-002, display_name: FF Broadley, service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-ACM, qualifications: [bA, cfbt] }
+  - { person_id: FIRE-ACM-FF-003, display_name: FF Cosgrove, service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-ACM, qualifications: [bA, cfbt] }
+  - { person_id: FIRE-ACM-FF-004, display_name: FF Dalton,   service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-ACM, qualifications: [bA, cfbt] }
+  - { person_id: FIRE-ACM-FF-005, display_name: FF Eastwood, service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-ACM, qualifications: [bA, cfbt] }
+  - { person_id: FIRE-ACM-FF-006, display_name: FF Fenton,   service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-ACM, qualifications: [bA, cfbt, water_carrier_driver] }
+  - { person_id: FIRE-ACM-FF-007, display_name: FF Goodall,  service: fire_rescue, rank: FF, crew_role: firefighter, home_station: FIRE-STN-YRK-ACM, qualifications: [bA, cfbt] }
+  - { person_id: FIRE-ACM-CM-01,  display_name: CM Hodgson,  service: fire_rescue, rank: CM, crew_role: crew_manager, home_station: FIRE-STN-YRK-ACM, qualifications: [bA, incident_command_1] }

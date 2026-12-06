@@ -1,0 +1,73 @@
+call_id: fire_hazmat_spill
+title: Hazmat — chemical tanker leak
+service: fire_rescue
+difficulty: advanced
+tags: [hazmat, spill, specialist]
+
+caller:
+  caller_type: hgv_driver
+  behaviour: calm
+
+opening_line: >
+  I've had a bump on the A64, my tanker's leaking — it's marked
+  corrosive on the plates. I'm upwind but it's running into the
+  drain.
+
+summary: >
+  Chemical tanker leak with watercourse risk. Specialist response
+  required.
+
+questions:
+  - question_id: substance
+    prompt: "Can you read the hazchem plate on the tanker?"
+    answers:
+      - text: "UN 1830 — sulphuric acid."
+        info: { substance: sulphuric_acid }
+        priority_override: P1
+      - text: "Just corrosive symbol, no number."
+        info: { substance: corrosive_unknown }
+
+  - question_id: casualties
+    prompt: "Any casualties — contaminated people?"
+    answers:
+      - text: "No, I got out and ran."
+        info: { casualties: none }
+      - text: "A passing cyclist's got splashes on her leg."
+        info: { casualties: contaminated }
+        priority_override: P1
+
+  - question_id: environmental
+    prompt: "Is it reaching a drain or watercourse?"
+    answers:
+      - text: "Yes, the gully in the layby."
+        info: { env_risk: drain }
+      - text: "No, it's puddling on the carriageway."
+        info: { env_risk: contained }
+
+dispatch:
+  recommended_vehicle_categories: [heavy_fire_appliance, hazmat_unit, command_support]
+  code: "FIRE ORANGE"
+  default_priority: P1
+
+progression:
+  - stage_id: initial
+    duration_seconds: 300
+  - stage_id: deco_pathway
+    duration_seconds: 240
+    trigger: { casualties: contaminated }
+    effects:
+      additional_resources: { double_crewed_ambulance: 2 }
+      note: "Contaminated casualty — ambulance dispatched with deco."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "Clifton Industrial Estate, unit 14"
+  fire:
+    structure_type: "industrial — chemical storage"
+    persons_reporting: true
+    fire_visible: false
+    size: "small"
+  extras:
+    caller_safe: "yes, I'm upwind on the main road"
+    substance: "white tanker, yellow diamond, 'corrosive' marking"

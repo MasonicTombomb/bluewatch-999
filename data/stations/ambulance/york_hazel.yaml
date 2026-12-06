@@ -1,0 +1,50 @@
+# York Ambulance Station — Yorkshire Ambulance Service make-ready and
+# response base for the City of York. Hazel Court location off James Nicolson
+# Link.
+
+station_id: AMB-STN-YRK-HAZ
+name: "York Ambulance Station (Hazel Ct)"
+service: ambulance
+address: "Hazel Ct, York YO10 3BT"
+
+location:
+  latitude: 53.95074
+  longitude: -1.05728
+
+facilities:
+  vehicle_bays: 8
+  crew_rooms: true
+  workshop: true
+  fuel_point: true
+  washdown_bay: true
+
+units:
+  - unit_id: AMB-YRK-01
+    vehicle_profile: ambulance_dca
+    call_sign: "York Alpha 1"
+    crew: { paramedic: 1, ecsw: 1 }
+  - unit_id: AMB-YRK-02
+    vehicle_profile: ambulance_dca
+    call_sign: "York Alpha 2"
+    crew: { paramedic: 1, ecsw: 1 }
+  - unit_id: AMB-YRK-03
+    vehicle_profile: ambulance_dca
+    call_sign: "York Alpha 3"
+    crew: { paramedic: 1, ecsw: 1 }
+  - unit_id: AMB-YRK-RRV-01
+    vehicle_profile: ambulance_rrv
+    call_sign: "York Romeo 1"
+    crew: { paramedic: 1 }
+  - unit_id: AMB-YRK-RRV-02
+    vehicle_profile: ambulance_rrv
+    call_sign: "York Romeo 2"
+    crew: { paramedic: 1 }
+  - unit_id: AMB-YRK-MB-01
+    vehicle_profile: ambulance_paramedic_motorbike
+    call_sign: "York Mike 1"
+    crew: { paramedic: 1 }
+
+notes: >
+  Primary make-ready base for York. HART cover mobilises from the regional
+  HART base; air ambulance is a separate asset from the Yorkshire Air
+  Ambulance Service operating from Nostell and Topcliffe.

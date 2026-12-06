@@ -1,0 +1,37 @@
+# James Cook University Hospital — Middlesbrough. Secondary MTC +
+# PCI centre for the northern end of the sim catchment.
+
+hospital_id: HOS-MBR-JCU
+name: "James Cook University Hospital"
+address: "Marton Rd, Middlesbrough TS4 3BW"
+location:
+  latitude: 54.55450
+  longitude: -1.21530
+catchment_notes: >
+  Northern alternative MTC + PCI centre. Reasonable fallback when
+  LGI's trauma bay is on divert.
+facilities:
+  - facility_type: ed
+    display_name: "A&E"
+    capacity: 25
+    mean_turnaround_min: 30
+  - facility_type: mtc
+    display_name: "Trauma bay"
+    capacity: 2
+    mean_turnaround_min: 60
+  - facility_type: pci
+    display_name: "Primary PCI"
+    capacity: 2
+    mean_turnaround_min: 90
+  - facility_type: hasu
+    display_name: "Stroke unit"
+    capacity: 3
+    mean_turnaround_min: 45
+  - facility_type: maternity
+    display_name: "Maternity"
+    capacity: 6
+    mean_turnaround_min: 60
+  - facility_type: itu
+    display_name: "ITU"
+    capacity: 6
+    mean_turnaround_min: 360

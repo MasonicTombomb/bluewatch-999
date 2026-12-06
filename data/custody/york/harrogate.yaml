@@ -1,0 +1,19 @@
+# Harrogate custody — overflow for North Yorkshire. Standard cells
+# only; vulnerable detainees go to Fulford Road.
+
+facility_id: CUS-HGT-01
+name: "Harrogate Custody"
+address: "Beckwith Head Rd, Harrogate HG3 1BY"
+location:
+  latitude: 53.97270
+  longitude: -1.56100
+suites:
+  - facility_type: custody_cell
+    display_name: "Custody cells"
+    capacity: 10
+    accepts_reasons: [custody_standard, custody_juvenile]
+    accepts_juvenile: true
+  - facility_type: custody_charge
+    display_name: "Charge suite"
+    capacity: 2
+    accepts_reasons: [custody_charge_direct, custody_standard]

@@ -1,0 +1,75 @@
+call_id: amb_diabetic_hypo
+title: Diabetic hypo — unresponsive on sofa
+service: ambulance
+difficulty: intermediate
+tags: [diabetic, hypoglycaemia]
+
+caller:
+  caller_type: family_member
+  behaviour: panicked
+
+opening_line: >
+  My husband's a diabetic and he's not right — sweating, clammy,
+  won't answer me properly. I think his sugar's gone low.
+
+summary: >
+  Suspected hypoglycaemia in a known diabetic.
+
+questions:
+  - question_id: consciousness
+    prompt: "Can he follow commands?"
+    answers:
+      - text: "No, he's muttering nonsense."
+        info: { gcs: reduced }
+        priority_override: P1
+      - text: "Yes, but very slow."
+        info: { gcs: slow }
+
+  - question_id: blood_sugar
+    prompt: "Do you have a glucose meter — what does it read?"
+    answers:
+      - text: "1.8."
+        info: { bgl: 1.8 }
+        priority_override: P1
+      - text: "4.0, so low side."
+        info: { bgl: 4.0 }
+
+  - question_id: oral
+    prompt: "Can he safely swallow something sweet?"
+    answers:
+      - text: "No, he's too drowsy."
+        info: { swallow: unsafe }
+      - text: "Yes, I've given him orange juice."
+        info: { swallow: safe }
+
+dispatch:
+  recommended_vehicle_categories: [double_crewed_ambulance]
+  code: "AMB ORANGE"
+  default_priority: P2
+
+progression:
+  - stage_id: initial
+    duration_seconds: 180
+  - stage_id: severe_hypo
+    duration_seconds: 120
+    trigger: { bgl: 1.8 }
+    effects:
+      priority_override: P1
+      note: "Severe hypoglycaemia — IV glucose on arrival."
+  - stage_id: resolution
+    duration_seconds: 0
+
+dwell:
+  on_scene_s: 180
+  treating_s: 300
+  packaging_s: 120
+
+scenario:
+  address: "32 Wigginton Road"
+  patient:
+    name: "Peter Shaw"
+    age: 61
+    sex: M
+    chief_complaint: "diabetic hypo, sweating, not making sense"
+    conscious: true
+    breathing: true

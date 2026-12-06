@@ -1,0 +1,55 @@
+# Fire & Rescue predetermined-attendance grades (roadmap §9.1).
+#
+# Bluewatch gameplay model of a UK fire-service predetermined attendance
+# ladder. Each grade maps to one of the shared Bluewatch response levels;
+# the "MAJOR" grade declares formal incident command.
+
+service: fire_rescue
+
+grades:
+  - grade_id: "INITIAL"
+    display_name: "Initial attendance"
+    response_level: emergency
+    target_attendance_seconds: 600    # 10 min urban
+    driving_behaviour: blue_lights
+    description: >
+      Standard initial attendance — one or two appliances to a
+      confirmed fire, RTC, special service or persons-reporting
+      incident.
+
+  - grade_id: "MAKE PUMPS 3"
+    display_name: "Make pumps 3"
+    response_level: emergency
+    target_attendance_seconds: 900
+    driving_behaviour: blue_lights
+    description: >
+      First officer in charge has requested a third pump. Additional
+      appliances and a group manager mobilise.
+
+  - grade_id: "MAKE PUMPS 6"
+    display_name: "Make pumps 6"
+    response_level: emergency
+    target_attendance_seconds: 1200
+    driving_behaviour: blue_lights
+    description: >
+      Escalation to a six-pump incident. Aerial appliance, command
+      support and water carrier automatically attach.
+
+  - grade_id: "MAKE AERIALS 2"
+    display_name: "Make aerials 2"
+    response_level: emergency
+    target_attendance_seconds: 1500
+    driving_behaviour: blue_lights
+    description: >
+      Second aerial appliance requested, commonly for rescues at
+      height or high-rise.
+
+  - grade_id: "MAJOR"
+    display_name: "Major incident"
+    response_level: critical
+    target_attendance_seconds: 900
+    driving_behaviour: blue_lights
+    major_incident: true
+    description: >
+      Formal major-incident declaration by a station or group manager.
+      Spawns incident command, staging area and multi-agency liaison.

@@ -1,0 +1,71 @@
+call_id: pol_suspicious_vehicle
+title: Suspicious vehicle on residential street
+service: police
+difficulty: easy
+tags: [suspicious, patrol]
+
+caller:
+  caller_type: resident
+  behaviour: calm
+
+opening_line: >
+  Hi, there's a car been parked outside my house for about an hour and
+  there are two men inside watching the street. It doesn't feel right.
+
+summary: >
+  Resident reports a parked vehicle with two occupants showing suspicious
+  activity on their street.
+
+questions:
+  - question_id: vehicle_desc
+    prompt: "Can you describe the vehicle and its registration?"
+    answers:
+      - text: "A dark blue Ford Focus, I got the plate: LC68 KHM."
+        info: { vehicle_description: "dark blue Ford Focus", registration: "LC68 KHM" }
+      - text: "Silver estate — too far to read the plate."
+        info: { vehicle_description: "silver estate", registration: unknown }
+
+  - question_id: occupant_count
+    prompt: "How many people are in the vehicle?"
+    answers:
+      - text: "Two men in the front."
+        info: { occupants: 2 }
+      - text: "Three — two front, one back."
+        info: { occupants: 3 }
+
+  - question_id: activity
+    prompt: "What exactly are they doing?"
+    answers:
+      - text: "Just watching the houses — nothing specific."
+        info: { activity: observing }
+      - text: "They keep looking at a neighbour's driveway. He's away this week."
+        info: { activity: targeting_property }
+        priority_override: P2
+
+dispatch:
+  recommended_vehicle_categories: [response_car]
+  code: "POL YELLOW"
+  default_priority: P3
+
+progression:
+  - stage_id: initial
+    duration_seconds: 240
+  - stage_id: confirm_suspicion
+    duration_seconds: 180
+    trigger: { activity: targeting_property }
+    effects:
+      priority_override: P2
+      note: "Targeted observation confirmed."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "Dringhouses estate, Moorcroft Road"
+  suspect:
+    description: "white Ford Transit, no number plates, two men inside"
+    weapons: "unknown"
+    direction_of_travel: "parked, engine running"
+    number: 2
+  extras:
+    caller_safe: "yes, I'm watching from the window"
+    victim_injured: "no"

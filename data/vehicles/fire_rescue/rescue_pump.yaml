@@ -1,0 +1,113 @@
+# Water Tender Ladder (WrL) / Rescue Pump — the primary front-line appliance.
+# Representative of a modern Scania P280 CB4x2HNZ chassis with a UK body
+# builder's pump/ladder/rescue fit (Emergency One, Rosenbauer, Angloco).
+# This is what responds to about 75% of UK fire calls.
+
+vehicle_profile: fire_rescue_pump
+display_name: "Water Tender Ladder (Scania P280)"
+service: fire_rescue
+category: heavy_fire_appliance
+role_tags: [initial_attendance, rtc_rescue, general_firefighting]
+
+vehicle:
+  manufacturer: Scania
+  model: "P280 CB4x2HNZ"
+  year_range: [2020, 2026]
+  bodywork: pump_ladder_rescue_body
+  drive: RWD
+
+performance:
+  maximum_speed_kmh: 100
+  cruise_speed_kmh: 85
+  acceleration_0_100_kmh_s: 24.0
+  acceleration_mps2: 1.16
+  braking_100_0_m: 62
+  deceleration_mps2: 6.22
+  turning_factor: 0.60
+
+dimensions:
+  length_m: 8.10
+  width_m: 2.50
+  height_m: 3.20
+  wheelbase_m: 4.400
+
+mass:
+  tonnes: 14.5
+  kerb_weight_kg: 12800
+  gross_vehicle_weight_kg: 15500
+
+fuel:
+  type: diesel
+  tank_capacity_l: 300
+  consumption_l_per_100km: 35
+  range_km: 820
+
+warning_equipment:
+  blue_lights: true
+  siren: true
+  rear_red_lights: true
+  stop_lights: true
+  leds_front: true
+  leds_side: true
+  leds_rear: true
+
+livery:
+  marked: true
+  battenberg: true
+  chequered: true
+  colour_primary: "#B82020"
+  colour_secondary: "#FFEB00"
+
+road_preferences:
+  avoid_weight_restricted_roads: true
+  avoid_height_restricted_roads: true
+  avoid_unpaved: false
+  minimum_lane_width_m: 3.0
+
+crew_requirements:
+  minimum: { firefighter: 4 }
+  preferred: { firefighter: 5, crew_manager: 1 }
+  qualifications_required: [appliance_driver, bacic_firefighter]
+  qualifications_preferred: [compartment_fire_behaviour_instructor, road_traffic_collision_instructor]
+
+equipment:
+  - { item: main_pump_1800lpm, quantity: 1 }
+  - { item: water_tank_1800l, quantity: 1 }
+  - { item: afff_foam_tank_100l, quantity: 1 }
+  - { item: hose_reel_tubing_60m, quantity: 2 }
+  - { item: delivery_hose_70mm_25m, quantity: 6 }
+  - { item: delivery_hose_45mm_25m, quantity: 4 }
+  - { item: branch_dual_agent, quantity: 2 }
+  - { item: ladder_135, quantity: 1 }
+  - { item: short_extension_ladder, quantity: 1 }
+  - { item: breathing_apparatus_scott, quantity: 4 }
+  - { item: thermal_imaging_camera, quantity: 1 }
+  - { item: hydraulic_rescue_tool_combi, quantity: 1 }
+  - { item: hydraulic_cutter, quantity: 1 }
+  - { item: hydraulic_ram, quantity: 1 }
+  - { item: hydraulic_spreader, quantity: 1 }
+  - { item: cutting_disc_saw, quantity: 1 }
+  - { item: positive_pressure_fan, quantity: 1 }
+  - { item: generator_portable, quantity: 1 }
+  - { item: floodlight_telescopic, quantity: 2 }
+  - { item: gas_tight_suit_level_a, quantity: 2 }
+  - { item: first_aid_responder_kit, quantity: 1 }
+  - { item: oxygen_cylinder_d, quantity: 2 }
+
+capabilities:
+  - structural_firefighting
+  - compartment_fire_tactics
+  - road_traffic_collision_extrication
+  - initial_hazmat_isolation
+  - small_animal_rescue
+  - person_reporting_lift_assist
+
+cost:
+  purchase_gbp: 320000
+  annual_running_gbp: 42000
+
+notes: >
+  Carries water, foam, basic hydraulic rescue gear and a 13.5 m ladder. On
+  its own it handles the majority of incidents without specialist support;
+  larger structural or persons-trapped jobs bring in a second pump and
+  specialist assets.

@@ -1,0 +1,35 @@
+# York — Huntington Fire Station. North Yorkshire Fire & Rescue Service
+# retained (on-call) station on Jockey Lane serving the north-east of
+# York, the outer ring road and the A64 corridor towards Malton.
+
+station_id: FIRE-STN-YRK-HUN
+name: "York Fire Station (Huntington)"
+service: fire_rescue
+address: "Jockey Ln, Huntington, York YO32 9XW"
+
+location:
+  latitude: 54.01270
+  longitude: -1.06900
+
+facilities:
+  vehicle_bays: 2
+  crew_rooms: true
+  workshop: false
+  washdown_bay: false
+  training_tower: false
+
+units:
+  - unit_id: FIRE-YRK-HUN-P-01
+    vehicle_profile: fire_rescue_pump
+    call_sign: "Huntington 1"
+    crew: { firefighter: 4, crew_manager: 1 }
+  - unit_id: FIRE-YRK-HUN-HM-01
+    vehicle_profile: fire_rescue_hazmat_unit
+    call_sign: "Huntington Hazmat"
+    crew: { hazmat_technician: 2, firefighter: 2 }
+
+notes: >
+  Retained station crewed by on-call firefighters. Primary pump covers
+  Huntington, New Earswick, Haxby and the Monks Cross retail area; the
+  hazmat unit mobilises across the whole Vale of York when requested.
+  First turnout target 7 minutes from pager alert.

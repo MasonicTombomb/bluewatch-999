@@ -1,0 +1,96 @@
+# Water Carrier / Bulk Water Carrier (BWC).
+# Supports the pumps on prolonged jobs where hydrant supply is inadequate —
+# rural fires, wildfires, large industrial jobs. Represents a Volvo FMX 420
+# 8x4 with a 12,000 L tank and transfer pumps.
+
+vehicle_profile: fire_rescue_water_carrier
+display_name: "Bulk Water Carrier (Volvo FMX 420 8x4)"
+service: fire_rescue
+category: water_carrier
+role_tags: [water_relay, prolonged_firefighting, wildfire_support, flooding]
+
+vehicle:
+  manufacturer: Volvo
+  model: "FMX 420 8x4"
+  year_range: [2019, 2026]
+  bodywork: tanker_body
+  drive: "8x4"
+
+performance:
+  maximum_speed_kmh: 90
+  cruise_speed_kmh: 75
+  acceleration_0_100_kmh_s: 48
+  acceleration_mps2: 0.58
+  braking_100_0_m: 95
+  deceleration_mps2: 4.06
+  turning_factor: 0.42
+
+dimensions:
+  length_m: 10.20
+  width_m: 2.55
+  height_m: 3.60
+  wheelbase_m: 5.300
+
+mass:
+  tonnes: 30.0
+  kerb_weight_kg: 18000
+  gross_vehicle_weight_kg: 32000
+
+fuel:
+  type: diesel
+  tank_capacity_l: 400
+  consumption_l_per_100km: 55
+  range_km: 720
+
+warning_equipment:
+  blue_lights: true
+  siren: true
+  rear_red_lights: true
+  stop_lights: true
+  leds_front: true
+  leds_side: true
+  leds_rear: true
+
+livery:
+  marked: true
+  battenberg: true
+  colour_primary: "#B82020"
+  colour_secondary: "#FFEB00"
+
+road_preferences:
+  avoid_weight_restricted_roads: true
+  avoid_height_restricted_roads: true
+  avoid_unpaved: false
+  minimum_lane_width_m: 3.5
+
+crew_requirements:
+  minimum: { firefighter: 2 }
+  preferred: { firefighter: 3 }
+  qualifications_required: [c_plus_e_licence, appliance_driver, bacic_firefighter]
+  qualifications_preferred: [water_relay_officer]
+
+equipment:
+  - { item: water_tank_12000l, quantity: 1 }
+  - { item: pto_transfer_pump_2500lpm, quantity: 1 }
+  - { item: portable_dam_9000l, quantity: 1 }
+  - { item: light_portable_pump, quantity: 1 }
+  - { item: suction_hose_rigid, quantity: 6 }
+  - { item: hose_reel_tubing_60m, quantity: 1 }
+  - { item: delivery_hose_70mm_25m, quantity: 10 }
+  - { item: breathing_apparatus_scott, quantity: 2 }
+  - { item: thermal_imaging_camera, quantity: 1 }
+
+capabilities:
+  - water_relay
+  - open_water_abstraction
+  - wildfire_damping
+  - flood_water_removal
+
+cost:
+  purchase_gbp: 380000
+  annual_running_gbp: 36000
+
+notes: >
+  12,000 L of static reserve or ~5 minutes of continuous pumping at the
+  2500 lpm transfer rate. Not an initial attendance asset — summoned on the
+  "make pumps" request or for pre-planned rural standby.

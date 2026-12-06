@@ -1,0 +1,95 @@
+call_id: fire_kitchen_persons_reporting
+title: House fire — kitchen, persons reported
+service: fire_rescue
+difficulty: advanced
+tags: [structural_fire, persons_reporting]
+
+caller:
+  caller_type: resident
+  behaviour: panicked
+  answer_delay_multiplier: 1.7
+  info_error_rate: 0.1
+  extra_lines:
+    - "It's getting worse, please hurry!"
+    - "I can't see for the smoke!"
+
+opening_line: >
+  There's a fire in my kitchen! I think my dad's still upstairs — he can't
+  get down the stairs easily!
+
+summary: >
+  Resident reports a fire of unknown extent in the kitchen with a
+  vulnerable occupant trapped upstairs.
+
+questions:
+  - question_id: fire_extent
+    prompt: "How large is the fire right now?"
+    answers:
+      - text: "The hob is on fire and the cupboard above it."
+        info: { fire_size: small, fire_location: kitchen }
+      - text: "The whole kitchen's alight — flames to the ceiling."
+        info: { fire_size: developed, fire_location: kitchen }
+        priority_override: P1
+      - text: "I can only see smoke — I don't know where it's coming from."
+        info: { fire_size: unknown }
+
+  - question_id: trapped
+    prompt: "Is anyone still inside the house?"
+    answers:
+      - text: "Yes — my dad, he's 82 and uses a walker, he's upstairs."
+        info: { persons_trapped: true, vulnerability: elderly_immobile }
+        priority_override: P1
+      - text: "No, we're all out on the street."
+        info: { persons_trapped: false }
+
+  - question_id: property_type
+    prompt: "What type of property is it?"
+    answers:
+      - text: "Terraced house, two storey."
+        info: { property: terraced_2s }
+      - text: "Semi-detached, three storey with a loft conversion."
+        info: { property: semi_3s }
+
+  - question_id: access
+    prompt: "Can fire engines get to your road easily?"
+    answers:
+      - text: "Yes, it's a main road."
+        info: { access: easy }
+      - text: "There are bollards at the end — only emergency vehicles can get through."
+        info: { access: bollarded }
+
+dispatch:
+  recommended_vehicle_categories: [heavy_fire_appliance, heavy_fire_appliance, double_crewed_ambulance, aerial_appliance]
+  code: "FIRE RED"
+  default_priority: P1
+
+progression:
+  - stage_id: initial
+    duration_seconds: 120
+  - stage_id: fire_grown
+    duration_seconds: 180
+    trigger: { fire_size: developed }
+    effects:
+      priority_override: P1
+      response_level_override: critical
+      additional_resources: { heavy_fire_appliance: 1 }
+      note: "Fire developing — make pumps 3."
+  - stage_id: rescue_phase
+    duration_seconds: 240
+    trigger: { persons_trapped: true }
+    effects:
+      additional_resources: { heavy_rescue: 1, double_crewed_ambulance: 1 }
+      note: "Persons reporting — HRU and additional ambulance."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "22 Shipton Road, mid-terrace"
+  fire:
+    structure_type: "dwelling — Victorian terrace"
+    persons_reporting: true
+    fire_visible: true
+    size: "developed"
+  extras:
+    caller_safe: "I'm on the phone from the neighbours'"
+    occupants_out: "two children still upstairs"

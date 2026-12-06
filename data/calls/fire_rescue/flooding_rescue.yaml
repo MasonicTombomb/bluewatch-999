@@ -1,0 +1,71 @@
+call_id: fire_flooding_rescue
+title: Flood rescue — car in flooded underpass
+service: fire_rescue
+difficulty: intermediate
+tags: [water_rescue, flooding, persons_reporting]
+
+caller:
+  caller_type: passer_by
+  behaviour: panicked
+
+opening_line: >
+  There's a car in the underpass on Leeman Road — the water's
+  halfway up the windows and I can see someone inside.
+
+summary: >
+  Vehicle submerged in floodwater with occupants. Swift-water rescue.
+
+questions:
+  - question_id: visible
+    prompt: "Can you see how many people are in the car?"
+    answers:
+      - text: "At least two, banging on the window."
+        info: { persons_in_vehicle: 2 }
+        priority_override: P1
+      - text: "Just one that I can see."
+        info: { persons_in_vehicle: 1 }
+        priority_override: P1
+
+  - question_id: flow
+    prompt: "Is the water flowing fast?"
+    answers:
+      - text: "Really strong current."
+        info: { flow: fast }
+      - text: "Still, just deep."
+        info: { flow: still }
+
+  - question_id: access
+    prompt: "Can emergency vehicles get close?"
+    answers:
+      - text: "Top of the ramp is dry, blue-light access clear."
+        info: { access: clear }
+      - text: "Road's blocked by other stuck cars."
+        info: { access: blocked }
+
+dispatch:
+  recommended_vehicle_categories: [heavy_fire_appliance, heavy_rescue, command_support]
+  code: "FIRE RED"
+  default_priority: P1
+
+progression:
+  - stage_id: initial
+    duration_seconds: 180
+  - stage_id: swift_water
+    duration_seconds: 240
+    trigger: { flow: fast }
+    effects:
+      additional_resources: { heavy_fire_appliance: 1, double_crewed_ambulance: 1 }
+      note: "Fast-flowing water — swift-water team required."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "Tower Street, by the river"
+  fire:
+    structure_type: "not applicable — flooding incident"
+    persons_reporting: true
+    fire_visible: false
+    size: "major"
+  extras:
+    caller_safe: "no, I'm on the roof of my car"
+    water_depth: "waist deep, fast-flowing"

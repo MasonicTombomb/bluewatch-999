@@ -1,0 +1,100 @@
+# Marked response car — the mainstay front-line unit.
+# Representative of a current-generation BMW 3-Series Touring in police spec,
+# as used by several UK forces for Grade 1/2 response. Figures are from the
+# manufacturer's published specifications for the 330d xDrive Touring (G21)
+# and standard conversion kit for police use.
+
+vehicle_profile: police_response_car
+display_name: "Marked Response Car (BMW 330d Touring)"
+service: police
+category: response_car
+role_tags: [general_response, immediate_response, patrol]
+
+vehicle:
+  manufacturer: BMW
+  model: "330d xDrive Touring (G21)"
+  year_range: [2020, 2026]
+  bodywork: estate
+  drive: AWD
+
+performance:
+  maximum_speed_kmh: 250
+  cruise_speed_kmh: 180
+  acceleration_0_100_kmh_s: 5.6
+  acceleration_mps2: 4.96
+  braking_100_0_m: 34
+  deceleration_mps2: 11.35
+  turning_factor: 0.93
+
+dimensions:
+  length_m: 4.709
+  width_m: 1.827
+  height_m: 1.470
+  wheelbase_m: 2.851
+
+mass:
+  tonnes: 1.69
+  kerb_weight_kg: 1690
+  gross_vehicle_weight_kg: 2250
+
+fuel:
+  type: diesel
+  tank_capacity_l: 59
+  consumption_l_per_100km: 6.1
+  range_km: 950
+
+warning_equipment:
+  blue_lights: true
+  siren: true
+  rear_red_lights: true
+  stop_lights: true
+  leds_front: true
+  leds_side: true
+  leds_rear: true
+
+livery:
+  marked: true
+  battenberg: true
+  colour_primary: "#FFFFFF"
+  colour_secondary: "#002F7F"
+
+road_preferences:
+  avoid_weight_restricted_roads: false
+  avoid_height_restricted_roads: false
+  avoid_unpaved: false
+  minimum_lane_width_m: 2.4
+
+crew_requirements:
+  minimum: { officers: 1 }
+  preferred: { officers: 2 }
+  qualifications_required: [response_driver_standard]
+  qualifications_preferred: [response_driver_advanced]
+
+equipment:
+  - { item: first_aid_kit, quantity: 1 }
+  - { item: aed, quantity: 1 }
+  - { item: breathalyser, quantity: 1 }
+  - { item: alcometer, quantity: 1 }
+  - { item: stinger, quantity: 1 }
+  - { item: body_worn_camera, quantity: 2 }
+  - { item: taser_x2, quantity: 1 }
+  - { item: mdt_tablet, quantity: 1 }
+  - { item: pava_spray, quantity: 2 }
+  - { item: handcuffs, quantity: 4 }
+  - { item: evidence_bags, quantity: 20 }
+
+capabilities:
+  - general_patrol
+  - emergency_response
+  - traffic_stop
+  - pursuit_capable
+  - first_aid_delivery
+  - transport_detainee
+
+cost:
+  purchase_gbp: 48000
+  annual_running_gbp: 18000
+
+notes: >
+  Workhorse marked unit. AWD gives good all-weather response capability; diesel
+  mild-hybrid powertrain balances refinement and fuel economy on long shifts.

@@ -1,0 +1,52 @@
+# Fire & rescue attendance cards (Phase 17 PDA / AAO parity).
+#
+# Bluewatch gameplay only. Each card names the vehicle categories and
+# required equipment dispatch should assemble for a given code + priority.
+
+service: fire_rescue
+cards:
+  - card_id: fire_red_p1_dwelling
+    service: fire_rescue
+    code: "FIRE RED"
+    priority: P1
+    display_name: "FIRE RED P1 — Dwelling fire, persons reporting"
+    description: >
+      Make pumps 3, aerial, heavy rescue, command support. Required
+      kit covers hydraulic cutters for RTC overlap and SCBA.
+    officer_required: true
+    slots:
+      - category: heavy_fire_appliance
+        count: 3
+        required_equipment: [breathing_apparatus_scott]
+      - category: aerial_appliance
+        count: 1
+      - category: heavy_rescue
+        count: 1
+        required_equipment: [hydraulic_cutter, hydraulic_spreader]
+      - category: command_support
+        count: 1
+        mandatory: false
+
+  - card_id: fire_orange_p2_developed
+    service: fire_rescue
+    code: "FIRE ORANGE"
+    priority: P2
+    display_name: "FIRE ORANGE P2 — Developed fire / hazmat"
+    slots:
+      - category: heavy_fire_appliance
+        count: 2
+        required_equipment: [breathing_apparatus_scott]
+      - category: hazmat_unit
+        count: 1
+        substitutions: [heavy_fire_appliance]
+        required_equipment: [gas_tight_suit_level_a]
+        mandatory: false
+
+  - card_id: fire_yellow_p3_small
+    service: fire_rescue
+    code: "FIRE YELLOW"
+    priority: P3
+    display_name: "FIRE YELLOW P3 — Small fire / false alarm"
+    slots:
+      - category: heavy_fire_appliance
+        count: 1

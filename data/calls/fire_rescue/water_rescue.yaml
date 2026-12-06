@@ -1,0 +1,85 @@
+call_id: fire_water_rescue
+title: Water rescue — person in the Ouse
+service: fire_rescue
+difficulty: advanced
+tags: [water_rescue, river_ouse, persons_reporting]
+
+caller:
+  caller_type: dog_walker
+  behaviour: panicked
+  answer_delay_multiplier: 1.5
+
+opening_line: >
+  Someone's gone into the river by Lendal Bridge! I can see them in the
+  water, they're being carried downstream!
+
+summary: >
+  Member of the public reports a person in the River Ouse, being carried
+  by the current near a central-York bridge.
+
+questions:
+  - question_id: visibility
+    prompt: "Can you still see the person in the water?"
+    answers:
+      - text: "Yes, they're floating face down past the museum."
+        info: { person_visible: true, condition: unconscious }
+        priority_override: P1
+      - text: "They're swimming — holding onto a tree branch now."
+        info: { person_visible: true, condition: conscious }
+      - text: "I've lost sight of them under the bridge."
+        info: { person_visible: false }
+        priority_override: P1
+
+  - question_id: entry_reason
+    prompt: "Do you know how they got in the water?"
+    answers:
+      - text: "They jumped from the bridge on purpose."
+        info: { entry_type: deliberate }
+      - text: "I didn't see — they were already in when I got here."
+        info: { entry_type: unknown }
+      - text: "Slipped from the bank when a dog ran past."
+        info: { entry_type: accidental }
+
+  - question_id: river_conditions
+    prompt: "How does the water look — fast, high?"
+    answers:
+      - text: "Really fast, it's been raining — the river's high."
+        info: { water_conditions: fast_high }
+        priority_override: P1
+      - text: "Normal level, moving slowly."
+        info: { water_conditions: normal }
+
+dispatch:
+  recommended_vehicle_categories: [heavy_fire_appliance, heavy_rescue, double_crewed_ambulance]
+  code: "FIRE RED"
+  default_priority: P1
+
+progression:
+  - stage_id: initial
+    duration_seconds: 120
+  - stage_id: swift_water
+    duration_seconds: 180
+    trigger: { water_conditions: fast_high }
+    effects:
+      response_level_override: critical
+      additional_resources: { hart_vehicle: 1, aerial_appliance: 1 }
+      note: "Swift water conditions — HART + aerial for safe retrieval."
+  - stage_id: casualty_care
+    duration_seconds: 300
+    trigger: { condition: unconscious }
+    effects:
+      additional_resources: { double_crewed_ambulance: 1 }
+      note: "Unconscious casualty — additional ambulance."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "River Ouse, below Lendal Bridge"
+  fire:
+    structure_type: "not applicable — water rescue"
+    persons_reporting: true
+    fire_visible: false
+    size: "none"
+  extras:
+    caller_safe: "yes, I'm on the bridge"
+    casualty_state: "one adult in the water, going under intermittently"

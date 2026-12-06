@@ -1,0 +1,82 @@
+# Bluewatch police colour codes (roadmap §8).
+#
+# POL PURPLE — firearms / active threat / terrorism.
+# POL RED    — serious crime in progress, violent domestic, pursuit.
+# POL ORANGE — crime recent, suspect may be nearby, public order.
+# POL YELLOW — general response: welfare, suspicious, scheduled.
+#
+# Not real UK incident codes. Bluewatch gameplay only.
+
+service: police
+codes:
+  - code: "POL PURPLE"
+    colour: purple
+    display_name: "POL PURPLE — Firearms / active threat"
+    service: police
+    description: >
+      Firearms incident, active shooter, marauding attack, hostage,
+      terrorism. Armed response required.
+    capabilities_required:
+      - firearms_response
+    capabilities_preferred:
+      - active_shooter_intervention
+      - marauding_terrorist_attack_response_mtfa
+    resources_by_priority:
+      P1:
+        required: { armed_response: 1 }
+        preferred: { armed_response: 1, response_car: 2, dog_unit: 1 }
+      P2:
+        required: { armed_response: 1 }
+        preferred: { response_car: 1 }
+
+  - code: "POL RED"
+    colour: red
+    display_name: "POL RED — Serious crime in progress"
+    service: police
+    description: >
+      Crime in progress with violence, violent domestic, pursuit,
+      robbery in progress.
+    capabilities_preferred:
+      - pursuit_capable
+      - high_speed_intercept
+      - first_officer_on_scene
+    resources_by_priority:
+      P1:
+        required: { response_car: 2 }
+        preferred: { traffic_car: 1, dog_unit: 1 }
+      P2:
+        required: { response_car: 1 }
+        preferred: { response_car: 1 }
+
+  - code: "POL ORANGE"
+    colour: orange
+    display_name: "POL ORANGE — Recent crime / public order"
+    service: police
+    description: >
+      Recent crime with suspect possibly nearby, public order, large
+      disturbance.
+    capabilities_preferred:
+      - public_order_response
+      - property_search
+      - open_area_search
+    resources_by_priority:
+      P2:
+        required: { response_car: 1 }
+        preferred: { public_order_carrier: 1, dog_unit: 1 }
+      P3:
+        required: { response_car: 1 }
+
+  - code: "POL YELLOW"
+    colour: yellow
+    display_name: "POL YELLOW — General response"
+    service: police
+    description: >
+      Welfare check, suspicious vehicle, non-urgent attendance,
+      scheduled call-back.
+    resources_by_priority:
+      P3:
+        required: { response_car: 1 }
+      P4:
+        required: { response_car: 1 }
+      P5:
+        preferred: { response_car: 1 }

@@ -1,0 +1,27 @@
+# Ambulance attendance cards (Phase 17). Bluewatch gameplay only.
+
+service: ambulance
+cards:
+  - card_id: amb_red_p1_cardiac
+    service: ambulance
+    code: "AMB RED"
+    priority: P1
+    display_name: "AMB RED P1 — Cardiac arrest / immediate life-threat"
+    slots:
+      - category: double_crewed_ambulance
+        count: 1
+        required_equipment: [defib_monitor_12_lead, i_gel_airway]
+      - category: rapid_response_vehicle
+        count: 1
+        substitutions: [motorcycle_response_unit]
+        required_equipment: [aed]
+        mandatory: false
+
+  - card_id: amb_orange_p2_urgent
+    service: ambulance
+    code: "AMB ORANGE"
+    priority: P2
+    display_name: "AMB ORANGE P2 — Urgent"
+    slots:
+      - category: double_crewed_ambulance
+        count: 1

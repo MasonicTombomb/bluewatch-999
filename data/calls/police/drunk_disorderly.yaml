@@ -1,0 +1,63 @@
+call_id: pol_drunk_disorderly
+title: Drunk and disorderly — street
+service: police
+difficulty: easy
+tags: [public_order, alcohol]
+
+caller:
+  caller_type: resident
+  behaviour: aggressive
+
+opening_line: >
+  Group of lads outside my house shouting and kicking wheelie bins
+  down the street. They've been at it twenty minutes.
+
+summary: >
+  ASB / drunk-and-disorderly complaint. Low-threat.
+
+questions:
+  - question_id: size
+    prompt: "How many people are we talking?"
+    answers:
+      - text: "Four or five."
+        info: { size: 5 }
+      - text: "Just two now, the rest wandered off."
+        info: { size: 2 }
+
+  - question_id: damage
+    prompt: "Any damage or injury?"
+    answers:
+      - text: "Bin lids kicked off, nothing major."
+        info: { damage: minor }
+      - text: "One's bleeding from his head after falling over."
+        info: { damage: injury }
+        priority_override: P2
+
+dispatch:
+  recommended_vehicle_categories: [response_car]
+  code: "POL YELLOW"
+  default_priority: P3
+
+progression:
+  - stage_id: initial
+    duration_seconds: 300
+  - stage_id: medical_concern
+    duration_seconds: 180
+    trigger: { damage: injury }
+    effects:
+      additional_resources: { double_crewed_ambulance: 1 }
+      priority_override: P2
+      note: "Head-injury casualty — ambulance co-responding."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "Gillygate, near the Ebor pub"
+  suspect:
+    description: "group of 4 males, early twenties, shouting"
+    weapons: "none"
+    direction_of_travel: "wandering up toward Clarence Street"
+    number: 4
+  extras:
+    caller_safe: "yes, I'm in the house"
+    victim_injured: "no"

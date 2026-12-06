@@ -1,0 +1,103 @@
+# Roads Policing Unit (RPU) traffic car.
+# High-performance pursuit and investigation unit. Modelled on a Volvo V90
+# T8 Twin Engine Polestar in RPU conversion — many UK forces have moved from
+# the 540d to electrified V90s for the same role.
+
+vehicle_profile: police_traffic_car
+display_name: "RPU Traffic Car (Volvo V90 T8 Polestar)"
+service: police
+category: traffic_car
+role_tags: [roads_policing, pursuit, collision_investigation, motorway_patrol]
+
+vehicle:
+  manufacturer: Volvo
+  model: "V90 T8 Twin Engine Polestar Engineered"
+  year_range: [2021, 2026]
+  bodywork: estate
+  drive: AWD
+
+performance:
+  maximum_speed_kmh: 250
+  cruise_speed_kmh: 200
+  acceleration_0_100_kmh_s: 4.6
+  acceleration_mps2: 6.04
+  braking_100_0_m: 33
+  deceleration_mps2: 11.69
+  turning_factor: 0.94
+
+dimensions:
+  length_m: 4.936
+  width_m: 1.879
+  height_m: 1.475
+  wheelbase_m: 2.941
+
+mass:
+  tonnes: 2.14
+  kerb_weight_kg: 2143
+  gross_vehicle_weight_kg: 2650
+
+fuel:
+  type: phev
+  tank_capacity_l: 60
+  consumption_l_per_100km: 2.3
+  range_km: 950
+
+warning_equipment:
+  blue_lights: true
+  siren: true
+  rear_red_lights: true
+  stop_lights: true
+  leds_front: true
+  leds_side: true
+  leds_rear: true
+
+livery:
+  marked: true
+  battenberg: true
+  chequered: true
+  colour_primary: "#FFFFFF"
+  colour_secondary: "#002F7F"
+
+road_preferences:
+  avoid_weight_restricted_roads: false
+  avoid_height_restricted_roads: false
+  avoid_unpaved: true
+  minimum_lane_width_m: 2.4
+
+crew_requirements:
+  minimum: { officers: 1 }
+  preferred: { officers: 2 }
+  qualifications_required: [response_driver_advanced, roads_policing_certificate]
+  qualifications_preferred: [collision_investigator]
+
+equipment:
+  - { item: anpr_fixed, quantity: 2 }
+  - { item: pro_laser_speedgun, quantity: 1 }
+  - { item: in_car_video_system, quantity: 1 }
+  - { item: breathalyser, quantity: 1 }
+  - { item: drug_wipe, quantity: 10 }
+  - { item: stinger, quantity: 2 }
+  - { item: tyre_deflation_device, quantity: 1 }
+  - { item: traffic_cone, quantity: 20 }
+  - { item: incident_signage_boards, quantity: 4 }
+  - { item: body_worn_camera, quantity: 2 }
+  - { item: aed, quantity: 1 }
+  - { item: first_aid_kit, quantity: 1 }
+  - { item: hi_vis_jacket, quantity: 2 }
+  - { item: mdt_tablet, quantity: 1 }
+
+capabilities:
+  - pursuit_capable
+  - high_speed_intercept
+  - tactical_pursuit_and_containment_tpac
+  - traffic_enforcement
+  - collision_first_response
+  - motorway_working
+
+cost:
+  purchase_gbp: 72000
+  annual_running_gbp: 20000
+
+notes: >
+  TPAC-trained with hardened ANPR, in-car video and extended cone/sign stock
+  for motorway working. PHEV drive train gives seamless silent approach.

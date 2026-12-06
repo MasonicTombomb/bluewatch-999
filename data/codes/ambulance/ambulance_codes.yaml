@@ -1,0 +1,74 @@
+# Bluewatch ambulance colour codes (roadmap §8).
+#
+# AMB RED     — immediately life-threatening (cardiac arrest, airway
+#               obstruction, major trauma, catastrophic bleed).
+# AMB ORANGE  — serious emergency (chest pain, stroke, severe breathing
+#               difficulty).
+# AMB YELLOW  — urgent (falls, non-critical injury, obstetric).
+# AMB GREEN   — routine (patient transport, minor illness).
+#
+# Not real UK categorisation codes. Bluewatch gameplay only.
+
+service: ambulance
+codes:
+  - code: "AMB RED"
+    colour: red
+    display_name: "AMB RED — Immediately life-threatening"
+    service: ambulance
+    description: >
+      Cardiac arrest, airway obstruction, catastrophic haemorrhage,
+      major trauma. Nearest capable resource at CRITICAL response.
+    capabilities_required:
+      - cardiac_arrest_first_response
+    capabilities_preferred:
+      - als_delivery
+      - advanced_first_aid
+    resources_by_priority:
+      P1:
+        required: { double_crewed_ambulance: 1 }
+        preferred: { rapid_response_vehicle: 1, hart_vehicle: 1 }
+      P2:
+        required: { double_crewed_ambulance: 1 }
+        preferred: { rapid_response_vehicle: 1 }
+
+  - code: "AMB ORANGE"
+    colour: orange
+    display_name: "AMB ORANGE — Serious emergency"
+    service: ambulance
+    description: >
+      Chest pain, stroke, severe breathing difficulty, major trauma
+      without immediate threat to airway.
+    capabilities_preferred:
+      - als_delivery
+      - advanced_first_aid
+    resources_by_priority:
+      P2:
+        required: { double_crewed_ambulance: 1 }
+        preferred: { rapid_response_vehicle: 1 }
+      P3:
+        required: { double_crewed_ambulance: 1 }
+
+  - code: "AMB YELLOW"
+    colour: yellow
+    display_name: "AMB YELLOW — Urgent"
+    service: ambulance
+    description: >
+      Falls, non-critical injury, obstetric non-critical. Priority
+      response.
+    resources_by_priority:
+      P3:
+        required: { double_crewed_ambulance: 1 }
+      P4:
+        required: { double_crewed_ambulance: 1 }
+
+  - code: "AMB GREEN"
+    colour: green
+    display_name: "AMB GREEN — Routine"
+    service: ambulance
+    description: >
+      Routine patient transport, minor illness, no acute distress.
+    resources_by_priority:
+      P4:
+        required: { double_crewed_ambulance: 1 }
+      P5:
+        preferred: { double_crewed_ambulance: 1 }

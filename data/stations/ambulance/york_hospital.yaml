@@ -1,0 +1,39 @@
+# York — York Hospital Ambulance Standby Point. Yorkshire Ambulance
+# Service forward make-ready and standby base co-located with York
+# Hospital on Wigginton Road, north of the city centre. Reduces turnaround
+# after hospital handover and anchors cover for the north side of the city.
+
+station_id: AMB-STN-YRK-HOS
+name: "York Hospital Ambulance Base"
+service: ambulance
+address: "Wigginton Rd, York YO31 8HE"
+
+location:
+  latitude: 53.96960
+  longitude: -1.08660
+
+facilities:
+  vehicle_bays: 4
+  crew_rooms: true
+  workshop: false
+  fuel_point: false
+  washdown_bay: true
+
+units:
+  - unit_id: AMB-YRK-HOS-01
+    vehicle_profile: ambulance_dca
+    call_sign: "York Alpha 4"
+    crew: { paramedic: 1, ecsw: 1 }
+  - unit_id: AMB-YRK-HOS-02
+    vehicle_profile: ambulance_dca
+    call_sign: "York Alpha 5"
+    crew: { paramedic: 1, ecsw: 1 }
+  - unit_id: AMB-YRK-HOS-RRV-01
+    vehicle_profile: ambulance_rrv
+    call_sign: "York Romeo 3"
+    crew: { paramedic: 1 }
+
+notes: >
+  Forward standby point co-located with York Hospital. Cuts the
+  turnaround on Category 1/2 jobs north of the Ouse by keeping warm
+  crews at the receiving unit; mobilises on Hazel Court's radio.

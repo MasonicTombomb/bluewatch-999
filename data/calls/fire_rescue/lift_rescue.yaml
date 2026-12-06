@@ -1,0 +1,62 @@
+call_id: fire_lift_rescue
+title: Persons stuck in lift — office block
+service: fire_rescue
+difficulty: easy
+tags: [rescue, lift]
+
+caller:
+  caller_type: facilities_manager
+  behaviour: calm
+
+opening_line: >
+  We've got four people stuck in the lift at our offices. One of
+  them's claustrophobic and starting to panic. The engineer's an
+  hour away.
+
+summary: >
+  Non-fire lift entrapment. Humanitarian/trapped-persons response.
+
+questions:
+  - question_id: medical
+    prompt: "Is anyone unwell in the car?"
+    answers:
+      - text: "She's hyperventilating now."
+        info: { medical: anxiety }
+      - text: "No, all fine physically."
+        info: { medical: none }
+
+  - question_id: comms
+    prompt: "Can you talk to them through the door?"
+    answers:
+      - text: "Yes, on the intercom."
+        info: { comms: available }
+      - text: "No, intercom's dead."
+        info: { comms: none }
+
+dispatch:
+  recommended_vehicle_categories: [heavy_fire_appliance]
+  code: "FIRE YELLOW"
+  default_priority: P3
+
+progression:
+  - stage_id: initial
+    duration_seconds: 180
+  - stage_id: medical_concern
+    duration_seconds: 120
+    trigger: { medical: anxiety }
+    effects:
+      additional_resources: { rapid_response_vehicle: 1 }
+      note: "Casualty hyperventilating — ambulance dispatched."
+  - stage_id: resolution
+    duration_seconds: 0
+
+scenario:
+  address: "Hudson Quarter residential block, lift B"
+  fire:
+    structure_type: "dwelling — high-rise flats"
+    persons_reporting: true
+    fire_visible: false
+    size: "none"
+  extras:
+    caller_safe: "no, I'm the one trapped in the lift"
+    persons_trapped: "one adult, fifth floor"

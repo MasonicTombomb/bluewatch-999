@@ -1,0 +1,40 @@
+# York — Acomb Police Office. North Yorkshire Police neighbourhood
+# policing base serving west York (Acomb, Holgate, Westfield). A smaller
+# satellite to the Fulford Rd divisional HQ; a modest number of patrol
+# cars and a shared dog unit.
+
+station_id: POL-STN-YRK-ACM
+name: "York Police Office (Acomb)"
+service: police
+address: "Front St, Acomb, York YO24 3BL"
+
+location:
+  latitude: 53.95702
+  longitude: -1.11790
+
+facilities:
+  vehicle_bays: 4
+  crew_rooms: true
+  cells: false
+  workshop: false
+  fuel_point: false
+  washdown_bay: false
+
+units:
+  - unit_id: POL-YRK-ACM-01
+    vehicle_profile: police_response_car
+    call_sign: "Yankee 4"
+    crew: { officers: 2 }
+  - unit_id: POL-YRK-ACM-02
+    vehicle_profile: police_response_car
+    call_sign: "Yankee 5"
+    crew: { officers: 2 }
+  - unit_id: POL-YRK-ACM-DG-01
+    vehicle_profile: police_dog_unit_van
+    call_sign: "Yankee Delta 2"
+    crew: { dog_handler: 1 }
+
+notes: >
+  Western York neighbourhood policing base. Covers Acomb, Holgate,
+  Westfield and the A1237 outer ring from Rufforth to Clifton. Shares
+  mutual-aid with Fulford Rd for firearms, public order and custody.

@@ -1,0 +1,44 @@
+# High-contrast — maximum legibility.
+
+theme_id: high_contrast
+display_name: "High contrast"
+description: >
+  Pure-black base, pure-white text, saturated signal colours.
+  Intended for accessibility and night shifts.
+kind: high_contrast
+
+font_family: "-apple-system, 'SF Pro Text', 'Segoe UI', sans-serif"
+monospace_family: "'SF Mono', 'Menlo', monospace"
+base_font_size_pt: 13
+
+surface:
+  base: "#000000"
+  panel: "#0a0a0a"
+  panel_alt: "#141414"
+  border: "#4d4d4d"
+
+text:
+  primary: "#ffffff"
+  muted: "#dcdcdc"
+  subtle: "#9e9e9e"
+
+accent: "#00e5ff"
+
+status:
+  ok: "#00ff5f"
+  warn: "#ffcc00"
+  active: "#00e5ff"
+  scene: "#ff2d2d"
+  muted: "#9e9e9e"
+
+priority:
+  p1: "#ff2d2d"
+  p2: "#ff9500"
+  p3: "#ffcc00"
+  p4: "#59a6ff"
+  p5: "#9e9e9e"
+
+service:
+  police: "#4d9bff"
+  fire_rescue: "#ff5f5f"
+  ambulance: "#00ff5f"

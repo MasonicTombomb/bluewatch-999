@@ -1,0 +1,59 @@
+# Police service grades (roadmap §9.1).
+#
+# Bluewatch gameplay model of a UK police grading convention:
+#
+#   GRADE 1  — immediate, blue-lights response.
+#   GRADE 2  — priority, soon as possible, no blues.
+#   GRADE 3  — scheduled appointment within hours.
+#   RWA      — resolution without attendance (telephone / referral).
+#   MAJOR    — major-incident declaration spawns formal command.
+#
+# Each grade maps to one of the shared Bluewatch response levels.
+
+service: police
+
+grades:
+  - grade_id: "GRADE 1"
+    display_name: "Grade 1 — Immediate"
+    response_level: emergency
+    target_attendance_seconds: 900     # 15 min urban target
+    driving_behaviour: blue_lights
+    description: >
+      Threat to life, serious injury, crime in progress, offender
+      pursuable. Blue-light response, highest priority.
+
+  - grade_id: "GRADE 2"
+    display_name: "Grade 2 — Priority"
+    response_level: priority
+    target_attendance_seconds: 3600    # 1 hour
+    driving_behaviour: normal
+    description: >
+      Priority attendance within the hour where there is no immediate
+      threat. No blue lights by default.
+
+  - grade_id: "GRADE 3"
+    display_name: "Grade 3 — Scheduled"
+    response_level: routine
+    target_attendance_seconds: 28800   # 8 hours
+    driving_behaviour: normal
+    description: >
+      Non-urgent scheduled appointment, typically within the shift.
+
+  - grade_id: "RWA"
+    display_name: "Resolution Without Attendance"
+    response_level: routine
+    target_attendance_seconds: 86400
+    driving_behaviour: none
+    description: >
+      Resolved by telephone, referral or crime-recording without an
+      officer attending.
+
+  - grade_id: "MAJOR"
+    display_name: "Major Incident"
+    response_level: critical
+    target_attendance_seconds: 600
+    driving_behaviour: blue_lights
+    major_incident: true
+    description: >
+      Declared by a senior officer. Spawns formal incident command and
+      multi-agency co-ordination.

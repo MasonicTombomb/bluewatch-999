@@ -1,0 +1,45 @@
+# York Fire Station — the North Yorkshire Fire & Rescue Service station
+# serving central York. Clifford Street location. Wholetime (24/7) crewed.
+
+station_id: FIRE-STN-YRK-CLI
+name: "York Fire Station (Clifford St)"
+service: fire_rescue
+address: "31 Clifford St, York YO1 9RD"
+
+location:
+  latitude: 53.95802
+  longitude: -1.08334
+
+facilities:
+  vehicle_bays: 5
+  crew_rooms: true
+  workshop: true
+  washdown_bay: true
+  training_tower: true
+
+units:
+  - unit_id: FIRE-YRK-P-01
+    vehicle_profile: fire_rescue_pump
+    call_sign: "York 1"
+    crew: { firefighter: 4, crew_manager: 1 }
+  - unit_id: FIRE-YRK-P-02
+    vehicle_profile: fire_rescue_pump
+    call_sign: "York 2"
+    crew: { firefighter: 4, crew_manager: 1 }
+  - unit_id: FIRE-YRK-ALP-01
+    vehicle_profile: fire_rescue_aerial_ladder_platform
+    call_sign: "York ALP"
+    crew: { firefighter: 3 }
+  - unit_id: FIRE-YRK-RT-01
+    vehicle_profile: fire_rescue_heavy_rescue_unit
+    call_sign: "York Rescue"
+    crew: { firefighter: 4 }
+  - unit_id: FIRE-YRK-OFF-01
+    vehicle_profile: fire_rescue_officer_car
+    call_sign: "York Group Manager"
+    crew: { officer: 1 }
+
+notes: >
+  Primary wholetime station for central York. On-call cover at Huntington
+  and Acomb; specialist assets (hazmat, water carrier, incident command)
+  mobilise from Clifford St or regional bases depending on job size.

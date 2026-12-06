@@ -1,0 +1,93 @@
+call_id: amb_cardiac_arrest
+title: Cardiac arrest — male in his 60s
+service: ambulance
+difficulty: advanced
+tags: [cardiac_arrest, category_1]
+
+caller:
+  caller_type: family_member
+  behaviour: panicked
+  answer_delay_multiplier: 1.6
+  info_error_rate: 0.1
+  extra_lines:
+    - "Please tell me what to do!"
+    - "He's not breathing, oh God, please!"
+
+opening_line: >
+  My husband's just collapsed in the hallway! He's not moving, I don't
+  think he's breathing!
+
+summary: >
+  Cardiac arrest reported by a family member. Caller is distressed and
+  needs structured questioning plus hands-only CPR instructions.
+
+questions:
+  - question_id: consciousness
+    prompt: "Is he responding at all when you shake him or shout?"
+    answers:
+      - text: "No, nothing. His eyes are open but he's not there."
+        info: { consciousness: unresponsive }
+        priority_override: P1
+      - text: "He moaned a little when I shook him."
+        info: { consciousness: reduced }
+
+  - question_id: breathing
+    prompt: "Watch his chest for ten seconds. Is it rising and falling?"
+    answers:
+      - text: "No, I can't see it moving at all."
+        info: { breathing: absent }
+        priority_override: P1
+      - text: "He's gasping sometimes — big noisy breaths."
+        info: { breathing: agonal }
+        priority_override: P1
+      - text: "Yes, it's moving, but shallow."
+        info: { breathing: shallow }
+
+  - question_id: age
+    prompt: "How old is he, and does he have any heart history?"
+    answers:
+      - text: "He's 68, had a heart attack two years ago."
+        info: { age: 68, cardiac_history: true }
+      - text: "He's 62 — perfectly well until today."
+        info: { age: 62, cardiac_history: false }
+
+  - question_id: cpr_capability
+    prompt: "Are you able to start chest compressions? I'll talk you through it."
+    answers:
+      - text: "Yes — tell me what to do."
+        info: { bystander_cpr: true }
+      - text: "I can't, I have to stay on the phone."
+        info: { bystander_cpr: phone_only }
+
+dispatch:
+  recommended_vehicle_categories: [rapid_response_vehicle, double_crewed_ambulance]
+  code: "AMB RED"
+  default_priority: P1
+
+progression:
+  - stage_id: initial
+    duration_seconds: 60
+  - stage_id: bystander_cpr
+    duration_seconds: 300
+    trigger: { breathing: absent }
+    effects:
+      response_level_override: critical
+      additional_resources: { double_crewed_ambulance: 1 }
+      note: "No breathing confirmed — Cat 1, additional unit for conveyance."
+  - stage_id: on_scene_rosc
+    duration_seconds: 0
+
+dwell:
+  on_scene_s: 60       # straight to interventions
+  treating_s: 600      # 10 min aggressive resus before transport
+  packaging_s: 90
+
+scenario:
+  address: "The George pub, Fossgate"
+  patient:
+    name: "unknown — male, approximately 55"
+    age: 55
+    sex: M
+    chief_complaint: "collapsed, not breathing"
+    conscious: false
+    breathing: false

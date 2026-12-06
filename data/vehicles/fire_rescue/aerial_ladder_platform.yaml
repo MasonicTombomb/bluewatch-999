@@ -1,0 +1,100 @@
+# Aerial Ladder Platform (ALP) / Combined Aerial Rescue Pump (CARP).
+# Primary height-access and rescue-at-height asset. Represents a Volvo FM 420
+# chassis with a Bronto Skylift F32HDT 32m aerial boom — one of the most
+# common UK large-city aerial platforms.
+
+vehicle_profile: fire_rescue_aerial_ladder_platform
+display_name: "Aerial Ladder Platform (Bronto F32HDT on Volvo FM)"
+service: fire_rescue
+category: aerial_appliance
+role_tags: [height_access, high_rise, large_animal_rescue, water_tower]
+
+vehicle:
+  manufacturer: "Volvo (chassis) / Bronto Skylift (boom)"
+  model: "FM 420 8x2 + Bronto F32HDT"
+  year_range: [2018, 2026]
+  bodywork: aerial_platform
+  drive: "8x2 twin-steer"
+
+performance:
+  maximum_speed_kmh: 90
+  cruise_speed_kmh: 75
+  acceleration_0_100_kmh_s: 42
+  acceleration_mps2: 0.66
+  braking_100_0_m: 80
+  deceleration_mps2: 4.82
+  turning_factor: 0.48
+
+dimensions:
+  length_m: 10.95
+  width_m: 2.55
+  height_m: 3.95
+  wheelbase_m: 5.60
+
+mass:
+  tonnes: 26.0
+  kerb_weight_kg: 24500
+  gross_vehicle_weight_kg: 32000
+
+fuel:
+  type: diesel
+  tank_capacity_l: 400
+  consumption_l_per_100km: 55
+  range_km: 720
+
+warning_equipment:
+  blue_lights: true
+  siren: true
+  rear_red_lights: true
+  stop_lights: true
+  leds_front: true
+  leds_side: true
+  leds_rear: true
+
+livery:
+  marked: true
+  battenberg: true
+  chequered: true
+  colour_primary: "#B82020"
+  colour_secondary: "#FFEB00"
+
+road_preferences:
+  avoid_weight_restricted_roads: true
+  avoid_height_restricted_roads: true
+  avoid_unpaved: true
+  minimum_lane_width_m: 3.5
+
+crew_requirements:
+  minimum: { firefighter: 3 }
+  preferred: { firefighter: 4, crew_manager: 1 }
+  qualifications_required: [aerial_appliance_operator, appliance_driver]
+  qualifications_preferred: [rescue_at_height_technician]
+
+equipment:
+  - { item: aerial_boom_32m, quantity: 1 }
+  - { item: cage_rescue_platform, quantity: 1 }
+  - { item: monitor_nozzle_3800lpm, quantity: 1 }
+  - { item: stretcher_platform_mount, quantity: 1 }
+  - { item: fixed_ladder_32m, quantity: 1 }
+  - { item: outrigger_jacks, quantity: 4 }
+  - { item: breathing_apparatus_scott, quantity: 4 }
+  - { item: fall_arrest_harness, quantity: 4 }
+  - { item: thermal_imaging_camera, quantity: 1 }
+  - { item: first_aid_responder_kit, quantity: 1 }
+
+capabilities:
+  - rescue_at_height
+  - high_rise_firefighting
+  - large_animal_recovery
+  - water_tower_jet
+  - roof_access
+
+cost:
+  purchase_gbp: 950000
+  annual_running_gbp: 65000
+
+notes: >
+  Limited speed and manoeuvrability — not an initial attendance asset. The
+  32 m working height clears a typical 10-storey building. Needs to pitch
+  the outriggers before any aerial work, which takes about 90 seconds on
+  firm ground.

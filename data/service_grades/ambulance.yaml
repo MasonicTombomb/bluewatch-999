@@ -1,0 +1,67 @@
+# Ambulance clinical response categories (roadmap §9.1).
+#
+# Bluewatch gameplay model of the NHS ambulance clinical categories.
+# Target response times are gameplay defaults — real trust performance
+# targets vary — and each category maps to one of the shared response
+# levels.
+#
+#   C1 — life-threatening (cardiac arrest, airway).      7 min mean.
+#   C2 — emergency (stroke, chest pain).                 18 min mean.
+#   C3 — urgent (non-life-threatening urgent care).      2 h 90th centile.
+#   C4 — less urgent (planned admission, routine).       3 h 90th centile.
+#   C5 — assess/treat/refer or telephone advice.         N/A.
+
+service: ambulance
+
+grades:
+  - grade_id: "C1"
+    display_name: "Category 1 — Life-threatening"
+    response_level: critical
+    target_attendance_seconds: 420
+    driving_behaviour: blue_lights
+    description: >
+      Immediate, life-threatening calls. Cardiac arrest, choking,
+      unconscious patient. Nearest resource mobilises instantly.
+
+  - grade_id: "C1T"
+    display_name: "Category 1 — Major incident"
+    response_level: critical
+    target_attendance_seconds: 420
+    driving_behaviour: blue_lights
+    major_incident: true
+    description: >
+      Mass-casualty or multi-vehicle incident declared by the senior
+      paramedic. Spawns ambulance incident command and HART tasking.
+
+  - grade_id: "C2"
+    display_name: "Category 2 — Emergency"
+    response_level: emergency
+    target_attendance_seconds: 1080
+    driving_behaviour: blue_lights
+    description: >
+      Emergency calls — stroke, chest pain, severe burns. Blue-light
+      response.
+
+  - grade_id: "C3"
+    display_name: "Category 3 — Urgent"
+    response_level: priority
+    target_attendance_seconds: 7200
+    driving_behaviour: normal
+    description: >
+      Urgent but not immediately life-threatening. 90th-centile 2 h.
+
+  - grade_id: "C4"
+    display_name: "Category 4 — Less urgent"
+    response_level: routine
+    target_attendance_seconds: 10800
+    driving_behaviour: normal
+    description: >
+      Less-urgent planned response or routine admission.
+
+  - grade_id: "C5"
+    display_name: "Category 5 — Hear & Treat"
+    response_level: routine
+    target_attendance_seconds: 86400
+    driving_behaviour: none
+    description: >
+      Advice given over the phone by a clinician; no ambulance sent.

@@ -1,0 +1,91 @@
+# Police motorcycle — typically operated by a Roads Policing or Royalty
+# & Specialist Protection (RaSP) unit. A BMW R1250RT is the UK standard.
+
+vehicle_profile: police_motorbike
+display_name: "Police Motorcycle (BMW R1250RT)"
+service: police
+category: motorcycle
+role_tags: [escort_motorcyclist, urgent_response, filtering_through_traffic]
+
+vehicle:
+  manufacturer: BMW Motorrad
+  model: "R1250RT"
+  year_range: [2021, 2026]
+  bodywork: full_fairing_tourer
+  drive: RWD
+
+performance:
+  maximum_speed_kmh: 220
+  cruise_speed_kmh: 160
+  acceleration_0_100_kmh_s: 3.6
+  acceleration_mps2: 7.72
+  braking_100_0_m: 39
+  deceleration_mps2: 9.89
+  turning_factor: 0.95
+
+dimensions:
+  length_m: 2.222
+  width_m: 1.000
+  height_m: 1.420
+  wheelbase_m: 1.485
+
+mass:
+  tonnes: 0.279
+  kerb_weight_kg: 279
+  gross_vehicle_weight_kg: 500
+
+fuel:
+  type: petrol
+  tank_capacity_l: 25
+  consumption_l_per_100km: 5.5
+  range_km: 455
+
+warning_equipment:
+  blue_lights: true
+  siren: true
+  rear_red_lights: false
+  stop_lights: false
+  leds_front: true
+  leds_side: false
+  leds_rear: true
+
+livery:
+  marked: true
+  battenberg: true
+  colour_primary: "#FFFFFF"
+  colour_secondary: "#002F7F"
+
+road_preferences:
+  avoid_weight_restricted_roads: false
+  avoid_height_restricted_roads: false
+  avoid_unpaved: true
+  minimum_lane_width_m: 1.2
+
+crew_requirements:
+  minimum: { motorcycle_rider: 1 }
+  preferred: { motorcycle_rider: 1 }
+  qualifications_required: [police_motorcyclist, full_motorcycle_licence]
+  qualifications_preferred: [vip_escort_qualified]
+
+equipment:
+  - { item: anpr_handheld, quantity: 1 }
+  - { item: breathalyser, quantity: 1 }
+  - { item: body_worn_camera, quantity: 1 }
+  - { item: medical_resp_kit, quantity: 1 }
+  - { item: first_aid_kit, quantity: 1 }
+  - { item: hi_vis_jacket, quantity: 1 }
+  - { item: taser_x2, quantity: 1 }
+  - { item: handcuffs, quantity: 2 }
+
+capabilities:
+  - traffic_filtering
+  - vip_escort
+  - urgent_courier
+  - first_officer_on_scene
+
+cost:
+  purchase_gbp: 28000
+  annual_running_gbp: 9000
+
+notes: >
+  Fast first-on-scene asset through heavy traffic; no detainee capacity.

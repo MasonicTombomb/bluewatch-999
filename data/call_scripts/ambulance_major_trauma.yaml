@@ -1,0 +1,52 @@
+script_id: ambulance_major_trauma
+service: ambulance
+steps:
+  - step_id: service_needed
+    prompt: "Ambulance, fire or police?"
+    info_key: service_requested
+    resolver: service_name
+  - step_id: address
+    prompt: "What's the exact address or landmark?"
+    info_key: address
+    resolver: address
+    reply_template: "{value}"
+  - step_id: nature
+    prompt: "What's happened?"
+    info_key: nature_of_emergency
+    resolver: nature
+  - step_id: mechanism
+    prompt: "What caused the injury — fall height, speed, weapon?"
+    info_key: mechanism_of_injury
+    resolver: mechanism
+  - step_id: scene_safe
+    prompt: "Is the scene safe for crews to approach?"
+    info_key: scene_safe
+    resolver: caller_safe
+  - step_id: patient_age
+    prompt: "How old is the patient, roughly?"
+    info_key: patient_age
+    resolver: patient.age
+  - step_id: patient_sex
+    prompt: "Male or female?"
+    info_key: patient_sex
+    resolver: patient.sex
+  - step_id: patient_conscious
+    prompt: "Are they conscious?"
+    info_key: patient_conscious
+    resolver: patient.conscious
+  - step_id: patient_breathing
+    prompt: "Are they breathing normally?"
+    info_key: patient_breathing
+    resolver: patient.breathing
+  - step_id: bleeding_controlled
+    prompt: "Is there bleeding you can't control?"
+    info_key: bleeding_controlled
+    resolver: bleeding_controlled
+  - step_id: entrapment
+    prompt: "Are they trapped at all?"
+    info_key: entrapment
+    resolver: entrapment
+  - step_id: chief_complaint
+    prompt: "Describe their worst injury."
+    info_key: chief_complaint
+    resolver: patient.chief_complaint

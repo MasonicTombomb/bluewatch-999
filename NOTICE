@@ -1,0 +1,14 @@
+Bluewatch: 999
+==============
+
+This application uses map data from OpenStreetMap.
+
+Map data © OpenStreetMap contributors, available under the Open Database
+Licence (ODbL). See https://www.openstreetmap.org/copyright for details.
+
+Tiles rendered using open map styles. When displaying any map view,
+Bluewatch: 999 is required to carry the "© OpenStreetMap contributors"
+attribution; do not remove it from the map style configuration.
+
+Routing in Bluewatch: 999 is powered by OSMnx (https://osmnx.readthedocs.io)
+and NetworkX (https://networkx.org), used under their respective licences.

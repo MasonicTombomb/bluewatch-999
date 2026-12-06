@@ -1,0 +1,77 @@
+call_id: amb_asthma_attack
+title: Acute asthma — young adult
+service: ambulance
+difficulty: intermediate
+tags: [asthma, breathing, category_2]
+
+caller:
+  caller_type: patient
+  behaviour: panicked
+  answer_delay_multiplier: 1.6
+
+opening_line: >
+  I can't breathe properly. My inhaler isn't working, I've taken loads
+  of puffs — please send someone.
+
+summary: >
+  Acute asthma not responding to salbutamol. Possibly severe.
+
+questions:
+  - question_id: speech
+    prompt: "Can you speak in full sentences?"
+    answers:
+      - text: "Only short phrases."
+        info: { speech: partial }
+        priority_override: P1
+      - text: "Yes, but I need to pause."
+        info: { speech: full }
+
+  - question_id: inhaler
+    prompt: "How many puffs have you taken?"
+    answers:
+      - text: "About fifteen."
+        info: { inhaler_puffs: 15 }
+      - text: "Two or three."
+        info: { inhaler_puffs: 3 }
+
+  - question_id: history
+    prompt: "Have you ever been admitted to hospital with your asthma?"
+    answers:
+      - text: "Yes, I've been intubated before."
+        info: { history: itu }
+        priority_override: P1
+      - text: "Just the GP, mild attacks."
+        info: { history: mild }
+
+dispatch:
+  recommended_vehicle_categories: [double_crewed_ambulance]
+  code: "AMB ORANGE"
+  default_priority: P2
+
+progression:
+  - stage_id: initial
+    duration_seconds: 180
+  - stage_id: life_threatening
+    duration_seconds: 180
+    trigger: { speech: partial }
+    effects:
+      priority_override: P1
+      additional_resources: { rapid_response_vehicle: 1 }
+      note: "Life-threatening asthma — IV magnesium pathway."
+  - stage_id: resolution
+    duration_seconds: 0
+
+dwell:
+  on_scene_s: 180
+  treating_s: 360
+  packaging_s: 120
+
+scenario:
+  address: "Student halls, James College, Heslington Lane"
+  patient:
+    name: "Rhys Owens"
+    age: 20
+    sex: M
+    chief_complaint: "severe asthma attack, inhaler not helping"
+    conscious: true
+    breathing: true

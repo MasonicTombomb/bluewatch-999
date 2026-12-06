@@ -1,0 +1,35 @@
+# Police response profiles (roadmap §7.2 / §7.3).
+#
+# Simulation parameters only. Multipliers model achievable speed on each
+# segment; the final speed is still bounded by the vehicle's max and the
+# segment's legal/baseline limit.
+
+service: police
+profiles:
+  routine:
+    display_name: "Grade 4 — Scheduled"
+    speed_multiplier: 1.00
+    junction_penalty_multiplier: 1.00
+    emergency_lights: false
+    siren: false
+
+  priority:
+    display_name: "Grade 2 — Priority"
+    speed_multiplier: 1.15
+    junction_penalty_multiplier: 0.75
+    emergency_lights: true
+    siren: false
+
+  emergency:
+    display_name: "Grade 1 — Immediate"
+    speed_multiplier: 1.35
+    junction_penalty_multiplier: 0.50
+    emergency_lights: true
+    siren: true
+
+  critical:
+    display_name: "Grade 1A — Critical"
+    speed_multiplier: 1.50
+    junction_penalty_multiplier: 0.35
+    emergency_lights: true
+    siren: true
