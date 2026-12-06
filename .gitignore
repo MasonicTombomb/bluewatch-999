@@ -42,5 +42,6 @@ logs/
 
 # Local OSM / app data (should live in platformdirs.user_data_dir, but ignore any strays)
 *.graphml
+cache/
 data_cache/
 .bluewatch_cache/

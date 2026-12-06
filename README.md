@@ -75,6 +75,14 @@ Vehicles, stations, incidents, calls, response levels and road-speed
 defaults all live under `data/**/*.yaml` and are interpreted at runtime.
 See the roadmap document for the full schema and modding notes.
 
+## Contributing
+
+Small, well-scoped contributions are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md)
+for development setup, style and the licensing note for contributors.
+
+Use the GitHub issue templates to report bugs or request features. For
+security issues, see [`SECURITY.md`](SECURITY.md).
+
 ## Attribution
 
 Map data © OpenStreetMap contributors (ODbL). See [`NOTICE`](NOTICE).
